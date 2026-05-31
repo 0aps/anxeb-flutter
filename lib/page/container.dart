@@ -4,10 +4,10 @@ import '../middleware/application.dart';
 import 'page.dart';
 import 'scope.dart';
 
-class PageContainer<A extends Application, M extends PageInfo> {
-  PageMiddleware<A, M> _middleware;
-  BuildContext _context;
-  GoRouterState _state;
+class PageContainer<A extends Application, M extends PageInfo?> {
+  PageMiddleware<A, M>? _middleware;
+  BuildContext? _context;
+  GoRouterState? _state;
 
   @protected
   Future setup() async {}
@@ -33,9 +33,9 @@ class PageContainer<A extends Application, M extends PageInfo> {
 
   void go(String route) async {
     if (scope == null) {
-      GoRouter.of(context).go(route);
+      GoRouter.of(context!).go(route);
     } else {
-      return scope.go(route);
+      return scope!.go(route);
     }
   }
 
@@ -64,15 +64,15 @@ class PageContainer<A extends Application, M extends PageInfo> {
     return routes;
   }
 
-  PageMiddleware<A, M> get middleware => _middleware;
+  PageMiddleware<A, M>? get middleware => _middleware;
 
-  A get application => _middleware.application;
+  A get application => _middleware!.application;
 
-  PageScope<A, M> get scope => _middleware.scope;
+  PageScope<A, M?>? get scope => _middleware!.scope;
 
-  M get info => _middleware.info;
+  M? get info => _middleware!.info;
 
-  BuildContext get context => _context;
+  BuildContext? get context => _context;
 
-  GoRouterState get state => _state;
+  GoRouterState? get state => _state;
 }

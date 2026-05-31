@@ -4,25 +4,25 @@ import 'package:flutter/material.dart';
 import '../../middleware/application.dart';
 
 class SwitchButton extends StatelessWidget {
-  final Anxeb.Scope scope;
+  final Anxeb.Scope? scope;
   final Widget text;
-  final EdgeInsets margin;
-  final Function(bool value) onToggle;
-  final bool value;
-  final IconData icon;
-  final List<BoxShadow> shadows;
-  final TextStyle style;
-  final bool readonly;
-  final EdgeInsets padding;
-  final double height;
-  final Color color;
-  final BorderRadius borderRadius;
+  final EdgeInsets? margin;
+  final Function(bool value)? onToggle;
+  final bool? value;
+  final IconData? icon;
+  final List<BoxShadow>? shadows;
+  final TextStyle? style;
+  final bool? readonly;
+  final EdgeInsets? padding;
+  final double? height;
+  final Color? color;
+  final BorderRadius? borderRadius;
 
   const SwitchButton({
-    Key key,
-    @required this.scope,
-    @required this.onToggle,
-    @required this.text,
+    Key? key,
+    required this.scope,
+    required this.onToggle,
+    required this.text,
     this.value,
     this.margin,
     this.icon,
@@ -57,7 +57,7 @@ class SwitchButton extends StatelessWidget {
                 if (icon != null)
                   Icon(
                     icon,
-                    color: application.settings.colors.primary,
+                    color: application!.settings!.colors!.primary,
                     size: 22,
                   ),
                 const SizedBox(width: 8),
@@ -66,10 +66,10 @@ class SwitchButton extends StatelessWidget {
                   value: value == true || value == null,
                   onChanged: (value) {
                     if (readonly != true) {
-                      onToggle(value);
+                      onToggle!(value);
                     }
                   },
-                  activeColor: application.settings.colors.primary,
+                  activeColor: application!.settings!.colors!.primary,
                 ),
               ],
             ),
@@ -79,5 +79,5 @@ class SwitchButton extends StatelessWidget {
     );
   }
 
-  Application get application => scope.application;
+  Application? get application => scope!.application;
 }

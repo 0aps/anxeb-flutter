@@ -1,14 +1,14 @@
 import 'package:anxeb_flutter/anxeb.dart';
 
 class GoogleAuth extends AuthProvider {
-  GoogleSignIn _google;
+  late GoogleSignIn _google;
 
   GoogleAuth(Application application) : super(application) {
     _google = GoogleSignIn(
-      signInOption: application.settings.auths.google.signInOption ?? SignInOption.standard,
-      scopes: application.settings.auths.google.scopes ?? [],
-      hostedDomain: application.settings.auths.google.hostedDomain,
-      clientId: application.settings.auths.google.clientId,
+      signInOption: application.settings!.auths!.google!.signInOption ?? SignInOption.standard,
+      scopes: application.settings!.auths!.google!.scopes ?? [],
+      hostedDomain: application.settings!.auths!.google!.hostedDomain,
+      clientId: application.settings!.auths!.google!.clientId,
     );
   }
 
@@ -18,9 +18,9 @@ class GoogleAuth extends AuthProvider {
   }
 
   @override
-  Future<AuthResultModel> login({bool silent}) async {
+  Future<AuthResultModel?> login({bool? silent}) async {
     try {
-      GoogleSignInAccount profileData;
+      GoogleSignInAccount? profileData;
 
       if (silent != false && (_google.currentUser != null || await _google.isSignedIn())) {
         profileData = _google.currentUser ?? await _google.signInSilently();
@@ -30,9 +30,9 @@ class GoogleAuth extends AuthProvider {
 
       if (profileData != null) {
         var authData = await profileData.authentication;
-        var displayNameParts = profileData.displayName.split(' ');
-        var pind = profileData.photoUrl.lastIndexOf('=');
-        var photo = pind > 0 ? profileData.photoUrl.substring(0, pind) : profileData.photoUrl;
+        var displayNameParts = profileData.displayName!.split(' ');
+        var pind = profileData.photoUrl!.lastIndexOf('=');
+        var photo = pind > 0 ? profileData.photoUrl!.substring(0, pind) : profileData.photoUrl;
 
         AuthResultModel result = AuthResultModel();
         result.id = profileData.id;

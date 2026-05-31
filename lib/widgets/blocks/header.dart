@@ -16,15 +16,15 @@ class HeaderBlock extends StatelessWidget {
     this.body,
   });
 
-  final IconData icon;
-  final Color iconColor;
-  final double iconSize;
-  final String title;
-  final EdgeInsets padding;
-  final String subtitle;
-  final TextAlign titleAlign;
-  final TextAlign bodyAlign;
-  final List<TextSpan> body;
+  final IconData? icon;
+  final Color? iconColor;
+  final double? iconSize;
+  final String? title;
+  final EdgeInsets? padding;
+  final String? subtitle;
+  final TextAlign? titleAlign;
+  final TextAlign? bodyAlign;
+  final List<TextSpan>? body;
 
   @override
   Widget build(BuildContext context) {
@@ -51,7 +51,7 @@ class HeaderBlock extends StatelessWidget {
                     children: <Widget>[
                       Expanded(
                         child: Text(
-                          title,
+                          title!,
                           textAlign: titleAlign != null ? titleAlign : TextAlign.center,
                           style: TextStyle(
                             fontSize: 22,
@@ -67,7 +67,7 @@ class HeaderBlock extends StatelessWidget {
           ),
           subtitle != null
               ? Text(
-                  subtitle,
+                  subtitle!,
                   textAlign: bodyAlign != null ? bodyAlign : TextAlign.justify,
                   style: TextStyle(
                     fontSize: 16,
@@ -79,7 +79,7 @@ class HeaderBlock extends StatelessWidget {
               : Container(),
           body != null
               ? RichText(
-                  textAlign: bodyAlign != null ? bodyAlign : TextAlign.justify,
+                  textAlign: bodyAlign != null ? bodyAlign! : TextAlign.justify,
                   text: new TextSpan(
                     style: TextStyle(
                       fontSize: 16,

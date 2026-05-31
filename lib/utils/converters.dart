@@ -6,13 +6,13 @@ import 'package:path/path.dart' as Path;
 import 'package:credit_card_type_detector/constants.dart' as CCTypes;
 
 class Converters {
-  List<String> _digits;
-  RegExp _commaRegex;
-  String _fullDateFormat;
-  String _dateFormat;
-  String _normalDateFormat;
-  String _fileDateFormat;
-  String _timeFormat;
+  late List<String> _digits;
+  late RegExp _commaRegex;
+  String? _fullDateFormat;
+  String? _dateFormat;
+  String? _normalDateFormat;
+  String? _fileDateFormat;
+  String? _timeFormat;
 
   Converters() {
     _digits = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0'];
@@ -28,7 +28,7 @@ class Converters {
     return type.name;
   }
 
-  CreditCardType fromCreditCardNumberToType(String value) {
+  CreditCardType? fromCreditCardNumberToType(String value) {
     final validator = CreditCardValidator();
     final valres = value != null ? validator.validateCCNum(value.toString()) : null;
     if (valres?.isValid == true) {
@@ -49,8 +49,8 @@ class Converters {
     return null;
   }
 
-  String fromCreditCardNumberToBrand(String value) {
-    CreditCardType type = fromCreditCardNumberToType(value);
+  String? fromCreditCardNumberToBrand(String value) {
+    CreditCardType? type = fromCreditCardNumberToType(value);
 
     if (type != null) {
       switch (type) {
@@ -70,7 +70,7 @@ class Converters {
     return null;
   }
 
-  CreditCardType fromCreditCardBrandToType(String value) {
+  CreditCardType? fromCreditCardBrandToType(String value) {
     if (value == 'visa') {
       return CreditCardType.visa;
     } else if (value == 'master_card') {
@@ -83,7 +83,7 @@ class Converters {
     return null;
   }
 
-  String fromNamesToSingleName(String names) {
+  String? fromNamesToSingleName(String? names) {
     if (names == null) {
       return null;
     }
@@ -105,25 +105,25 @@ class Converters {
     return Color(int.parse(buffer.toString(), radix: 16));
   }
 
-  String fromColorToHex(Color color) {
+  String? fromColorToHex(Color? color) {
     if (color == null) {
       return null;
     }
     return '0x${color.value.toRadixString(16).padLeft(8, '0')}';
   }
 
-  IconData fromHexToIconData(String hexString) {
+  IconData? fromHexToIconData(String hexString) {
     if (hexString == null) {
       return null;
     }
-    final int iconCode = int.tryParse(hexString);
+    final int? iconCode = int.tryParse(hexString);
     if (iconCode == null) {
       return null;
     }
     return IconData(iconCode, fontFamily: 'MaterialIcons');
   }
 
-  String fromNamesToFullName(String firstNames, String lastNames) {
+  String fromNamesToFullName(String? firstNames, String? lastNames) {
     return '${fromNamesToSingleName(firstNames) ?? ''} ${fromNamesToSingleName(lastNames) ?? ''}'.trim();
   }
 
@@ -215,9 +215,9 @@ class Converters {
     }
 
     if (isFuture) {
-      return fromAnyToNumber(value, comma: true, decimals: 0) + sufix + ' res';
+      return fromAnyToNumber(value, comma: true, decimals: 0)! + sufix + ' res';
     } else {
-      return fromAnyToNumber(value, comma: true, decimals: 0) + sufix;
+      return fromAnyToNumber(value, comma: true, decimals: 0)! + sufix;
     }
   }
 
@@ -268,9 +268,9 @@ class Converters {
     }
 
     if (isFuture) {
-      return fromAnyToNumber(value, comma: true, decimals: 0) + sufix + ' res';
+      return fromAnyToNumber(value, comma: true, decimals: 0)! + sufix + ' res';
     } else {
-      return fromAnyToNumber(value, comma: true, decimals: 0) + sufix;
+      return fromAnyToNumber(value, comma: true, decimals: 0)! + sufix;
     }
   }
 
@@ -289,7 +289,7 @@ class Converters {
     return '${fromAnyToNumber(value, comma: true, decimals: 0)} $sufix';
   }
 
-  String fromAnyToNumber(value, {int decimals, bool comma, String prefix, String sufix}) {
+  String? fromAnyToNumber(value, {int? decimals, bool? comma, String? prefix, String? sufix}) {
     if (value == null) {
       return null;
     }
@@ -303,7 +303,7 @@ class Converters {
     return (prefix ?? '') + result + (sufix ?? '');
   }
 
-  String fromDateToFullDateString(DateTime date, {bool seconds, bool time}) {
+  String fromDateToFullDateString(DateTime date, {bool? seconds, bool? time}) {
     if (date == null) {
       return null;
     }
@@ -329,7 +329,7 @@ class Converters {
     return '$feets\' $inches\'\'';
   }
 
-  String fromDateToLocalizedDate(DateTime date, {bool withTime}) {
+  String fromDateToLocalizedDate(DateTime date, {bool? withTime}) {
     if (date == null) return null;
 
     if (withTime == true) {
@@ -339,14 +339,14 @@ class Converters {
     }
   }
 
-  String fromDateToLocalizedTime(DateTime date, {bool duration}) {
+  String fromDateToLocalizedTime(DateTime date, {bool? duration}) {
     if (date == null) return null;
     final prefix = DateFormat.jms(translate('anxeb.formats.date_locale')).format(date.toLocal()).replaceAll('.', '').replaceAll(' ', '').toUpperCase();
 
     return duration == false ? prefix.toUpperCase() : translate('anxeb.formats.date_duration', args: {"date": prefix, "duration": fromDateToDurationCaption(date.toLocal())}).toUpperCase();
   }
 
-  String fromDateToHumanString(DateTime date, {bool complete, bool withTime, String timeSeparator}) {
+  String? fromDateToHumanString(DateTime? date, {bool? complete, bool? withTime, String? timeSeparator}) {
     if (date == null) {
       return null;
     }
@@ -413,7 +413,7 @@ class Converters {
     }
   }
 
-  double fromAnyToDouble(value, {int decimals}) {
+  double? fromAnyToDouble(value, {int? decimals}) {
     if (value == null) {
       return null;
     }
@@ -424,7 +424,7 @@ class Converters {
     }
   }
 
-  double fromStringToDouble(String value, {int decimals}) {
+  double? fromStringToDouble(String value, {int? decimals}) {
     if (value != null && value.isNotEmpty) {
       value = value.replaceAll(',', '');
       if (value.startsWith('.')) {
@@ -475,7 +475,7 @@ class Converters {
     return result.join(' ');
   }
 
-  int fromStringToPositive(String value) {
+  int? fromStringToPositive(String value) {
     if (value != null && value.isNotEmpty) {
       value = value.replaceAll(',', '');
       var result = int.parse(value);
@@ -485,7 +485,7 @@ class Converters {
     }
   }
 
-  int fromStringToInteger(String value) {
+  int? fromStringToInteger(String value) {
     if (value != null && value.isNotEmpty) {
       value = value.replaceAll(',', '');
       return int.parse(value);
@@ -495,12 +495,12 @@ class Converters {
   }
 
   Future<MultipartFile> fromPathToMultipartFile(path) async {
-    var contentType = lookupMimeType(path);
+    var contentType = lookupMimeType(path)!;
     return await MultipartFile.fromFile(path, filename: Path.basename(path), contentType: MediaType.parse(contentType));
   }
 
   MultipartFile fromBytesToMultipartFile(String fileName, data) {
-    var contentType = lookupMimeType(fileName);
+    var contentType = lookupMimeType(fileName)!;
     return MultipartFile.fromBytes(data, filename: Path.basename(fileName), contentType: MediaType.parse(contentType));
   }
 
@@ -508,7 +508,7 @@ class Converters {
     return FormData.fromMap(map);
   }
 
-  int fromAnyToInteger(value) {
+  int? fromAnyToInteger(value) {
     if (value == null) {
       return null;
     }
@@ -523,7 +523,7 @@ class Converters {
     return DateTime.parse(text);
   }
 
-  String fromIndexToMonth(int month) {
+  String? fromIndexToMonth(int? month) {
     switch (month) {
       case 1:
         return translate('anxeb.common.months.jan');

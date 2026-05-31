@@ -6,42 +6,42 @@ import '../../middleware/device.dart';
 
 enum BarcodeInputFieldType { numeric, alphanumeric }
 
-class BarcodeInputField extends FieldWidget<String> {
-  final TextEditingController controller;
-  final BarcodeInputFieldType type;
-  final bool autofocus;
-  final TextInputAction action;
-  final bool canSelect;
-  final String hint;
-  final String prefix;
-  final String suffix;
-  final bool autoflash;
-  final ValueChanged<String> onScan;
+class BarcodeInputField extends FieldWidget<String?> {
+  final TextEditingController? controller;
+  final BarcodeInputFieldType? type;
+  final bool? autofocus;
+  final TextInputAction? action;
+  final bool? canSelect;
+  final String? hint;
+  final String? prefix;
+  final String? suffix;
+  final bool? autoflash;
+  final ValueChanged<String?>? onScan;
 
   BarcodeInputField({
-    @required Scope scope,
-    Key key,
-    @required String name,
-    String group,
-    String label,
-    IconData icon,
-    EdgeInsets margin,
-    EdgeInsets padding,
-    bool readonly,
-    bool visible,
-    ValueChanged<String> onSubmitted,
-    ValueChanged<String> onApplied,
-    ValueChanged<String> onChanged,
-    GestureTapCallback onTab,
-    GestureTapCallback onBlur,
-    GestureTapCallback onFocus,
-    FormFieldValidator<String> validator,
-    String Function(dynamic value) parser,
-    FieldFocusType focusType,
-    bool selected,
-    Future<String> Function() fetcher,
-    Function(String value) applier,
-    FieldWidgetTheme theme,
+    required Scope? scope,
+    Key? key,
+    required String name,
+    String? group,
+    String? label,
+    IconData? icon,
+    EdgeInsets? margin,
+    EdgeInsets? padding,
+    bool? readonly,
+    bool? visible,
+    ValueChanged<String?>? onSubmitted,
+    ValueChanged<String?>? onApplied,
+    ValueChanged<String?>? onChanged,
+    GestureTapCallback? onTab,
+    GestureTapCallback? onBlur,
+    GestureTapCallback? onFocus,
+    FormFieldValidator<String>? validator,
+    String Function(dynamic value)? parser,
+    FieldFocusType? focusType,
+    bool? selected,
+    Future<String?> Function()? fetcher,
+    Function(String? value)? applier,
+    FieldWidgetTheme? theme,
     this.controller,
     this.type,
     this.autofocus,
@@ -84,9 +84,9 @@ class BarcodeInputField extends FieldWidget<String> {
 }
 
 class _BarcodeInputFieldState extends Field<String, BarcodeInputField> {
-  TextEditingController _controller = TextEditingController();
-  bool _editing;
-  bool _tabbed;
+  TextEditingController? _controller = TextEditingController();
+  bool? _editing;
+  bool? _tabbed;
 
   _BarcodeInputFieldState() {
     _controller = TextEditingController();
@@ -102,14 +102,14 @@ class _BarcodeInputFieldState extends Field<String, BarcodeInputField> {
   }
 
   @override
-  void focus({String warning}) {
+  void focus({String? warning}) {
     select();
     super.focus(warning: warning);
   }
 
   @override
   void select() {
-    _controller.selection = TextSelection(baseOffset: 0, extentOffset: _controller.text.length);
+    _controller!.selection = TextSelection(baseOffset: 0, extentOffset: _controller!.text.length);
   }
 
   @override
@@ -122,7 +122,7 @@ class _BarcodeInputFieldState extends Field<String, BarcodeInputField> {
   void onBlur() {
     if (_editing == true) {
       _editing = false;
-      super.submit(_controller.text);
+      super.submit(_controller!.text);
     }
     super.onBlur();
   }
@@ -144,18 +144,18 @@ class _BarcodeInputFieldState extends Field<String, BarcodeInputField> {
     if (mounted) {
       setState(() {
         _editing = false;
-        _controller.clear();
+        _controller!.clear();
       });
     } else {
       _editing = false;
-      _controller.clear();
+      _controller!.clear();
     }
   }
 
   @override
   void present() {
-    _controller.text = value != null ? value.toString() : '';
-    _controller.text = _controller.text.toUpperCase();
+    _controller!.text = value != null ? value.toString() : '';
+    _controller!.text = _controller!.text.toUpperCase();
   }
 
   void _scan() async {
@@ -163,7 +163,7 @@ class _BarcodeInputFieldState extends Field<String, BarcodeInputField> {
     var $value = await Device.scan(scope: widget.scope, autoflash: widget.autoflash);
     if ($value != null) {
       super.value = $value;
-      _controller.selection = TextSelection(baseOffset: _controller.text.length, extentOffset: _controller.text.length);
+      _controller!.selection = TextSelection(baseOffset: _controller!.text.length, extentOffset: _controller!.text.length);
       validate();
       widget?.onScan?.call(value);
       widget?.onSubmitted?.call(value);
@@ -194,11 +194,11 @@ class _BarcodeInputFieldState extends Field<String, BarcodeInputField> {
           _tabbed = false;
         } else {
           _editing = false;
-          if (!focusNode.hasFocus) {
+          if (!focusNode!.hasFocus) {
             focus();
           }
           if (widget.onTab != null) {
-            widget.onTab();
+            widget.onTab!();
           }
         }
       },
@@ -208,24 +208,24 @@ class _BarcodeInputFieldState extends Field<String, BarcodeInputField> {
         }
         _editing = true;
         if (widget.onChanged != null) {
-          widget.onChanged(value);
+          widget.onChanged!(value);
         }
       },
       textAlign: TextAlign.left,
       decoration: InputDecoration(
         filled: true,
-        contentPadding: (widget.icon != null ? widget.scope.application.settings.fields.contentPaddingWithIcon : widget.scope.application.settings.fields.contentPaddingNoIcon) ?? EdgeInsets.only(left: widget.icon == null ? 10 : 0, top: widget.label == null ? 12 : 7, bottom: 7, right: 0),
+        contentPadding: (widget.icon != null ? widget.scope!.application!.settings!.fields!.contentPaddingWithIcon : widget.scope!.application!.settings!.fields!.contentPaddingNoIcon) ?? EdgeInsets.only(left: widget.icon == null ? 10 : 0, top: widget.label == null ? 12 : 7, bottom: 7, right: 0),
         prefixIcon: widget.icon != null
             ? Icon(
                 widget.icon,
-                color: widget.scope.application.settings.colors.primary,
+                color: widget.scope!.application!.settings!.colors!.primary,
               )
             : null,
-        labelText: value != null ? (widget.theme?.fixedLabel == true ? widget.label.toUpperCase() : widget.label) : null,
+        labelText: value != null ? (widget.theme?.fixedLabel == true ? widget.label!.toUpperCase() : widget.label) : null,
         labelStyle: widget.theme?.fixedLabel == true
             ? TextStyle(
                 fontWeight: widget.theme?.labelFontWeight ?? FontWeight.w500,
-                color: warning != null ? (widget.theme?.dangerColor ?? widget.scope.application.settings.colors.danger) : (widget.theme?.labelColor ?? widget.scope.application.settings.colors.primary),
+                color: warning != null ? (widget.theme?.dangerColor ?? widget.scope!.application!.settings!.colors!.danger) : (widget.theme?.labelColor ?? widget.scope!.application!.settings!.colors!.primary),
                 letterSpacing: widget.theme?.labelLetterSpacing ?? 0.8,
                 fontSize: widget.theme?.labelFontSize ?? 15,
                 fontFamily: widget.theme?.labelFontFamily,
@@ -240,24 +240,24 @@ class _BarcodeInputFieldState extends Field<String, BarcodeInputField> {
                 : widget.theme?.labelStyle),
         floatingLabelBehavior: widget.theme?.fixedLabel == true ? FloatingLabelBehavior.always : null,
         hintText: widget.hint,
-        hintStyle: widget.scope.application.settings.fields.hintStyle,
-        iconColor: widget.scope.application.settings.fields.iconColor,
-        suffixIconColor: widget.scope.application.settings.fields.suffixIconColor,
-        prefixStyle: widget.theme?.prefixStyle ?? TextStyle(color: widget.scope.application.settings.colors.text, fontSize: 16),
-        suffixStyle: widget.theme?.suffixStyle ?? TextStyle(color: widget.scope.application.settings.colors.text, fontSize: 16),
+        hintStyle: widget.scope!.application!.settings!.fields!.hintStyle,
+        iconColor: widget.scope!.application!.settings!.fields!.iconColor,
+        suffixIconColor: widget.scope!.application!.settings!.fields!.suffixIconColor,
+        prefixStyle: widget.theme?.prefixStyle ?? TextStyle(color: widget.scope!.application!.settings!.colors!.text, fontSize: 16),
+        suffixStyle: widget.theme?.suffixStyle ?? TextStyle(color: widget.scope!.application!.settings!.colors!.text, fontSize: 16),
         prefixText: widget.prefix,
         suffixText: widget.suffix,
         errorText: warning,
-        border: widget.theme?.borderRadius != null ? UnderlineInputBorder(borderSide: BorderSide.none, borderRadius: widget.theme?.borderRadius) : (widget.theme?.border ?? widget.scope.application.settings.fields.border ?? UnderlineInputBorder(borderSide: BorderSide.none, borderRadius: BorderRadius.all(Radius.circular(8)))),
-        disabledBorder: widget.theme?.borderless == true ? null : (widget.theme?.disabledBorder ?? widget.scope.application.settings.fields.disabledBorder),
-        enabledBorder: widget.theme?.borderless == true ? null : (widget.theme?.enabledBorder ?? widget.scope.application.settings.fields.enabledBorder),
-        focusedBorder: widget.theme?.borderless == true ? null : (widget.theme?.focusedBorder ?? widget.scope.application.settings.fields.focusedBorder),
-        errorBorder: widget.theme?.borderless == true ? null : (widget.theme?.errorBorder ?? widget.scope.application.settings.fields.errorBorder),
-        focusedErrorBorder: widget.theme?.borderless == true ? null : (widget.theme?.focusedErrorBorder ?? widget.scope.application.settings.fields.focusedErrorBorder),
-        fillColor: focused ? (widget.theme?.focusColor ?? widget.scope.application.settings.fields.focusColor ?? widget.scope.application.settings.colors.focus) : (widget.theme?.fillColor ?? widget.scope.application.settings.fields.fillColor ?? widget.scope.application.settings.colors.input),
-        hoverColor: widget.theme?.hoverColor ?? widget.scope.application.settings.fields.hoverColor,
-        errorStyle: widget.theme?.errorStyle ?? widget.scope.application.settings.fields.errorStyle,
-        isDense: widget.theme?.isDense != null ? widget.theme?.isDense : (widget.scope.application.settings.fields.isDense != null ? widget.scope.application.settings.fields.isDense : false),
+        border: widget.theme?.borderRadius != null ? UnderlineInputBorder(borderSide: BorderSide.none, borderRadius: widget.theme?.borderRadius!) : (widget.theme?.border ?? widget.scope!.application!.settings!.fields!.border ?? UnderlineInputBorder(borderSide: BorderSide.none, borderRadius: BorderRadius.all(Radius.circular(8)))),
+        disabledBorder: widget.theme?.borderless == true ? null : (widget.theme?.disabledBorder as InputBorder? ?? widget.scope!.application!.settings!.fields!.disabledBorder),
+        enabledBorder: widget.theme?.borderless == true ? null : (widget.theme?.enabledBorder as InputBorder? ?? widget.scope!.application!.settings!.fields!.enabledBorder),
+        focusedBorder: widget.theme?.borderless == true ? null : (widget.theme?.focusedBorder as InputBorder? ?? widget.scope!.application!.settings!.fields!.focusedBorder),
+        errorBorder: widget.theme?.borderless == true ? null : (widget.theme?.errorBorder as InputBorder? ?? widget.scope!.application!.settings!.fields!.errorBorder),
+        focusedErrorBorder: widget.theme?.borderless == true ? null : (widget.theme?.focusedErrorBorder as InputBorder? ?? widget.scope!.application!.settings!.fields!.focusedErrorBorder),
+        fillColor: focused ? (widget.theme?.focusColor ?? widget.scope!.application!.settings!.fields!.focusColor ?? widget.scope!.application!.settings!.colors!.focus) : (widget.theme?.fillColor ?? widget.scope!.application!.settings!.fields!.fillColor ?? widget.scope!.application!.settings!.colors!.input),
+        hoverColor: widget.theme?.hoverColor ?? widget.scope!.application!.settings!.fields!.hoverColor,
+        errorStyle: widget.theme?.errorStyle ?? widget.scope!.application!.settings!.fields!.errorStyle,
+        isDense: widget.theme?.isDense != null ? widget.theme?.isDense : (widget.scope!.application!.settings!.fields!.isDense != null ? widget.scope!.application!.settings!.fields!.isDense : false),
         suffixIcon: GestureDetector(
           dragStartBehavior: DragStartBehavior.down,
           behavior: HitTestBehavior.opaque,
@@ -267,11 +267,11 @@ class _BarcodeInputFieldState extends Field<String, BarcodeInputField> {
             }
             _tabbed = true;
 
-            if (focused && warning == null && _controller.text.length > 0) {
+            if (focused && warning == null && _controller!.text.length > 0) {
               _editing = false;
-              super.submit(_controller.text);
+              super.submit(_controller!.text);
             } else {
-              if (_controller.text.length > 0) {
+              if (_controller!.text.length > 0) {
                 clear();
               } else {
                 _scan();
@@ -289,13 +289,13 @@ class _BarcodeInputFieldState extends Field<String, BarcodeInputField> {
     if (widget.readonly == true) {
       return Icon(Icons.lock_outline, color: widget.theme?.suffixIconReadonlyColor ?? widget.theme?.suffixIconColor, size: widget.theme?.suffixIconSize);
     }
-    if (focused && warning == null && _controller.text.length > 0) {
-      return Icon(Icons.done, color: widget.theme?.suffixIconSuccessColor ?? widget.scope.application.settings.colors.success);
+    if (focused && warning == null && _controller!.text.length > 0) {
+      return Icon(Icons.done, color: widget.theme?.suffixIconSuccessColor ?? widget.scope!.application!.settings!.colors!.success);
     } else {
-      if (_controller.text.length > 0) {
-        return Icon(Icons.clear, color: widget.theme?.suffixIconColor ?? widget.scope.application.settings.colors.primary);
+      if (_controller!.text.length > 0) {
+        return Icon(Icons.clear, color: widget.theme?.suffixIconColor ?? widget.scope!.application!.settings!.colors!.primary);
       } else {
-        return Icon(Icons.filter_center_focus, color: warning != null ? (widget.theme?.suffixIconDangerColor ?? widget.scope.application.settings.colors.danger) : (widget.theme?.suffixIconColor ?? widget.scope.application.settings.colors.primary));
+        return Icon(Icons.filter_center_focus, color: warning != null ? (widget.theme?.suffixIconDangerColor ?? widget.scope!.application!.settings!.colors!.danger) : (widget.theme?.suffixIconColor ?? widget.scope!.application!.settings!.colors!.primary));
       }
     }
   }

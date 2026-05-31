@@ -6,18 +6,18 @@ import '../middleware/menu.dart';
 class PageNavigator extends StatefulWidget {
   final Application application;
   final bool Function(Anxeb.MenuItem item) isActive;
-  final bool Function() isVisible;
-  final List<MenuGroup> Function() groups;
-  final String Function() role;
-  final List<String> Function() roles;
-  final Widget Function() header;
-  final Widget Function() footer;
-  final Color backgroundColor;
+  final bool Function()? isVisible;
+  final List<MenuGroup> Function()? groups;
+  final String Function()? role;
+  final List<String> Function()? roles;
+  final Widget Function()? header;
+  final Widget Function()? footer;
+  final Color? backgroundColor;
 
   PageNavigator({
-    Key key,
-    @required this.application,
-    @required this.isActive,
+    Key? key,
+    required this.application,
+    required this.isActive,
     this.isVisible,
     this.groups,
     this.role,
@@ -32,21 +32,21 @@ class PageNavigator extends StatefulWidget {
 }
 
 class _PageNavigatorState extends State<PageNavigator> {
-  ScrollController _scrollController;
-  bool _showTopButton;
-  bool _showDownButton;
-  List<MenuGroup> _groups;
-  String _role;
-  List<String> _roles;
-  Widget _header;
-  Widget _footer;
+  ScrollController? _scrollController;
+  bool? _showTopButton;
+  bool? _showDownButton;
+  List<MenuGroup>? _groups;
+  String? _role;
+  List<String>? _roles;
+  Widget? _header;
+  Widget? _footer;
 
   @override
   void initState() {
     _scrollController = ScrollController();
-    _scrollController.addListener(() {
-      final showTop = _scrollController.offset > 0;
-      final showDown = _scrollController.offset < _scrollController.position.maxScrollExtent - 5;
+    _scrollController!.addListener(() {
+      final showTop = _scrollController!.offset > 0;
+      final showDown = _scrollController!.offset < _scrollController!.position.maxScrollExtent - 5;
 
       if (_showTopButton != showTop) {
         setState(() {
@@ -65,15 +65,15 @@ class _PageNavigatorState extends State<PageNavigator> {
 
   @override
   Widget build(BuildContext context) {
-    _groups = widget.groups();
+    _groups = widget.groups!();
     _role = widget.role?.call();
     _roles = widget.roles?.call();
     _header = widget.header?.call();
     _footer = widget.footer?.call();
 
     Future.delayed(Duration(milliseconds: 0)).then((value) => mounted == true ? setState(() {}) : null);
-    if (_showDownButton == null && _scrollController.hasClients == true) {
-      _showDownButton = _scrollController.offset < _scrollController.position.maxScrollExtent - 5;
+    if (_showDownButton == null && _scrollController!.hasClients == true) {
+      _showDownButton = _scrollController!.offset < _scrollController!.position.maxScrollExtent - 5;
     }
 
     if (_groups?.isEmpty == true || widget.isVisible?.call() == false) {
@@ -95,7 +95,7 @@ class _PageNavigatorState extends State<PageNavigator> {
                     child: Padding(
                       padding: const EdgeInsets.symmetric(vertical: 4),
                       child: Column(
-                        children: _groups.map(($group) => _buildItem($group)).toList() + (_footer != null ? [_footer] : []),
+                        children: _groups!.map(($group) => _buildItem($group)).toList() + (_footer != null ? [_footer!] : []),
                       ),
                     ),
                   ),
@@ -106,7 +106,7 @@ class _PageNavigatorState extends State<PageNavigator> {
                         icon: Icons.arrow_drop_up_sharp,
                         visible: _showTopButton == true,
                         onTap: () {
-                          _scrollController.position.animateTo(0, duration: Duration(milliseconds: 500), curve: Curves.decelerate);
+                          _scrollController!.position.animateTo(0, duration: Duration(milliseconds: 500), curve: Curves.decelerate);
                         }),
                     Expanded(
                       child: Container(),
@@ -115,7 +115,7 @@ class _PageNavigatorState extends State<PageNavigator> {
                         icon: Icons.arrow_drop_down_sharp,
                         visible: _showDownButton == true,
                         onTap: () {
-                          _scrollController.position.animateTo(_scrollController.position.maxScrollExtent, duration: Duration(milliseconds: 500), curve: Curves.decelerate);
+                          _scrollController!.position.animateTo(_scrollController!.position.maxScrollExtent, duration: Duration(milliseconds: 500), curve: Curves.decelerate);
                         }),
                   ],
                 )
@@ -127,7 +127,7 @@ class _PageNavigatorState extends State<PageNavigator> {
     );
   }
 
-  Widget _getAnimatedButton({IconData icon, bool visible, Function() onTap}) {
+  Widget _getAnimatedButton({IconData? icon, required bool visible, Function()? onTap}) {
     return Material(
       color: widget.backgroundColor ?? Colors.black,
       child: InkWell(
@@ -164,14 +164,14 @@ class _PageNavigatorState extends State<PageNavigator> {
   }
 
   Widget _buildItem(Anxeb.MenuItem $item) {
-    var $activeColor = widget.application.settings.colors.active;
-    var $error = $item.error ?? ($item.isError != null ? $item.isError() : null);
+    var $activeColor = widget.application.settings!.colors!.active;
+    var $error = $item.error ?? ($item.isError != null ? $item.isError!() : null);
     var $active = _isItemActive($item);
     var $fontSize = 10.0;
-    var $hidden = $item.visible == false || ($item.isVisible != null && $item.isVisible() == false);
-    var $unauthorized = (_role != null && $item.roles != null && !$item.roles.contains(_role)) || (_roles != null && $item.roles != null && !_roles.any(($role) => $item.roles.contains($role)));
-    var $disabled = $item.isDisabled != null ? $item.isDisabled() : null;
-    var $enabled = $disabled == true ? false : ($item.enabled != null ? $item.enabled : ($item.isEnabled != null ? $item.isEnabled() : null));
+    var $hidden = $item.visible == false || ($item.isVisible != null && $item.isVisible!() == false);
+    var $unauthorized = (_role != null && $item.roles != null && !$item.roles!.contains(_role)) || (_roles != null && $item.roles != null && !_roles!.any(($role) => $item.roles!.contains($role)));
+    var $disabled = $item.isDisabled != null ? $item.isDisabled!() : null;
+    var $enabled = $disabled == true ? false : ($item.enabled != null ? $item.enabled : ($item.isEnabled != null ? $item.isEnabled!() : null));
 
     if ($hidden || $unauthorized) {
       return Container();
@@ -195,7 +195,7 @@ class _PageNavigatorState extends State<PageNavigator> {
 
     if ($enabled == false) {
       $itemStyle = TextStyle(
-        color: $error != null ? widget.application.settings.colors.danger.withAlpha(150) : widget.application.settings.colors.text.withAlpha(90),
+        color: $error != null ? widget.application.settings!.colors!.danger.withAlpha(150) : widget.application.settings!.colors!.text.withAlpha(90),
         fontSize: $fontSize,
         letterSpacing: 0.5,
         fontWeight: FontWeight.w400,
@@ -226,7 +226,7 @@ class _PageNavigatorState extends State<PageNavigator> {
               mainAxisSize: MainAxisSize.max,
               children: [
                 Text(
-                  $item.caption().toUpperCase(),
+                  $item.caption!().toUpperCase(),
                   overflow: TextOverflow.visible,
                   textAlign: TextAlign.center,
                   style: $itemStyle,
@@ -239,7 +239,7 @@ class _PageNavigatorState extends State<PageNavigator> {
                   padding: const EdgeInsets.only(top: 5),
                   child: Text($error.toUpperCase(),
                       style: TextStyle(
-                        color: $enabled == false ? widget.application.settings.colors.danger.withAlpha(150) : widget.application.settings.colors.danger,
+                        color: $enabled == false ? widget.application.settings!.colors!.danger.withAlpha(150) : widget.application.settings!.colors!.danger,
                         fontSize: 11,
                         letterSpacing: 0.2,
                         fontWeight: FontWeight.w400,
@@ -266,7 +266,7 @@ class _PageNavigatorState extends State<PageNavigator> {
             hoverColor: Colors.white24,
             onTap: () async {
               if ($item.onTab != null) {
-                var result = await $item.onTab();
+                var result = await $item.onTab!();
                 if (result == false) {
                   return;
                 }
@@ -278,8 +278,8 @@ class _PageNavigatorState extends State<PageNavigator> {
     );
   }
 
-  bool _isItemActive(Anxeb.MenuItem item) {
-    var result = item.active != null ? item.active : (item.isActive != null ? item.isActive() : null);
+  bool? _isItemActive(Anxeb.MenuItem item) {
+    var result = item.active != null ? item.active : (item.isActive != null ? item.isActive!() : null);
     if (result == null && widget.isActive != null) {
       return widget.isActive(item);
     }

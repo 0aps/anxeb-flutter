@@ -7,31 +7,31 @@ class FormDialog<V, A extends Application> extends ScopeDialog<V> {
   final V model;
   final String title;
   final double width;
-  final double height;
-  final String subtitle;
-  final IconData icon;
-  final EdgeInsets headerPadding;
-  final EdgeInsets contentPadding;
-  final EdgeInsets footerPadding;
-  final EdgeInsets insetPadding;
-  final BorderRadius borderRadius;
-  final MainAxisAlignment buttonAlignment;
-  final bool dismissable;
+  final double? height;
+  final String? subtitle;
+  final IconData? icon;
+  final EdgeInsets? headerPadding;
+  final EdgeInsets? contentPadding;
+  final EdgeInsets? footerPadding;
+  final EdgeInsets? insetPadding;
+  final BorderRadius? borderRadius;
+  final MainAxisAlignment? buttonAlignment;
+  final bool? dismissable;
 
-  Radius _cornerRadius;
-  FormScope<A> _scope;
-  Color _headerFillColor;
-  Color _footerFillColor;
-  EdgeInsets _headerPadding;
+  late Radius _cornerRadius;
+  FormScope<A>? _scope;
+  Color? _headerFillColor;
+  Color? _footerFillColor;
+  EdgeInsets? _headerPadding;
   FocusNode _focusNode = FocusNode();
   GlobalKey _tabsKey = GlobalKey();
-  int _index;
+  int? _index;
 
   FormDialog(
     Scope scope, {
-    @required this.model,
-    @required this.title,
-    @required this.width,
+    required this.model,
+    required this.title,
+    required this.width,
     this.height,
     this.subtitle,
     this.icon,
@@ -42,24 +42,24 @@ class FormDialog<V, A extends Application> extends ScopeDialog<V> {
     this.borderRadius,
     this.buttonAlignment,
     this.dismissable,
-    bool dismissible,
-    Key key,
+    bool? dismissible,
+    Key? key,
   }) : super(scope) {
     super.dismissible = dismissible != null ? dismissible : (this.buttons == null);
-    _cornerRadius = Radius.circular(scope.application.settings.dialogs.dialogRadius ?? 20.0);
+    _cornerRadius = Radius.circular(scope.application!.settings!.dialogs!.dialogRadius ?? 20.0);
   }
 
   @protected
-  void init(FormScope<A> scope) {}
+  void init(FormScope<A>? scope) {}
 
   @protected
-  Widget body(FormScope<A> scope) => null;
+  Widget? body(FormScope<A>? scope) => null;
 
   @protected
-  List<TabItem> tabs(FormScope<A> scope) => [];
+  List<TabItem> tabs(FormScope<A>? scope) => [];
 
   @protected
-  List<FormButton> buttons(FormScope<A> scope) => [];
+  List<FormButton> buttons(FormScope<A>? scope) => [];
 
   @override
   Widget build(BuildContext context) {
@@ -78,13 +78,13 @@ class FormDialog<V, A extends Application> extends ScopeDialog<V> {
         final $header = _getDialogHeader();
 
         final $dialog = AlertDialog(
-          shape: RoundedRectangleBorder(borderRadius: borderRadius ?? BorderRadius.all(Radius.circular(scope.application.settings.dialogs.dialogRadius ?? 20.0))),
+          shape: RoundedRectangleBorder(borderRadius: borderRadius ?? BorderRadius.all(Radius.circular(scope.application!.settings!.dialogs!.dialogRadius ?? 20.0))),
           contentPadding: EdgeInsets.zero,
           buttonPadding: EdgeInsets.zero,
           actionsPadding: EdgeInsets.zero,
           titlePadding: EdgeInsets.zero,
           insetPadding: insetPadding ?? EdgeInsets.symmetric(horizontal: 40.0, vertical: 24.0),
-          contentTextStyle: TextStyle(fontSize: title != null ? 16.4 : 20, color: scope.application.settings.colors.text, fontWeight: FontWeight.w400),
+          contentTextStyle: TextStyle(fontSize: title != null ? 16.4 : 20, color: scope.application!.settings!.colors!.text, fontWeight: FontWeight.w400),
           title: $header,
           content: $content,
         );
@@ -97,7 +97,7 @@ class FormDialog<V, A extends Application> extends ScopeDialog<V> {
           focusNode: _focusNode,
           onKey: (value) {
             if (value.isKeyPressed(LogicalKeyboardKey.escape)) {
-              Navigator.of(_context).pop(null);
+              Navigator.of(_context!).pop(null);
             }
           },
           child: GestureDetector(
@@ -111,14 +111,14 @@ class FormDialog<V, A extends Application> extends ScopeDialog<V> {
     );
   }
 
-  Widget _getTabsWidget() {
+  Widget? _getTabsWidget() {
     final $tabs = tabs?.call(_scope);
     if ($tabs == null || $tabs.isEmpty == true) {
       return null;
     }
 
-    _headerFillColor = scope.application.settings.dialogs.headerColor ?? Color(0xfff0f0f0);
-    _footerFillColor = scope.application.settings.dialogs.footerColor;
+    _headerFillColor = scope.application!.settings!.dialogs!.headerColor ?? Color(0xfff0f0f0);
+    _footerFillColor = scope.application!.settings!.dialogs!.footerColor;
     _headerPadding = EdgeInsets.only(left: 18, top: 18, right: 18, bottom: 6);
 
     return Column(
@@ -138,12 +138,12 @@ class FormDialog<V, A extends Application> extends ScopeDialog<V> {
                 Material(
                   color: _headerFillColor,
                   child: TabBar(
-                    indicatorColor: scope.application.settings.colors.success,
+                    indicatorColor: scope.application!.settings!.colors!.success,
                     indicatorPadding: EdgeInsets.zero,
                     padding: EdgeInsets.zero,
                     labelPadding: EdgeInsets.zero,
                     onTap: (index) {
-                      _scope.rasterize(() {
+                      _scope!.rasterize(() {
                         _index = index;
                       });
                     },
@@ -155,12 +155,12 @@ class FormDialog<V, A extends Application> extends ScopeDialog<V> {
                                   mainAxisAlignment: MainAxisAlignment.center,
                                   children: [
                                     Container(
-                                      child: $tab.icon == null ? null : Icon($tab.icon(), color: scope.application.settings.colors.primary, size: 18),
+                                      child: $tab.icon == null ? null : Icon($tab.icon!(), color: scope.application!.settings!.colors!.primary, size: 18),
                                       padding: $tab.icon == null ? null : EdgeInsets.only(right: 4, top: 2),
                                     ),
                                     Text(
-                                      $tab.caption(),
-                                      style: TextStyle(color: scope.application.settings.colors.primary, fontWeight: FontWeight.w400, fontSize: 14, height: 1.1),
+                                      $tab.caption!(),
+                                      style: TextStyle(color: scope.application!.settings!.colors!.primary, fontWeight: FontWeight.w400, fontSize: 14, height: 1.1),
                                     ),
                                   ],
                                 ),
@@ -174,7 +174,7 @@ class FormDialog<V, A extends Application> extends ScopeDialog<V> {
                   child: Container(
                     padding: contentPadding ?? EdgeInsets.only(left: 18, right: 18, top: 18),
                     child: TabBarView(
-                      children: $tabs.map((e) => e.body()).toList(),
+                      children: $tabs.map((e) => e.body!()).toList(),
                     ),
                   ),
                 )
@@ -187,7 +187,7 @@ class FormDialog<V, A extends Application> extends ScopeDialog<V> {
     );
   }
 
-  Widget _getBodyWidget() {
+  Widget? _getBodyWidget() {
     final $body = body?.call(_scope);
     if ($body == null) {
       return null;
@@ -230,25 +230,25 @@ class FormDialog<V, A extends Application> extends ScopeDialog<V> {
             AnimatedSize(
               duration: Duration(milliseconds: 200),
               curve: Curves.fastOutSlowIn,
-              child: _scope.warning == null
+              child: _scope!.warning == null
                   ? Container()
                   : Container(
                       padding: const EdgeInsets.only(left: 4, right: 4, top: 4, bottom: 6),
                       margin: EdgeInsets.only(bottom: 18),
                       decoration: BoxDecoration(
                         color: Colors.red,
-                        borderRadius: BorderRadius.all(Radius.circular(scope.application.settings.dialogs.buttonRadius)),
+                        borderRadius: BorderRadius.all(Radius.circular(scope.application!.settings!.dialogs!.buttonRadius!)),
                       ),
                       child: Row(
                         children: [
                           Container(
-                            child: Icon(_scope.warning?.icon ?? AnxebIcons.Typicons.warning, color: Colors.white, size: 16),
+                            child: Icon(_scope!.warning?.icon ?? AnxebIcons.Typicons.warning, color: Colors.white, size: 16),
                             padding: EdgeInsets.only(left: 13, right: 13),
                           ),
                           Expanded(
-                            child: _scope.warning?.body ??
+                            child: _scope!.warning?.body ??
                                 Text(
-                                  _scope.warning?.message ?? '',
+                                  _scope!.warning?.message ?? '',
                                   softWrap: true,
                                   style: TextStyle(color: Colors.white, fontSize: 14, fontWeight: FontWeight.w500),
                                 ),
@@ -262,7 +262,7 @@ class FormDialog<V, A extends Application> extends ScopeDialog<V> {
                               size: 24,
                               icon: Icons.close,
                               action: () async {
-                                _scope.warning = null;
+                                _scope!.warning = null;
                               },
                             ),
                             padding: EdgeInsets.only(left: 10, right: 8),
@@ -276,12 +276,12 @@ class FormDialog<V, A extends Application> extends ScopeDialog<V> {
               children: formButtons.where(($button) => $button.visible != false).map(($button) {
                 var button = TextButton(
                   caption: $button.caption,
-                  padding: $button.icon != null ? (scope.application.settings.dialogs.buttonPaddingWithIcon ?? EdgeInsets.only(left: 14, right: 18, top: 6, bottom: 6)) : (scope.application.settings.dialogs.buttonPaddingWithoutIcon ?? EdgeInsets.only(left: 14, right: 14, top: 6, bottom: 6)),
-                  radius: scope.application.settings.dialogs.buttonRadius,
+                  padding: $button.icon != null ? (scope.application!.settings!.dialogs!.buttonPaddingWithIcon ?? EdgeInsets.only(left: 14, right: 18, top: 6, bottom: 6)) : (scope.application!.settings!.dialogs!.buttonPaddingWithoutIcon ?? EdgeInsets.only(left: 14, right: 14, top: 6, bottom: 6)),
+                  radius: scope.application!.settings!.dialogs!.buttonRadius,
                   icon: $button.icon,
                   enabled: $button.enabled,
                   swapIcon: $button.swapIcon,
-                  color: $button.fillColor ?? scope.application.settings.colors.primary,
+                  color: $button.fillColor ?? scope.application!.settings!.colors!.primary,
                   textColor: $button.textColor ?? Colors.white,
                   margin: EdgeInsets.only(left: formButtons.first == $button ? 0 : 4, right: formButtons.last == $button ? 0 : 4),
                   onPressed: () async {
@@ -290,16 +290,16 @@ class FormDialog<V, A extends Application> extends ScopeDialog<V> {
                     }
                     final result = await $button?.onTap?.call(_scope);
                     if (result == false) {
-                      Navigator.of(_context).pop(null);
+                      Navigator.of(_context!).pop(null);
                     } else if (result == null) {
                       //ignore
                     } else {
-                      Navigator.of(_context).pop(result is V ? result : model);
+                      Navigator.of(_context!).pop(result is V ? result : model);
                     }
                   },
                   type: ButtonType.primary,
                   size: ButtonSize.small,
-                  textStyle: scope.application.settings.dialogs.buttonTextStyle,
+                  textStyle: scope.application!.settings!.dialogs!.buttonTextStyle,
                 );
 
                 var isLast = formButtons.last == $button;
@@ -315,7 +315,7 @@ class FormDialog<V, A extends Application> extends ScopeDialog<V> {
                               lineLength: double.infinity,
                               lineThickness: 1,
                               dashLength: 2,
-                              dashColor: scope.application.settings.colors.primary,
+                              dashColor: scope.application!.settings!.colors!.primary,
                               dashRadius: 0.0,
                               dashGapLength: 4.0,
                               dashGapColor: Colors.transparent,
@@ -336,7 +336,7 @@ class FormDialog<V, A extends Application> extends ScopeDialog<V> {
                               lineLength: double.infinity,
                               lineThickness: 1,
                               dashLength: 2,
-                              dashColor: scope.application.settings.colors.primary,
+                              dashColor: scope.application!.settings!.colors!.primary,
                               dashRadius: 0.0,
                               dashGapLength: 4.0,
                               dashGapColor: Colors.transparent,
@@ -369,13 +369,13 @@ class FormDialog<V, A extends Application> extends ScopeDialog<V> {
                 ? null
                 : BoxDecoration(
                     border: Border(
-                      right: BorderSide(width: 1.0, color: scope.application.settings.colors.separator),
+                      right: BorderSide(width: 1.0, color: scope.application!.settings!.colors!.separator),
                     ),
                   ),
             child: Icon(
               icon,
               size: subtitle == null ? 34 : 46,
-              color: scope.application.settings.colors.primary,
+              color: scope.application!.settings!.colors!.primary,
             ),
           ),
           Expanded(
@@ -384,14 +384,14 @@ class FormDialog<V, A extends Application> extends ScopeDialog<V> {
               children: [
                 Text(
                   title,
-                  style: TextStyle(fontSize: 20, color: scope.application.settings.colors.primary, fontWeight: FontWeight.w500),
+                  style: TextStyle(fontSize: 20, color: scope.application!.settings!.colors!.primary, fontWeight: FontWeight.w500),
                 ),
                 subtitle != null
                     ? Container(
                         padding: EdgeInsets.only(left: 1),
                         child: Text(
-                          subtitle.toUpperCase(),
-                          style: TextStyle(fontSize: 12, color: scope.application.settings.colors.primary, fontWeight: FontWeight.w300),
+                          subtitle!.toUpperCase(),
+                          style: TextStyle(fontSize: 12, color: scope.application!.settings!.colors!.primary, fontWeight: FontWeight.w300),
                         ),
                       )
                     : Container(),
@@ -410,11 +410,11 @@ class FormDialog<V, A extends Application> extends ScopeDialog<V> {
                         }
                         final result = await close?.call(_scope);
                         if (result == false) {
-                          Navigator.of(_context).pop(null);
+                          Navigator.of(_context!).pop(null);
                         } else if (result == null) {
                           //ignore
                         } else {
-                          Navigator.of(_context).pop(result is V ? result : model);
+                          Navigator.of(_context!).pop(result is V ? result : model);
                         }
                       },
                       borderRadius: BorderRadius.circular(100),
@@ -431,77 +431,77 @@ class FormDialog<V, A extends Application> extends ScopeDialog<V> {
     );
   }
 
-  int get index => _index;
+  int? get index => _index;
 
   bool get exists => model != null;
 
-  BuildContext get _context => _scope.context;
+  BuildContext? get _context => _scope!.context;
 
-  FormScope<A> get formScope => _scope;
+  FormScope<A>? get formScope => _scope;
 
   @protected
   void pop([dynamic result]) {
     if (_context == null) {
       return null;
     }
-    Navigator.of(_context).pop(result ?? model);
+    Navigator.of(_context!).pop(result ?? model);
   }
 
   @protected
-  Future Function(FormScope<A> scope) get close => null;
+  Future Function(FormScope<A>? scope)? get close => null;
 }
 
 class FormWarning {
-  final Widget body;
-  final String message;
-  final Color fillColor;
-  final Color textColor;
-  final IconData icon;
-  final Color iconColor;
+  final Widget? body;
+  final String? message;
+  final Color? fillColor;
+  final Color? textColor;
+  final IconData? icon;
+  final Color? iconColor;
   final dynamic meta;
 
   FormWarning({this.body, this.message, this.fillColor, this.textColor, this.icon, this.iconColor, this.meta});
 }
 
-class FormScope<A extends Application> extends Scope implements IScope {
-  GlobalKey _key;
+class FormScope<A extends Application?> extends Scope implements IScope {
+  GlobalKey? _key;
   Scope parent;
-  StateSetter _setState;
-  FormWarning _warning;
+  late StateSetter _setState;
+  FormWarning? _warning;
 
-  FormScope(BuildContext context, {@required this.parent, @required StateSetter setState, @required GlobalKey key}) : super(context) {
+  FormScope(BuildContext context, {required this.parent, required StateSetter setState, required GlobalKey key}) : super(context) {
     _setState = setState;
     _key = key;
   }
 
   @override
-  A get application => parent.application as A;
+  A? get application => parent.application as A?;
 
   @override
-  String get key => parent.key;
+  String? get key => parent.key;
 
   @override
-  String get title => parent.title;
+  String? get title => parent.title;
 
   @override
-  bool get mounted => _key?.currentState?.mounted;
+  bool? get mounted => _key?.currentState?.mounted;
 
   @override
-  void rasterize([VoidCallback fn]) {
+  void rasterize([VoidCallback? fn]) {
     _setState(fn ?? () {});
   }
 
-  FormWarning get warning => _warning;
+  FormWarning? get warning => _warning;
 
-  set warning(FormWarning value) {
+  set warning(FormWarning? value) {
     var setWarning = true;
 
     if (value?.meta != null) {
-      if (value.meta != null && value.meta['fields'] != null) {
+      if (value!.meta != null && value.meta['fields'] != null) {
         for (var item in value.meta['fields']) {
           String fieldName = item['name'];
-          var form = fieldName.contains('.') == true ? forms[fieldName.split('.').first] : forms.current;
-          var field = fieldName.contains('.') == true ? form.fields[fieldName.split('.').last] : form.fields[fieldName];
+          var form = fieldName.contains('.') == true ? forms![fieldName.split('.').first] : forms!.current;
+          var field = fieldName.contains('.') == true ? form.fields[fieldName.split('.').last]! : form.fields[fieldName]!;
           field.focus(warning: value.message);
           setWarning = false;
         }
@@ -519,7 +519,7 @@ class FormScope<A extends Application> extends Scope implements IScope {
 }
 
 class FormSpacer extends StatelessWidget {
-  final bool column;
+  final bool? column;
 
   FormSpacer({this.column});
 
@@ -534,16 +534,16 @@ class FormSpacer extends StatelessWidget {
 
 class FormRowContainer extends StatelessWidget {
   final Scope scope;
-  final String title;
-  final bool visible;
-  final IconData icon;
-  final List<Widget> fields;
-  final Widget child;
-  final bool latest;
-  final double height;
+  final String? title;
+  final bool? visible;
+  final IconData? icon;
+  final List<Widget>? fields;
+  final Widget? child;
+  final bool? latest;
+  final double? height;
 
   FormRowContainer({
-    @required this.scope,
+    required this.scope,
     this.title,
     this.visible,
     this.icon,
@@ -569,10 +569,10 @@ class FormRowContainer extends StatelessWidget {
                     Row(
                       mainAxisSize: MainAxisSize.max,
                       children: [
-                        icon != null ? Icon(icon, size: 12, color: scope.application.settings.colors.primary) : Container(),
+                        icon != null ? Icon(icon, size: 12, color: scope.application!.settings!.colors!.primary) : Container(),
                         Expanded(
                           child: Text(
-                            title.toUpperCase(),
+                            title!.toUpperCase(),
                             style: TextStyle(
                               fontSize: 12,
                               fontWeight: FontWeight.w600,
@@ -588,7 +588,7 @@ class FormRowContainer extends StatelessWidget {
                         lineLength: double.infinity,
                         lineThickness: 1,
                         dashLength: 2,
-                        dashColor: scope.application.settings.colors.primary,
+                        dashColor: scope.application!.settings!.colors!.primary,
                         dashRadius: 0.0,
                         dashGapLength: 4.0,
                         dashGapColor: Colors.transparent,
@@ -599,7 +599,7 @@ class FormRowContainer extends StatelessWidget {
               )
             : Container(),
         child != null
-            ? child
+            ? child!
             : Container(
                 constraints: BoxConstraints(
                   minHeight: height ?? (latest == true ? 0 : 64),

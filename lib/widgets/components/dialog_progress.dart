@@ -5,12 +5,12 @@ import 'package:flutter_translate/flutter_translate.dart';
 import 'package:fluttericon/font_awesome5_icons.dart';
 
 class DialogProgress extends StatefulWidget {
-  final DialogProcessController controller;
-  final Scope scope;
-  final bool isDownload;
-  final String failedMessage;
-  final String successMessage;
-  final String busyMessage;
+  final DialogProcessController? controller;
+  final Scope? scope;
+  final bool? isDownload;
+  final String? failedMessage;
+  final String? successMessage;
+  final String? busyMessage;
 
   const DialogProgress({
     this.scope,
@@ -28,7 +28,7 @@ class DialogProgress extends StatefulWidget {
 class _DialogProgressState extends State<DialogProgress> {
   @override
   void initState() {
-    widget.controller._subscribe(() {
+    widget.controller!._subscribe(() {
       if (mounted) {
         setState(() {});
         return true;
@@ -41,12 +41,12 @@ class _DialogProgressState extends State<DialogProgress> {
 
   @override
   Widget build(BuildContext context) {
-    var size = widget.scope.window.horizontal(0.28);
+    var size = widget.scope!.window!.horizontal(0.28);
     if (size > 140) {
       size = 140;
     }
 
-    if (widget.controller.isFailed) {
+    if (widget.controller!.isFailed) {
       return Container(
         padding: EdgeInsets.all(10),
         child: Column(
@@ -58,7 +58,7 @@ class _DialogProgressState extends State<DialogProgress> {
                   child: CircularProgressIndicator(
                     value: 1.0,
                     strokeWidth: 10.0,
-                    valueColor: AlwaysStoppedAnimation<Color>(widget.scope.application.settings.colors.danger),
+                    valueColor: AlwaysStoppedAnimation<Color>(widget.scope!.application!.settings!.colors!.danger),
                   ),
                   height: size,
                   width: size,
@@ -66,7 +66,7 @@ class _DialogProgressState extends State<DialogProgress> {
                 Icon(
                   FontAwesome5.exclamation,
                   size: size - 40,
-                  color: widget.scope.application.settings.colors.danger,
+                  color: widget.scope!.application!.settings!.colors!.danger,
                 ),
               ],
             ),
@@ -74,9 +74,9 @@ class _DialogProgressState extends State<DialogProgress> {
               margin: EdgeInsets.only(top: 12),
               padding: EdgeInsets.symmetric(horizontal: 20),
               child: Text(
-                widget.controller.failedMessage ?? widget.failedMessage ?? (widget.isDownload == true ? translate('anxeb.widgets.components.dialog_progress.download_failed') : translate('anxeb.widgets.components.dialog_progress.upload_failed')),
+                widget.controller!.failedMessage ?? widget.failedMessage ?? (widget.isDownload == true ? translate('anxeb.widgets.components.dialog_progress.download_failed') : translate('anxeb.widgets.components.dialog_progress.upload_failed')),
                 textAlign: TextAlign.center,
-                style: TextStyle(fontSize: 16, color: widget.scope.application.settings.colors.danger),
+                style: TextStyle(fontSize: 16, color: widget.scope!.application!.settings!.colors!.danger),
               ),
             )
           ],
@@ -84,7 +84,7 @@ class _DialogProgressState extends State<DialogProgress> {
       );
     }
 
-    if (widget.controller.isSuccess) {
+    if (widget.controller!.isSuccess) {
       return Container(
         padding: EdgeInsets.all(10),
         child: Column(
@@ -96,7 +96,7 @@ class _DialogProgressState extends State<DialogProgress> {
                   child: CircularProgressIndicator(
                     value: 1.0,
                     strokeWidth: 10.0,
-                    valueColor: AlwaysStoppedAnimation<Color>(widget.scope.application.settings.colors.success),
+                    valueColor: AlwaysStoppedAnimation<Color>(widget.scope!.application!.settings!.colors!.success),
                   ),
                   height: size,
                   width: size,
@@ -104,7 +104,7 @@ class _DialogProgressState extends State<DialogProgress> {
                 Icon(
                   Icons.check,
                   size: size - 40,
-                  color: widget.scope.application.settings.colors.success,
+                  color: widget.scope!.application!.settings!.colors!.success,
                 ),
               ],
             ),
@@ -114,7 +114,7 @@ class _DialogProgressState extends State<DialogProgress> {
               child: Text(
                 widget.successMessage ?? (widget.isDownload == true ? translate('anxeb.widgets.components.dialog_progress.download_success') : translate('anxeb.widgets.components.dialog_progress.upload_success')),
                 textAlign: TextAlign.center,
-                style: TextStyle(fontSize: 16, color: widget.scope.application.settings.colors.success),
+                style: TextStyle(fontSize: 16, color: widget.scope!.application!.settings!.colors!.success),
               ),
             )
           ],
@@ -122,7 +122,7 @@ class _DialogProgressState extends State<DialogProgress> {
       );
     }
 
-    if (_percent == 0 || (widget.controller.isCompleted && !widget.controller.isDone)) {
+    if (_percent == 0 || (widget.controller!.isCompleted && !widget.controller!.isDone)) {
       return Container(
         padding: EdgeInsets.all(10),
         child: Column(
@@ -133,7 +133,7 @@ class _DialogProgressState extends State<DialogProgress> {
                 SizedBox(
                   child: CircularProgressIndicator(
                     strokeWidth: 10.0,
-                    valueColor: AlwaysStoppedAnimation<Color>(widget.scope.application.settings.colors.success),
+                    valueColor: AlwaysStoppedAnimation<Color>(widget.scope!.application!.settings!.colors!.success),
                   ),
                   height: size,
                   width: size,
@@ -145,7 +145,7 @@ class _DialogProgressState extends State<DialogProgress> {
               padding: EdgeInsets.symmetric(horizontal: 20),
               child: Text(
                 _percent == 0 ? translate('anxeb.widgets.components.dialog_progress.init_label') : (widget.busyMessage ?? translate('anxeb.widgets.components.dialog_progress.processing_label')),
-                style: TextStyle(fontSize: 16, color: widget.scope.application.settings.colors.primary),
+                style: TextStyle(fontSize: 16, color: widget.scope!.application!.settings!.colors!.primary),
               ),
             )
           ],
@@ -164,8 +164,8 @@ class _DialogProgressState extends State<DialogProgress> {
                 child: CircularProgressIndicator(
                   value: _percent,
                   strokeWidth: 10.0,
-                  backgroundColor: widget.scope.application.settings.colors.separator,
-                  valueColor: AlwaysStoppedAnimation<Color>(widget.scope.application.settings.colors.primary),
+                  backgroundColor: widget.scope!.application!.settings!.colors!.separator,
+                  valueColor: AlwaysStoppedAnimation<Color>(widget.scope!.application!.settings!.colors!.primary),
                 ),
                 height: size,
                 width: size,
@@ -176,7 +176,7 @@ class _DialogProgressState extends State<DialogProgress> {
                   fontSize: 22,
                   letterSpacing: 0.5,
                   fontWeight: FontWeight.w300,
-                  color: widget.scope.application.settings.colors.primary,
+                  color: widget.scope!.application!.settings!.colors!.primary,
                 ),
               ),
             ],
@@ -186,7 +186,7 @@ class _DialogProgressState extends State<DialogProgress> {
             padding: EdgeInsets.symmetric(horizontal: 20),
             child: Text(
               widget.busyMessage ?? translate('anxeb.widgets.components.dialog_progress.processing_label'),
-              style: TextStyle(fontSize: 16, color: widget.scope.application.settings.colors.primary),
+              style: TextStyle(fontSize: 16, color: widget.scope!.application!.settings!.colors!.primary),
             ),
           )
         ],
@@ -194,22 +194,22 @@ class _DialogProgressState extends State<DialogProgress> {
     );
   }
 
-  double get _percent => widget.controller == null || widget.controller.total == 0 ? 0 : ((widget.controller.value ?? 0) / (widget.controller.total ?? 1));
+  double get _percent => widget.controller == null || widget.controller!.total == 0 ? 0 : ((widget.controller!.value ?? 0) / (widget.controller!.total ?? 1));
 }
 
 enum DialogProcessState { idle, process, completed, success, failed, canceled, done }
 
 class DialogProcessController {
-  double total;
-  double value;
-  DialogProcessState _state;
-  bool Function() _refreshHandler;
-  Function(dynamic result) _completeHandler;
-  Function() _cancelHandler;
-  String _failedMessage;
+  double? total;
+  double? value;
+  DialogProcessState? _state;
+  bool Function()? _refreshHandler;
+  Function(dynamic result)? _completeHandler;
+  Function()? _cancelHandler;
+  String? _failedMessage;
 
   void _subscribe(Function() refresher) {
-    _refreshHandler = refresher;
+    _refreshHandler = refresher as bool Function()?;
   }
 
   void onCompleted(Function(dynamic result) completer) {
@@ -220,11 +220,11 @@ class DialogProcessController {
     _cancelHandler = canceler;
   }
 
-  void update({double total, double value}) {
+  void update({double? total, double? value}) {
     this.total = total;
     this.value = value;
 
-    if (this.value != null && this.total != null && this.value >= this.total && this.value > 0) {
+    if (this.value != null && this.total != null && this.value! >= this.total! && this.value! > 0) {
       _state = DialogProcessState.completed;
       Future.delayed(Duration(milliseconds: 800), () {
         _refreshHandler?.call();
@@ -241,7 +241,7 @@ class DialogProcessController {
     await _cancel(pop: false);
   }
 
-  Future _cancel({bool pop}) async {
+  Future _cancel({bool? pop}) async {
     if (_state == DialogProcessState.process) {
       _cancelHandler?.call();
       _state = DialogProcessState.canceled;
@@ -251,14 +251,14 @@ class DialogProcessController {
     }
   }
 
-  Future failed({String message}) async {
+  Future failed({String? message}) async {
     _failedMessage = message;
     _state = DialogProcessState.failed;
 
     _refreshHandler?.call();
   }
 
-  Future _pop({dynamic result, bool quick, int delay}) async {
+  Future _pop({dynamic result, bool? quick, int? delay}) async {
     try {
       if (_refreshHandler?.call() == true) {
         if (quick == true) {
@@ -276,7 +276,7 @@ class DialogProcessController {
     _pop(quick: true);
   }
 
-  Future success({dynamic result, bool silent}) async {
+  Future success({dynamic result, bool? silent}) async {
     if (silent == true) {
       _state = DialogProcessState.done;
       if (!isCanceled) {
@@ -290,7 +290,7 @@ class DialogProcessController {
     }
   }
 
-  String get failedMessage => _failedMessage;
+  String? get failedMessage => _failedMessage;
 
   bool get isDone => _state == DialogProcessState.done;
 

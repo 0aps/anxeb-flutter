@@ -3,12 +3,12 @@ import 'package:anxeb_flutter/parts/alerts/snack.dart';
 import 'package:flutter/material.dart';
 
 class ScopeAlert {
-  final Scope scope;
+  final Scope? scope;
   bool _disposed = false;
 
   ScopeAlert(this.scope);
 
-  Future dispose({bool quick}) async {
+  Future dispose({bool? quick}) async {
     _disposed = true;
   }
 
@@ -19,9 +19,9 @@ class ScopeAlert {
 
   Future show() async {
     if (_disposed == false) {
-      scope.unfocus();
-      scope.rasterize();
-      await scope.idle();
+      scope!.unfocus();
+      scope!.rasterize();
+      await scope!.idle();
       var result = await build();
       _disposed = true;
       return result;
@@ -32,21 +32,21 @@ class ScopeAlert {
 }
 
 class ScopeAlerts {
-  Scope _scope;
-  ScopeAlert _current;
+  Scope? _scope;
+  ScopeAlert? _current;
 
   ScopeAlerts(Scope scope) {
     _scope = scope;
   }
 
-  Future dispose({bool quick}) async {
+  Future dispose({bool? quick}) async {
     if (_current != null) {
-      await _current.dispose(quick: quick);
+      await _current!.dispose(quick: quick);
     }
   }
 
   bool get isAny {
-    return !(_current == null || _current._disposed);
+    return !(_current == null || _current!._disposed);
   }
 
   ScopeAlert _initialize(ScopeAlert current) {
@@ -55,84 +55,84 @@ class ScopeAlerts {
     return current;
   }
 
-  SnackAlert notification(String title, {String message, int delay, Color color}) {
-    _scope.application?.onEvent?.call(ApplicationEventType.notification, reference: title, description: message);
+  SnackAlert notification(String title, {String? message, int? delay, Color? color}) {
+    _scope!.application?.onEvent?.call(ApplicationEventType.notification, reference: title, description: message);
     return _initialize(SnackAlert(
       _scope,
       title: title,
       message: message,
       icon: Icons.notifications,
-      fillColor: color ?? _scope.application.settings.colors.info,
+      fillColor: color ?? _scope!.application!.settings!.colors!.info,
       delay: delay,
-    ));
+    )) as SnackAlert;
   }
 
-  SnackAlert information(String title, {String message, int delay}) {
-    _scope.application?.onEvent?.call(ApplicationEventType.information, reference: title, description: message);
+  SnackAlert information(String title, {String? message, int? delay}) {
+    _scope!.application?.onEvent?.call(ApplicationEventType.information, reference: title, description: message);
     return _initialize(SnackAlert(
       _scope,
       title: title,
       message: message,
       icon: Icons.info,
-      fillColor: _scope.application.settings.colors.info,
+      fillColor: _scope!.application!.settings!.colors!.info,
       delay: delay,
-    ));
+    )) as SnackAlert;
   }
 
-  SnackAlert success(String title, {String message, int delay}) {
-    _scope.application?.onEvent?.call(ApplicationEventType.success, reference: title, description: message);
+  SnackAlert success(String title, {String? message, int? delay}) {
+    _scope!.application?.onEvent?.call(ApplicationEventType.success, reference: title, description: message);
     return _initialize(SnackAlert(
       _scope,
       title: title,
       message: message,
       icon: Icons.check_circle,
-      fillColor: _scope.application.settings.colors.success,
+      fillColor: _scope!.application!.settings!.colors!.success,
       delay: delay,
-    ));
+    )) as SnackAlert;
   }
 
-  SnackAlert event(String title, {String message, int delay}) {
-    _scope.application?.onEvent?.call(ApplicationEventType.action, reference: title, description: message);
+  SnackAlert event(String title, {String? message, int? delay}) {
+    _scope!.application?.onEvent?.call(ApplicationEventType.action, reference: title, description: message);
     return _initialize(SnackAlert(
       _scope,
       title: title,
       message: message,
       icon: Icons.check_circle,
-      fillColor: _scope.application.settings.colors.primary,
+      fillColor: _scope!.application!.settings!.colors!.primary,
       delay: delay,
-    ));
+    )) as SnackAlert;
   }
 
-  SnackAlert asterisk(String title, {String message, int delay}) {
-    _scope.application?.onEvent?.call(ApplicationEventType.asterisk, reference: title, description: message);
+  SnackAlert asterisk(String title, {String? message, int? delay}) {
+    _scope!.application?.onEvent?.call(ApplicationEventType.asterisk, reference: title, description: message);
     return _initialize(SnackAlert(
       _scope,
       title: title,
       message: message,
       icon: CommunityMaterialIcons.asterisk,
-      fillColor: _scope.application.settings.colors.asterisk,
+      fillColor: _scope!.application!.settings!.colors!.asterisk,
       delay: delay,
-    ));
+    )) as SnackAlert;
   }
 
-  SnackAlert exception(String message, {String title, int delay}) {
-    _scope.application?.onEvent?.call(ApplicationEventType.exception, reference: title ?? message, description: title == null ? null : message);
+  SnackAlert exception(String message, {String? title, int? delay}) {
+    _scope!.application?.onEvent?.call(ApplicationEventType.exception, reference: title ?? message, description: title == null ? null : message);
     return _initialize(SnackAlert(
       _scope,
       title: title ?? translate('anxeb.common.error'),
       message: message,
       icon: Icons.warning,
-      fillColor: _scope.application.settings.colors.danger,
+      fillColor: _scope!.application!.settings!.colors!.danger,
       delay: delay,
-    ));
+    )) as SnackAlert;
   }
 
-  SnackAlert error(err, {String title, int delay}) {
-    String message;
+  SnackAlert error(err, {String? title, int? delay}) {
+    String? message;
     dynamic meta;
 
     if (err is AssertionError) {
-      message = err.message;
+      message = err.message as String?;
 
       print('\n');
       print('-----------[ INTERNAL EXCEPTION ]-----------\n');
@@ -175,7 +175,7 @@ class ScopeAlerts {
       }
     }
 
-    _scope.application?.onEvent?.call(ApplicationEventType.error, reference: title, description: message, data: err);
+    _scope!.application?.onEvent?.call(ApplicationEventType.error, reference: title, description: message, data: err);
 
     return _initialize(SnackAlert(
       _scope,
@@ -184,8 +184,8 @@ class ScopeAlerts {
       message: message,
       meta: meta,
       icon: Icons.warning,
-      fillColor: _scope.application.settings.colors.danger,
+      fillColor: _scope!.application!.settings!.colors!.danger,
       delay: delay,
-    ));
+    )) as SnackAlert;
   }
 }

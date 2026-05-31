@@ -5,16 +5,16 @@ import 'disk.dart';
 import 'printer.dart';
 
 class Application {
-  Settings _settings;
-  Api _api;
-  String _title;
-  Disk _disk;
-  AuthProviders _auths;
-  Analytics _analytics;
-  bool _badgesSupport;
-  LocalizationDelegate _localization;
-  Printer _printer;
-  DeviceInfo _info;
+  Settings? _settings;
+  Api? _api;
+  String? _title;
+  Disk? _disk;
+  AuthProviders? _auths;
+  Analytics? _analytics;
+  bool? _badgesSupport;
+  LocalizationDelegate? _localization;
+  Printer? _printer;
+  DeviceInfo? _info;
 
   Application() {
     WidgetsFlutterBinding.ensureInitialized();
@@ -24,7 +24,7 @@ class Application {
     _printer = Printer(this);
     init();
     _auths = AuthProviders(this);
-    if (_settings.analytics.available == true) {
+    if (_settings!.analytics!.available == true) {
       _analytics = Analytics();
     }
     _info = Device.info;
@@ -40,13 +40,13 @@ class Application {
     }
   }
 
-  Future setup({List<String> locales}) async {
+  Future setup({List<String>? locales}) async {
     if (locales != null) {
       _localization = await LocalizationDelegate.create(fallbackLocale: locales[0], supportedLocales: locales);
     }
-    _badgesSupport = _settings.general.badges == true && await FlutterAppBadger.isAppBadgeSupported();
-    if (_settings.analytics.available == true) {
-      await _analytics.init(onMessage: onMessage);
+    _badgesSupport = _settings!.general!.badges == true && await FlutterAppBadger.isAppBadgeSupported();
+    if (_settings!.analytics!.available == true) {
+      await _analytics!.init(onMessage: onMessage);
     }
     await Device.info.init();
   }
@@ -56,44 +56,44 @@ class Application {
 
   @protected
   void onMessage(RemoteMessage message, MessageEventType event) {
-    setBadge(analytics.notifications.length);
+    setBadge(analytics!.notifications.length);
   }
 
-  void onEvent(ApplicationEventType type, {String reference, String description, dynamic data}) {}
+  void onEvent(ApplicationEventType type, {String? reference, String? description, dynamic data}) {}
 
-  Settings get settings => _settings;
+  Settings? get settings => _settings;
 
   String get version => 'v0.0.0';
 
-  Api get api => _api;
+  Api? get api => _api;
 
-  AuthProviders get auths => _auths;
+  AuthProviders? get auths => _auths;
 
-  Overlay get overlay => null;
+  Overlay? get overlay => null;
 
   @protected
   set api(value) {
     _api = value;
   }
 
-  String get title => _title;
+  String? get title => _title;
 
   @protected
   set title(value) {
     _title = value;
   }
 
-  Analytics get analytics => _analytics;
+  Analytics? get analytics => _analytics;
 
-  Widget drawer(Scope scope) => null;
+  Widget? drawer(Scope? scope) => null;
 
-  Disk get disk => _disk;
+  Disk? get disk => _disk;
 
-  LocalizationDelegate get localization => _localization;
+  LocalizationDelegate? get localization => _localization;
 
-  Printer get printer => _printer;
+  Printer? get printer => _printer;
 
-  DeviceInfo get info => _info;
+  DeviceInfo? get info => _info;
 }
 
 enum ApplicationEventType { error, exception, asterisk, success, information, notification, action, debug, prompt, view }

@@ -3,13 +3,13 @@ import 'package:flutter_colorpicker/flutter_colorpicker.dart';
 import '../../anxeb.dart';
 
 class ColorDialog extends ScopeDialog {
-  final String title;
-  final IconData icon;
-  Color _value;
+  final String? title;
+  final IconData? icon;
+  Color? _value;
 
   ColorDialog(
     Scope scope, {
-    Color value,
+    Color? value,
     this.title,
     this.icon,
   }) : super(scope) {
@@ -19,9 +19,9 @@ class ColorDialog extends ScopeDialog {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(scope.application.settings.dialogs.dialogRadius ?? 20.0))),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(scope.application!.settings!.dialogs!.dialogRadius ?? 20.0))),
       contentPadding: EdgeInsets.only(bottom: 20, left: 20, right: 20, top: 5),
-      contentTextStyle: TextStyle(fontSize: title != null ? 16.4 : 20, color: scope.application.settings.colors.text, fontWeight: FontWeight.w400),
+      contentTextStyle: TextStyle(fontSize: title != null ? 16.4 : 20, color: scope.application!.settings!.colors!.text, fontWeight: FontWeight.w400),
       title: icon != null
           ? Padding(
               padding: const EdgeInsets.only(bottom: 10),
@@ -36,7 +36,7 @@ class ColorDialog extends ScopeDialog {
                   ),
                   Expanded(
                     child: Text(
-                      title,
+                      title!,
                       textAlign: TextAlign.left,
                     ),
                   ),
@@ -46,7 +46,7 @@ class ColorDialog extends ScopeDialog {
           : Container(
               padding: EdgeInsets.only(bottom: 10),
               child: new Text(
-                title ?? scope.title,
+                title ?? scope.title!,
                 textAlign: TextAlign.center,
               ),
             ),
@@ -77,7 +77,7 @@ class ColorDialog extends ScopeDialog {
                       Navigator.of(context).pop();
                     })
                   ],
-                  settings: scope.application.settings,
+                  settings: scope.application!.settings,
                 ),
               ),
             )

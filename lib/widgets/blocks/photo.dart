@@ -5,29 +5,29 @@ import 'package:flutter/material.dart';
 class PhotoBlock extends StatefulWidget {
   final Anxeb.Scope scope;
   final String url;
-  final int tick;
-  final Api api;
-  final double width;
-  final double height;
-  final int quality;
-  final ColorFilter filter;
-  final BorderRadius border;
-  final EdgeInsets padding;
-  final EdgeInsets margin;
-  final Color fill;
-  final BoxFit fit;
-  final Alignment alignment;
-  final Icon failIcon;
-  final Function(bool isFailed) onTap;
-  final Widget failWidget;
-  final Widget absoluteFailWidget;
-  final Color progressColor;
-  final double progressSize;
-  final bool ignoreFailIcon;
+  final int? tick;
+  final Api? api;
+  final double? width;
+  final double? height;
+  final int? quality;
+  final ColorFilter? filter;
+  final BorderRadius? border;
+  final EdgeInsets? padding;
+  final EdgeInsets? margin;
+  final Color? fill;
+  final BoxFit? fit;
+  final Alignment? alignment;
+  final Icon? failIcon;
+  final Function(bool isFailed)? onTap;
+  final Widget? failWidget;
+  final Widget? absoluteFailWidget;
+  final Color? progressColor;
+  final double? progressSize;
+  final bool? ignoreFailIcon;
 
   PhotoBlock({
-    @required this.scope,
-    @required this.url,
+    required this.scope,
+    required this.url,
     this.tick,
     this.api,
     this.width,
@@ -54,10 +54,10 @@ class PhotoBlock extends StatefulWidget {
 }
 
 class _PhotoBlockState extends State<PhotoBlock> {
-  Anxeb.SecuredImage _netImage;
-  bool _imageLoaded;
-  ImageStream _stream;
-  ImageStreamListener _listener;
+  late Anxeb.SecuredImage _netImage;
+  bool? _imageLoaded;
+  ImageStream? _stream;
+  ImageStreamListener? _listener;
 
   @override
   void initState() {
@@ -73,7 +73,7 @@ class _PhotoBlockState extends State<PhotoBlock> {
     var isLoading = _imageLoaded == null;
 
     if (isError == true && widget.absoluteFailWidget != null) {
-      return widget.absoluteFailWidget;
+      return widget.absoluteFailWidget!;
     }
 
     var decoration;
@@ -112,7 +112,7 @@ class _PhotoBlockState extends State<PhotoBlock> {
               height: widget.progressSize ?? 48,
               child: CircularProgressIndicator(
                 strokeWidth: 4,
-                valueColor: AlwaysStoppedAnimation<Color>(widget.progressColor ?? widget.scope.application.settings.colors.primary),
+                valueColor: AlwaysStoppedAnimation<Color>(widget.progressColor ?? widget.scope.application!.settings!.colors!.primary),
               ),
             ),
           ),
@@ -140,7 +140,7 @@ class _PhotoBlockState extends State<PhotoBlock> {
                 borderRadius: widget.border,
                 child: InkWell(
                   onTap: () {
-                    widget.onTap(_imageLoaded == false);
+                    widget.onTap!(_imageLoaded == false);
                   },
                   highlightColor: Colors.transparent,
                   splashColor: Colors.black12,
@@ -172,7 +172,7 @@ class _PhotoBlockState extends State<PhotoBlock> {
   }
 
   void _setupImage() async {
-    var $api = widget.api ?? widget.scope.application.api;
+    var $api = widget.api ?? widget.scope.application!.api!;
 
     _setLoadedState(null);
 
@@ -184,7 +184,7 @@ class _PhotoBlockState extends State<PhotoBlock> {
     }
     $url = $url + ($url.contains('?') ? '&' : '?') + 'webp=${widget.quality ?? '60'}&width=${widget.width ?? '300'}&tick=${widget.tick ?? '1'}';
     if (_stream != null && _listener != null) {
-      _stream.removeListener(_listener);
+      _stream!.removeListener(_listener!);
     }
 
     _netImage = Anxeb.SecuredImage(
@@ -197,10 +197,10 @@ class _PhotoBlockState extends State<PhotoBlock> {
 
     _listener = ImageStreamListener((ImageInfo image, bool synchronousCall) {
       _setLoadedState(true);
-    }, onError: (exception, StackTrace stackTrace) {
+    }, onError: (exception, StackTrace? stackTrace) {
       _setLoadedState(false);
     });
 
-    _stream.addListener(_listener);
+    _stream!.addListener(_listener!);
   }
 }

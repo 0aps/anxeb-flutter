@@ -3,13 +3,13 @@ import 'package:flutter/material.dart';
 const Color _BASE_COLOR = Color(0xff2e7db2);
 
 class ChipButton extends StatefulWidget {
-  final String text;
-  final VoidCallback onPressed;
-  final Color fillColor;
-  final Color textColor;
-  final bool disabled;
-  final EdgeInsets margin;
-  final IconData icon;
+  final String? text;
+  final VoidCallback? onPressed;
+  final Color? fillColor;
+  final Color? textColor;
+  final bool? disabled;
+  final EdgeInsets? margin;
+  final IconData? icon;
 
   final borderRadius = const BorderRadius.all(
     Radius.circular(12.0),
@@ -43,7 +43,7 @@ class _ChipButtonState extends State<ChipButton> {
                 )
               : Container(),
           Text(
-            widget.text,
+            widget.text!,
             overflow: TextOverflow.ellipsis,
             style: TextStyle(
               fontSize: 14,

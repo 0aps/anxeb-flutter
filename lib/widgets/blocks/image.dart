@@ -21,36 +21,36 @@ class ImageLinkBlock extends StatefulWidget {
     this.shape,
     this.fit,
     this.shadow,
-    GlobalKey key,
+    GlobalKey? key,
   }) : super(key: key);
 
-  final IconData failedIcon;
-  final double failedIconSize;
-  final Color failedIconColor;
-  final String url;
-  final Map<String, String> headers;
-  final double width;
-  final double height;
-  final EdgeInsets padding;
-  final EdgeInsets margin;
-  final double loadingThickness;
-  final Color loadingColor;
-  final EdgeInsets loadingPadding;
-  final double progressSize;
-  final double imageScale;
-  final BoxShape shape;
-  final BoxFit fit;
-  final List<BoxShadow> shadow;
+  final IconData? failedIcon;
+  final double? failedIconSize;
+  final Color? failedIconColor;
+  final String? url;
+  final Map<String, String>? headers;
+  final double? width;
+  final double? height;
+  final EdgeInsets? padding;
+  final EdgeInsets? margin;
+  final double? loadingThickness;
+  final Color? loadingColor;
+  final EdgeInsets? loadingPadding;
+  final double? progressSize;
+  final double? imageScale;
+  final BoxShape? shape;
+  final BoxFit? fit;
+  final List<BoxShadow>? shadow;
 
   @override
   _ImageLinkBlockState createState() => _ImageLinkBlockState();
 }
 
 class _ImageLinkBlockState extends State<ImageLinkBlock> {
-  bool _imageLoaded;
-  bool _busy;
-  bool _displayImage;
-  SecuredImage _netImage;
+  bool? _imageLoaded;
+  bool? _busy;
+  bool? _displayImage;
+  SecuredImage? _netImage;
 
   @override
   void initState() {
@@ -58,7 +58,7 @@ class _ImageLinkBlockState extends State<ImageLinkBlock> {
     super.initState();
   }
 
-  void _setupImage(String image) {
+  void _setupImage(String? image) {
     _imageLoaded = null;
     _displayImage = true;
 
@@ -80,7 +80,7 @@ class _ImageLinkBlockState extends State<ImageLinkBlock> {
       headers: widget.headers,
     );
 
-    _netImage.resolve(ImageConfiguration()).addListener(
+    _netImage!.resolve(ImageConfiguration()).addListener(
           ImageStreamListener((ImageInfo image, bool synchronousCall) {
             _imageLoaded = true;
             Future.delayed(Duration(milliseconds: 50), () {
@@ -95,7 +95,7 @@ class _ImageLinkBlockState extends State<ImageLinkBlock> {
             if (mounted) {
               setState(() {});
             }
-          }, onError: (exception, StackTrace stackTrace) {
+          }, onError: (exception, StackTrace? stackTrace) {
             print(exception);
             //TODO, try again
             Future.delayed(Duration(milliseconds: 50), () {
@@ -117,7 +117,7 @@ class _ImageLinkBlockState extends State<ImageLinkBlock> {
 
   @override
   Widget build(BuildContext context) {
-    if (widget.url != null && (_netImage == null || _netImage.url != widget.url)) {
+    if (widget.url != null && (_netImage == null || _netImage!.url != widget.url)) {
       _setupImage(widget.url);
     }
 
@@ -173,7 +173,7 @@ class _ImageLinkBlockState extends State<ImageLinkBlock> {
                     ? DecorationImage(
                         fit: widget.fit ?? BoxFit.cover,
                         alignment: Alignment.center,
-                        image: _netImage,
+                        image: _netImage!,
                       )
                     : null,
               ),

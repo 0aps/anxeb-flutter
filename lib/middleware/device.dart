@@ -41,27 +41,27 @@ class Device {
 
   static bool isWeb = kIsWeb == true;
 
-  static Future launchStore({String appStoreId, String androidAppBundleId}) async {
+  static Future launchStore({String? appStoreId, String? androidAppBundleId}) async {
     OpenStore.instance.open(
       appStoreId: appStoreId,
       androidAppBundleId: androidAppBundleId,
     );
   }
 
-  static Future launchUrl({@required Scope scope, @required String url, UL.LaunchMode mode = UL.LaunchMode.platformDefault}) async {
+  static Future launchUrl({required Scope scope, required String url, UL.LaunchMode mode = UL.LaunchMode.platformDefault}) async {
     try {
       await UL.launchUrl(Uri.parse(url), mode: mode);
     } catch (err) {
-      scope.dialogs.exception(translate('anxeb.exceptions.navigator_init')).show(); //Error iniciando navegador web
+      scope.dialogs!.exception(translate('anxeb.exceptions.navigator_init')).show(); //Error iniciando navegador web
     }
   }
 
-  static Future<File> photo({@required ScreenScope scope, FileSourceOption option, String title, bool initFaceCamera, bool allowMainCamera, bool fullImage, bool flash, ResolutionPreset resolution, String fileName}) async {
-    File result;
-    bool useCameraHelper;
+  static Future<File?> photo({required ScreenScope? scope, FileSourceOption? option, String? title, bool? initFaceCamera, bool? allowMainCamera, bool? fullImage, bool? flash, ResolutionPreset? resolution, String? fileName}) async {
+    File? result;
+    bool? useCameraHelper;
 
     if (option == FileSourceOption.prompt) {
-      useCameraHelper = await Utils.dialogs.shouldUseCamera(scope);
+      useCameraHelper = await Utils.dialogs.shouldUseCamera(scope!);
       if (useCameraHelper == null) {
         return null;
       }
@@ -70,7 +70,7 @@ class Device {
     }
 
     if (useCameraHelper) {
-      result = await scope.push(CameraHelper(
+      result = await scope!.push(CameraHelper(
         title: title,
         fullImage: fullImage,
         initFaceCamera: initFaceCamera,
@@ -85,7 +85,7 @@ class Device {
         type: Picker.FileType.image,
         allowMultiple: false,
         callback: (files) async {
-          return File(files.single.path);
+          return File(files.single.path!);
         },
       );
     }
@@ -93,12 +93,12 @@ class Device {
     return result;
   }
 
-  static Future<String> scan({@required Scope scope, FileSourceOption option, String title, bool autoflash}) async {
-    String value;
-    bool useCameraHelper;
+  static Future<String?> scan({required Scope? scope, FileSourceOption? option, String? title, bool? autoflash}) async {
+    String? value;
+    bool? useCameraHelper;
 
     if (option == FileSourceOption.prompt) {
-      useCameraHelper = await Utils.dialogs.shouldUseCamera(scope);
+      useCameraHelper = await Utils.dialogs.shouldUseCamera(scope!);
       if (useCameraHelper == null) {
         return null;
       }
@@ -126,21 +126,21 @@ class Device {
         value = null;
       }
     } else {
-      value = await browse<String>(
+      value = await browse<String?>(
         scope: scope,
         allowedExtensions: ['jpeg', 'jpg', 'png'],
         type: FileType.custom,
         allowMultiple: false,
         callback: (files) async {
           try {
-            final barcodeValue = await Scan.parse(files.first.path);
+            final barcodeValue = await Scan.parse(files.first.path!);
             if (barcodeValue?.isNotEmpty == true) {
               return barcodeValue;
             } else {
-              scope.alerts.error(translate('anxeb.device.scan.barcode_not_found')).show(); //No se encontró ningún código de barras en la imagen
+              scope!.alerts!.error(translate('anxeb.device.scan.barcode_not_found')).show(); //No se encontró ningún código de barras en la imagen
             }
           } catch (err) {
-            scope.alerts.error(translate('anxeb.device.scan.barcode_scan_error')).show(); //Error procesando o descargando imagen
+            scope!.alerts!.error(translate('anxeb.device.scan.barcode_scan_error')).show(); //Error procesando o descargando imagen
           }
           return null;
         },
@@ -150,9 +150,9 @@ class Device {
     return value?.isNotEmpty == true ? value : null;
   }
 
-  static Future<T> browse<T>({@required Scope scope, Future<T> Function(List<PlatformFile>) callback, FileType type, List<String> allowedExtensions, bool allowMultiple, bool withData = false, bool withReadStream = false, String dialogTitle, bool showBusyOnPicking}) async {
-    FilePickerResult picker;
-    T result;
+  static Future<T?> browse<T>({required Scope? scope, Future<T> Function(List<PlatformFile>)? callback, required FileType type, List<String>? allowedExtensions, required bool allowMultiple, bool withData = false, bool withReadStream = false, String? dialogTitle, bool? showBusyOnPicking}) async {
+    FilePickerResult? picker;
+    T? result;
 
     bool _isBusy = false;
     try {
@@ -185,7 +185,7 @@ class Device {
         _isBusy = false;
       }
       if (err.code == 'read_external_storage_denied') {
-        var result = await scope.dialogs.exception(
+        var result = await scope!.dialogs!.exception(
           translate('anxeb.device.browse.access_denied_title'), //Acceso al Disco Desactivado
           dismissible: true,
           message: translate('anxeb.device.browse.access_denied_message'),
@@ -226,8 +226,8 @@ class Device {
           ?.call();
     }
 
-    if (picker?.files?.isNotEmpty == true) {
-      result = callback != null ? (await callback(picker.files)) : picker.files;
+    if (picker?.files.isNotEmpty == true) {
+      result = callback != null ? (await callback(picker!.files)) : picker!.files as T?;
     }
 
     if (_isBusy) {
@@ -344,9 +344,9 @@ class DeviceSettings {
 }
 
 class DeviceInfo {
-  IosDeviceInfo _ios;
-  AndroidDeviceInfo _android;
-  PackageInfo _package;
+  IosDeviceInfo? _ios;
+  AndroidDeviceInfo? _android;
+  PackageInfo? _package;
 
   DeviceInfo() {
     init();
@@ -371,13 +371,13 @@ class DeviceInfo {
 
   bool get isWeb => kIsWeb == true;
 
-  PackageInfo get package => _package;
+  PackageInfo? get package => _package;
 
-  String get id => _ios.identifierForVendor ?? _android?.androidId;
+  String get id => (_ios!.identifierForVendor ?? _android?.androidId)!;
 
-  String get model => _ios?.utsname?.machine ?? _android?.model;
+  String? get model => _ios?.utsname.machine ?? _android?.model;
 
-  String get version => _ios?.systemVersion ?? _android?.version?.baseOS;
+  String? get version => _ios?.systemVersion ?? _android?.version.baseOS;
 }
 
 enum FileSourceOption { browse, camera, prompt }

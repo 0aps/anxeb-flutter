@@ -3,52 +3,52 @@ import 'package:google_sign_in/google_sign_in.dart';
 import 'api.dart';
 
 class _General {
-  bool badges;
+  bool? badges;
 }
 
 class _Analytics {
-  bool available;
+  bool? available;
 }
 
 class _Panels {
-  double buttonRadius;
+  double? buttonRadius;
 }
 
 class _Dialogs {
-  double buttonRadius;
-  double dialogRadius;
-  Color headerColor;
-  Color footerColor;
-  EdgeInsets buttonPaddingWithIcon;
-  EdgeInsets buttonPaddingWithoutIcon;
-  TextStyle buttonTextStyle;
+  double? buttonRadius;
+  double? dialogRadius;
+  Color? headerColor;
+  Color? footerColor;
+  EdgeInsets? buttonPaddingWithIcon;
+  EdgeInsets? buttonPaddingWithoutIcon;
+  TextStyle? buttonTextStyle;
 }
 
 class _Alerts {
-  bool Function() showFromBottom;
-  EdgeInsets Function() margin;
-  BorderRadius borderRadius;
+  bool Function()? showFromBottom;
+  EdgeInsets Function()? margin;
+  BorderRadius? borderRadius;
 }
 
 class _Fields {
-  double radius;
-  Color fillColor;
-  double fontSize;
-  InputBorder border;
-  InputBorder disabledBorder;
-  InputBorder enabledBorder;
-  InputBorder focusedBorder;
-  InputBorder errorBorder;
-  InputBorder focusedErrorBorder;
-  Color hoverColor;
-  Color focusColor;
-  TextStyle errorStyle;
-  EdgeInsets contentPaddingWithIcon;
-  EdgeInsets contentPaddingNoIcon;
-  bool isDense;
-  TextStyle hintStyle;
-  Color iconColor;
-  Color suffixIconColor;
+  double? radius;
+  Color? fillColor;
+  double? fontSize;
+  InputBorder? border;
+  InputBorder? disabledBorder;
+  InputBorder? enabledBorder;
+  InputBorder? focusedBorder;
+  InputBorder? errorBorder;
+  InputBorder? focusedErrorBorder;
+  Color? hoverColor;
+  Color? focusColor;
+  TextStyle? errorStyle;
+  EdgeInsets? contentPaddingWithIcon;
+  EdgeInsets? contentPaddingNoIcon;
+  bool? isDense;
+  TextStyle? hintStyle;
+  Color? iconColor;
+  Color? suffixIconColor;
 }
 
 class _Colors {
@@ -80,16 +80,16 @@ class _Colors {
 class _AuthsApple {
   _AuthsApple();
 
-  String fetchCallbackRoute;
-  String Function() nonce;
-  Api api;
+  String? fetchCallbackRoute;
+  String Function()? nonce;
+  Api? api;
 }
 
 class _AuthsGoogle {
   _AuthsGoogle();
 
-  String clientId;
-  String hostedDomain;
+  String? clientId;
+  String? hostedDomain;
   SignInOption signInOption = SignInOption.standard;
   List<String> scopes = <String>[];
 }
@@ -97,23 +97,23 @@ class _AuthsGoogle {
 class _AuthsTwitter {
   _AuthsTwitter();
 
-  String apiKey;
-  String apiSecret;
+  String? apiKey;
+  String? apiSecret;
 }
 
 class _AuthsFacebook {
   _AuthsFacebook();
 
-  String appId;
-  String appSecret;
-  String clientToken;
+  String? appId;
+  String? appSecret;
+  String? clientToken;
 }
 
 class _Auths {
-  _AuthsGoogle _google;
-  _AuthsTwitter _twitter;
-  _AuthsFacebook _facebook;
-  _AuthsApple _apple;
+  _AuthsGoogle? _google;
+  _AuthsTwitter? _twitter;
+  _AuthsFacebook? _facebook;
+  _AuthsApple? _apple;
 
   _Auths() {
     _google = _AuthsGoogle();
@@ -122,30 +122,30 @@ class _Auths {
     _apple = _AuthsApple();
   }
 
-  _AuthsGoogle get google => _google;
+  _AuthsGoogle? get google => _google;
 
-  _AuthsTwitter get twitter => _twitter;
+  _AuthsTwitter? get twitter => _twitter;
 
-  _AuthsFacebook get facebook => _facebook;
+  _AuthsFacebook? get facebook => _facebook;
 
-  _AuthsApple get apple => _apple;
+  _AuthsApple? get apple => _apple;
 }
 
 class _Overlay {
-  Brightness brightness;
-  Color fill;
+  Brightness? brightness;
+  Color? fill;
 }
 
 class Settings {
-  _Colors _colors;
-  _Auths _auths;
-  _Dialogs _dialogs;
-  _Alerts _alerts;
-  _Fields _fields;
-  _Panels _panels;
-  _Analytics _analytics;
-  _General _general;
-  _Overlay _overlay;
+  _Colors? _colors;
+  _Auths? _auths;
+  _Dialogs? _dialogs;
+  _Alerts? _alerts;
+  _Fields? _fields;
+  _Panels? _panels;
+  _Analytics? _analytics;
+  _General? _general;
+  _Overlay? _overlay;
 
   Settings() {
     _colors = _Colors();
@@ -159,21 +159,21 @@ class Settings {
     _overlay = _Overlay();
   }
 
-  _Colors get colors => _colors;
+  _Colors? get colors => _colors;
 
-  _Auths get auths => _auths;
+  _Auths? get auths => _auths;
 
-  _Dialogs get dialogs => _dialogs;
+  _Dialogs? get dialogs => _dialogs;
 
-  _Alerts get alerts => _alerts;
+  _Alerts? get alerts => _alerts;
 
-  _Fields get fields => _fields;
+  _Fields? get fields => _fields;
 
-  _Panels get panels => _panels;
+  _Panels? get panels => _panels;
 
-  _Analytics get analytics => _analytics;
+  _Analytics? get analytics => _analytics;
 
-  _General get general => _general;
+  _General? get general => _general;
 
-  _Overlay get overlay => _overlay;
+  _Overlay? get overlay => _overlay;
 }

@@ -14,12 +14,12 @@ import '../../middleware/utils.dart';
 import '../../screen/scope.dart';
 
 class FileInputValue {
-  final String url;
-  final String path;
-  final String extension;
-  final Uint8List data;
-  String title;
-  String id;
+  final String? url;
+  final String? path;
+  final String? extension;
+  final Uint8List? data;
+  String? title;
+  String? id;
   bool useFullUrl;
 
   FileInputValue({this.url, this.path, this.title, this.extension, this.data, this.id, this.useFullUrl = false});
@@ -34,33 +34,33 @@ class FileInputValue {
 }
 
 class FileInputField extends FieldWidget<FileInputValue> {
-  final List<String> allowedExtensions;
-  final String launchUrlPrefix;
-  final Future Function({String launchUrl, FileInputValue file, bool readonly}) onPreview;
+  final List<String>? allowedExtensions;
+  final String? launchUrlPrefix;
+  final Future Function({String? launchUrl, FileInputValue? file, bool? readonly})? onPreview;
 
   FileInputField({
-    @required Scope scope,
-    Key key,
-    @required String name,
-    String group,
-    String label,
-    IconData icon,
-    EdgeInsets margin,
-    EdgeInsets padding,
-    bool readonly,
-    bool visible,
-    ValueChanged<FileInputValue> onSubmitted,
-    ValueChanged<FileInputValue> onApplied,
-    GestureTapCallback onTab,
-    GestureTapCallback onBlur,
-    GestureTapCallback onFocus,
-    ValueChanged<FileInputValue> onChanged,
-    FormFieldValidator<FileInputValue> validator,
-    FileInputValue Function(FileInputValue value) parser,
-    FieldFocusType focusType,
-    Future<FileInputValue> Function() fetcher,
-    Function(FileInputValue value) applier,
-    FieldWidgetTheme theme,
+    required Scope scope,
+    Key? key,
+    required String name,
+    String? group,
+    String? label,
+    IconData? icon,
+    EdgeInsets? margin,
+    EdgeInsets? padding,
+    bool? readonly,
+    bool? visible,
+    ValueChanged<FileInputValue>? onSubmitted,
+    ValueChanged<FileInputValue>? onApplied,
+    GestureTapCallback? onTab,
+    GestureTapCallback? onBlur,
+    GestureTapCallback? onFocus,
+    ValueChanged<FileInputValue>? onChanged,
+    FormFieldValidator<FileInputValue>? validator,
+    FileInputValue Function(FileInputValue value)? parser,
+    FieldFocusType? focusType,
+    Future<FileInputValue> Function()? fetcher,
+    Function(FileInputValue value)? applier,
+    FieldWidgetTheme? theme,
     this.allowedExtensions,
     this.launchUrlPrefix,
     this.onPreview,
@@ -83,7 +83,7 @@ class FileInputField extends FieldWidget<FileInputValue> {
           onFocus: onFocus,
           onChanged: onChanged,
           validator: validator,
-          parser: parser,
+          parser: parser as FileInputValue Function(dynamic)?,
           focusType: focusType,
           fetcher: fetcher,
           applier: applier,
@@ -94,14 +94,14 @@ class FileInputField extends FieldWidget<FileInputValue> {
   _FileInputFieldState createState() => _FileInputFieldState();
 }
 
-class _FileInputFieldState extends Field<FileInputValue, FileInputField> {
-  String _previewText;
+class _FileInputFieldState extends Field<FileInputValue?, FileInputField> {
+  String? _previewText;
   final GlobalIcons icons = GlobalIcons();
 
   @override
-  Future<FileInputValue> lookup() async {
+  Future<FileInputValue?> lookup() async {
     if (Device.isWeb == true) {
-      PlatformFile dataFile = await Device.browse<PlatformFile>(
+      PlatformFile? dataFile = await Device.browse<PlatformFile>(
         scope: widget.scope,
         type: FileType.custom,
         allowMultiple: false,
@@ -121,17 +121,17 @@ class _FileInputFieldState extends Field<FileInputValue, FileInputField> {
         );
       }
     } else {
-      final shouldUseCamera = await Utils.dialogs.shouldUseCamera(widget.scope, useDocumentLabel: true);
-      File pathFile;
+      final shouldUseCamera = await Utils.dialogs.shouldUseCamera(widget.scope!, useDocumentLabel: true);
+      File? pathFile;
 
       if (shouldUseCamera == true) {
         pathFile = await Device.photo(
-          scope: widget.scope,
+          scope: widget.scope as ScreenScope?,
           title: widget.label,
           fullImage: true,
           initFaceCamera: false,
           allowMainCamera: true,
-          fileName: widget.label.toLowerCase().replaceAll(' ', '_'),
+          fileName: widget.label!.toLowerCase().replaceAll(' ', '_'),
           flash: true,
           resolution: ResolutionPreset.high,
         );
@@ -143,7 +143,7 @@ class _FileInputFieldState extends Field<FileInputValue, FileInputField> {
           showBusyOnPicking: false,
           allowedExtensions: widget.allowedExtensions ?? ['jpeg', 'jpg', 'png', 'pdf'],
           callback: (files) async {
-            return File(files.single.path);
+            return File(files.single.path!);
           },
         );
       }
@@ -163,7 +163,7 @@ class _FileInputFieldState extends Field<FileInputValue, FileInputField> {
   }
 
   @override
-  Widget display([String text]) {
+  Widget display([String? text]) {
     if (_previewText != null) {
       return GestureDetector(
         onTap: () async {
@@ -181,12 +181,12 @@ class _FileInputFieldState extends Field<FileInputValue, FileInputField> {
                 child: Padding(
                   padding: const EdgeInsets.only(top: 1),
                   child: Text(
-                    _previewText,
+                    _previewText!,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
                       height: 1,
                       fontSize: 16,
-                      color: widget.scope.application.settings.colors.primary,
+                      color: widget.scope!.application!.settings!.colors!.primary,
                     ),
                   ),
                 ),
@@ -208,9 +208,9 @@ class _FileInputFieldState extends Field<FileInputValue, FileInputField> {
     if (mounted) {
       setState(() {
         if (value?.title != null) {
-          _previewText = value.title;
+          _previewText = value!.title;
         } else if (value?.path != null) {
-          var file = File(value.path);
+          var file = File(value!.path!);
           _previewText = basename(file.path);
         } else {
           _previewText = null;
@@ -223,7 +223,7 @@ class _FileInputFieldState extends Field<FileInputValue, FileInputField> {
     if (value != null) {
       var result;
       if (widget.onPreview != null) {
-        result = await widget.onPreview.call(
+        result = await widget.onPreview!.call(
           launchUrl: widget.launchUrlPrefix,
           file: value,
           readonly: widget.readonly,
@@ -231,7 +231,7 @@ class _FileInputFieldState extends Field<FileInputValue, FileInputField> {
       } else if (widget.scope is ScreenScope) {
         result = await (widget.scope as ScreenScope).push(DocumentView(
           launchUrl: widget.launchUrlPrefix,
-          file: value,
+          file: value!,
           initialScale: PhotoViewComputedScale.contained,
           readonly: widget.readonly,
         ));
@@ -244,7 +244,7 @@ class _FileInputFieldState extends Field<FileInputValue, FileInputField> {
   }
 
   Icon _getMimeIcon() {
-    var ext = value?.extension ?? (value?.path != null ? extension(value.path).replaceFirst('.', '') : null) ?? 'txt';
+    var ext = value?.extension ?? (value?.path != null ? extension(value!.path!).replaceFirst('.', '') : null) ?? 'txt';
     var meta = icons.getFileMeta(ext);
 
     return Icon(

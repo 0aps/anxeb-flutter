@@ -5,8 +5,8 @@ class SpinnerBlock extends StatefulWidget {
   final Duration duration;
 
   const SpinnerBlock({
-    Key key,
-    @required this.icon,
+    Key? key,
+    required this.icon,
     this.duration = const Duration(milliseconds: 1800),
   }) : super(key: key);
 
@@ -15,8 +15,8 @@ class SpinnerBlock extends StatefulWidget {
 }
 
 class _SpinnerBlockState extends State<SpinnerBlock> with SingleTickerProviderStateMixin {
-  AnimationController _controller;
-  Widget _child;
+  late AnimationController _controller;
+  Widget? _child;
 
   @override
   void initState() {

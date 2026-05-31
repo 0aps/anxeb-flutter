@@ -4,18 +4,18 @@ import 'package:flutter/material.dart';
 
 class ScrollableContainer extends StatelessWidget {
   final Widget child;
-  final EdgeInsets fadding;
-  final EdgeInsets padding;
-  final Gradient gradient;
-  final ScrollController controller;
+  final EdgeInsets? fadding;
+  final EdgeInsets? padding;
+  final Gradient? gradient;
+  final ScrollController? controller;
   final Scope scope;
-  final bool fixedHeight;
-  final bool disablePhysics;
+  final bool? fixedHeight;
+  final bool? disablePhysics;
 
   ScrollableContainer({
-    Key key,
-    @required this.child,
-    @required this.scope,
+    Key? key,
+    required this.child,
+    required this.scope,
     this.fadding,
     this.padding,
     this.gradient,
@@ -33,14 +33,14 @@ class ScrollableContainer extends StatelessWidget {
         gradient: gradient,
       )
           : null,
-      height: fixedHeight == true ? scope.window.available.height : null,
+      height: fixedHeight == true ? scope.window!.available!.height : null,
       child: SingleChildScrollView(
         physics: disablePhysics == true ? NeverScrollableScrollPhysics() : null,
         controller: controller,
         child: Container(
-          padding: fadding != null ? Utils.convert.fromInsetToFraction(fadding, scope.window.size) : null,
+          padding: fadding != null ? Utils.convert.fromInsetToFraction(fadding!, scope.window!.size) : null,
           child: Padding(
-            padding: padding != null ? padding : const EdgeInsets.all(0),
+            padding: padding != null ? padding! : const EdgeInsets.all(0),
             child: child,
           ),
         ),

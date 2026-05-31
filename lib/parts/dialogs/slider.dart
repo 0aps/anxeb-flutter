@@ -6,7 +6,7 @@ import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 import '../../middleware/application.dart';
 
 class SliderDialog<V> extends ScopeDialog {
-  final List<SliderItem> slides;
+  final List<SliderItem>? slides;
 
   SliderDialog(Scope scope, {this.slides}) : super(scope) {
     super.dismissible = true;
@@ -23,9 +23,9 @@ class SliderDialog<V> extends ScopeDialog {
 }
 
 class _SliderBlock extends StatefulWidget {
-  final Scope scope;
-  final BuildContext context;
-  final List<SliderItem> slides;
+  final Scope? scope;
+  final BuildContext? context;
+  final List<SliderItem>? slides;
 
   _SliderBlock({this.scope, this.context, this.slides});
 
@@ -34,16 +34,16 @@ class _SliderBlock extends StatefulWidget {
 }
 
 class _SliderBlockState extends State<_SliderBlock> {
-  int _index;
-  double _width;
+  int? _index;
+  double? _width;
 
   @override
   void initState() {
-    if (widget.slides.length > 0) {
-      widget.slides.first.onOpened?.call();
+    if (widget.slides!.length > 0) {
+      widget.slides!.first.onOpened?.call();
     }
 
-    _width = _width ?? widget.scope.window.available.width;
+    _width = _width ?? widget.scope!.window!.available!.width;
 
     super.initState();
   }
@@ -53,7 +53,7 @@ class _SliderBlockState extends State<_SliderBlock> {
     final radius = BorderRadius.all(Radius.circular(24));
     final controller = PageController(keepPage: true);
 
-    final pages = widget.slides.map((e) {
+    final pages = widget.slides!.map((e) {
       final fillColor = e.color ?? Colors.white;
 
       return Stack(
@@ -65,7 +65,7 @@ class _SliderBlockState extends State<_SliderBlock> {
                       colorFilter: ColorFilter.mode(fillColor.withOpacity(0.4), BlendMode.screen),
                       fit: BoxFit.cover,
                       alignment: Alignment.center,
-                      image: e.cover.image,
+                      image: e.cover!.image,
                     ),
                   ),
                 )
@@ -92,9 +92,9 @@ class _SliderBlockState extends State<_SliderBlock> {
                   Container(
                     alignment: Alignment.center,
                     padding: EdgeInsets.only(top: 30, bottom: 30, left: 7, right: 7),
-                    width: _width * .6,
+                    width: _width! * .6,
                     child: Text(
-                      e.title,
+                      e.title!,
                       textAlign: TextAlign.center,
                       style: TextStyle(fontSize: 26, fontWeight: FontWeight.w500),
                     ),
@@ -103,8 +103,8 @@ class _SliderBlockState extends State<_SliderBlock> {
               ),
               e.image != null
                   ? Container(
-                      width: _width * .3,
-                      height: _width * .3,
+                      width: _width! * .3,
+                      height: _width! * .3,
                       child: e.image,
                     )
                   : Container(),
@@ -153,7 +153,7 @@ class _SliderBlockState extends State<_SliderBlock> {
                 onPageChanged: (index) {
                   setState(() {
                     _index = index;
-                    widget.slides[_index].onOpened?.call();
+                    widget.slides![_index!].onOpened?.call();
                   });
                 },
               ),
@@ -169,7 +169,7 @@ class _SliderBlockState extends State<_SliderBlock> {
                               padding: EdgeInsets.only(left: 12),
                               iconSize: 24,
                               fillColor: _isFirstPage ? Colors.white.withOpacity(0) : Colors.white.withOpacity(0.5),
-                              innerColor: _isFirstPage ? application.settings.colors.primary.withOpacity(0.4) : application.settings.colors.primary,
+                              innerColor: _isFirstPage ? application!.settings!.colors!.primary.withOpacity(0.4) : application!.settings!.colors!.primary,
                               size: 33,
                               icon: Icons.chevron_left,
                               action: () async {
@@ -188,8 +188,8 @@ class _SliderBlockState extends State<_SliderBlock> {
                                   effect: WormEffect(
                                     dotHeight: 8,
                                     dotWidth: 8,
-                                    activeDotColor: application.settings.colors.primary,
-                                    dotColor: application.settings.colors.primary.withOpacity(0.3),
+                                    activeDotColor: application!.settings!.colors!.primary,
+                                    dotColor: application!.settings!.colors!.primary.withOpacity(0.3),
                                     type: WormType.normal,
                                   ),
                                 ),
@@ -200,12 +200,12 @@ class _SliderBlockState extends State<_SliderBlock> {
                         padding: EdgeInsets.only(right: 12),
                         iconSize: 24,
                         fillColor: Colors.white.withOpacity(0.5),
-                        innerColor: _isLastPage ? application.settings.colors.primary.withOpacity(0.5) : application.settings.colors.primary,
+                        innerColor: _isLastPage ? application!.settings!.colors!.primary.withOpacity(0.5) : application!.settings!.colors!.primary,
                         size: 33,
                         icon: _isLastPage ? Icons.check : Icons.chevron_right,
                         action: () async {
                           if (_isLastPage) {
-                            Navigator.of(widget.context).pop();
+                            Navigator.of(widget.context!).pop();
                           } else {
                             controller.nextPage(duration: Duration(milliseconds: 300), curve: Curves.ease);
                           }
@@ -225,24 +225,24 @@ class _SliderBlockState extends State<_SliderBlock> {
     );
   }
 
-  bool get _isOnePage => widget.slides.length == 1;
+  bool get _isOnePage => widget.slides!.length == 1;
 
-  bool get _isLastPage => _isOnePage ? true : (_index ?? 0) >= widget.slides.length - 1;
+  bool get _isLastPage => _isOnePage ? true : (_index ?? 0) >= widget.slides!.length - 1;
 
   bool get _isFirstPage => _isOnePage ? true : (_index ?? 0) == 0;
 
-  Application get application => widget.scope.application;
+  Application? get application => widget.scope!.application;
 }
 
 class SliderItem {
-  final String title;
-  final String body;
-  final Widget Function() content;
-  final Image cover;
-  final Image image;
-  final Color color;
-  final Anxeb.TextButton action;
-  final Function() onOpened;
+  final String? title;
+  final String? body;
+  final Widget Function()? content;
+  final Image? cover;
+  final Image? image;
+  final Color? color;
+  final Anxeb.TextButton? action;
+  final Function()? onOpened;
 
   SliderItem({this.title, this.body, this.content, this.cover, this.image, this.color, this.action, this.onOpened});
 }

@@ -53,3 +53,4 @@ app.*.map.json
 /.gradle/checksums/checksums.lock
 /.gradle/vcs-1/gc.properties
 /pubspec.lock
+dump.rdb

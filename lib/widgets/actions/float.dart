@@ -3,19 +3,19 @@ import 'package:flutter/material.dart';
 import '../../screen/scope.dart';
 
 class FloatAction extends StatefulWidget {
-  final ScreenScope scope;
-  final VoidCallback onPressed;
-  final IconData icon;
-  final Color color;
-  final bool disabled;
-  final List<AltAction> alternates;
-  final double separation;
-  final double topOffset;
-  final double bottomOffset;
-  final bool mini;
+  final ScreenScope? scope;
+  final VoidCallback? onPressed;
+  final IconData? icon;
+  final Color? color;
+  final bool? disabled;
+  final List<AltAction>? alternates;
+  final double? separation;
+  final double? topOffset;
+  final double? bottomOffset;
+  final bool? mini;
 
   FloatAction({
-    @required this.scope,
+    required this.scope,
     this.color,
     this.icon,
     this.onPressed,
@@ -45,8 +45,8 @@ class _FloatActionState extends State<FloatAction> {
 
     List<Widget> $actions = [];
     if (widget.alternates != null) {
-      for (var i = 0; i < widget.alternates.length; i++) {
-        var $action = widget.alternates[i];
+      for (var i = 0; i < widget.alternates!.length; i++) {
+        var $action = widget.alternates![i];
         var $disabled = $action.isDisabled?.call() == true;
         var $visible = $action.isVisible?.call() != false;
         var $icon = $action.icon?.call() ?? Icons.keyboard_arrow_left;
@@ -60,7 +60,7 @@ class _FloatActionState extends State<FloatAction> {
               opacity: $disabled == true ? 0.6 : 1,
               child: FloatingActionButton(
                 heroTag: i,
-                mini: $action.isMini != null ? $action.isMini() : true,
+                mini: $action.isMini != null ? $action.isMini!() : true,
                 onPressed: $disabled == true ? null : $action.onPressed,
                 backgroundColor: $color,
                 child: Icon($icon),
@@ -71,7 +71,7 @@ class _FloatActionState extends State<FloatAction> {
       }
     }
 
-    double $padding = widget.alternates != null ? (widget.alternates.length * $separation) + ($offset - 5) : 0.0;
+    double $padding = widget.alternates != null ? (widget.alternates!.length * $separation) + ($offset - 5) : 0.0;
     widget.scope?.view?.locator?.setAltOffset($padding);
 
     $actions.insert(
@@ -82,7 +82,7 @@ class _FloatActionState extends State<FloatAction> {
           opacity: widget.disabled == true ? 0.6 : 1,
           child: FloatingActionButton(
             heroTag: this,
-            mini: widget.mini != null ? widget.mini : false,
+            mini: widget.mini != null ? widget.mini! : false,
             onPressed: widget.disabled == true ? null : widget.onPressed,
             backgroundColor: widget.color,
             child: Icon(widget.icon),
@@ -103,12 +103,12 @@ class _FloatActionState extends State<FloatAction> {
 }
 
 class AltAction {
-  final IconData Function() icon;
-  final VoidCallback onPressed;
-  final Color Function() color;
-  final bool Function() isDisabled;
-  final bool Function() isVisible;
-  final bool Function() isMini;
+  final IconData Function()? icon;
+  final VoidCallback? onPressed;
+  final Color Function()? color;
+  final bool Function()? isDisabled;
+  final bool Function()? isVisible;
+  final bool Function()? isMini;
 
   AltAction({
     this.icon,

@@ -1,31 +1,32 @@
 import 'package:anxeb_flutter/middleware/scope.dart';
+import 'package:collection/collection.dart' show IterableNullableExtension;
 import 'package:flutter/material.dart';
 import 'board.dart';
 
 class MenuPanel extends BoardPanel {
   final List<PanelMenuItem> items;
-  final double textScale;
-  final double iconScale;
-  final bool horizontal;
-  final bool autoHide;
-  final double itemHeight;
-  final double buttonRadius;
-  final Color fillColor;
+  final double? textScale;
+  final double? iconScale;
+  final bool? horizontal;
+  final bool? autoHide;
+  final double? itemHeight;
+  final double? buttonRadius;
+  final Color? fillColor;
 
   MenuPanel({
-    @required Scope scope,
-    @required this.items,
-    double height,
-    bool rebuild,
-    bool Function() isDisabled,
+    required Scope scope,
+    required this.items,
+    double? height,
+    bool? rebuild,
+    bool Function()? isDisabled,
     this.itemHeight,
     this.textScale,
     this.iconScale,
     this.horizontal,
     this.autoHide,
     this.buttonRadius,
-    bool gapless,
-    Color barColor,
+    bool? gapless,
+    Color? barColor,
     this.fillColor,
   }) : super(
           scope: scope,
@@ -38,16 +39,16 @@ class MenuPanel extends BoardPanel {
   }
 
   @override
-  double get dynamicHeight {
+  double? get dynamicHeight {
     if (itemHeight != null) {
-      var count = items.where(($item) => $item.isVisible?.call() != false && ($item.actions.any(($action) => $action.isVisible?.call() != false))).length;
-      return (itemHeight * count) + 80;
+      var count = items.where(($item) => $item.isVisible?.call() != false && ($item.actions!.any(($action) => $action.isVisible?.call() != false))).length;
+      return (itemHeight! * count) + 80;
     } else {
       return null;
     }
   }
 
-  static Widget getButtons({List<PanelMenuItem> items, bool horizontal, double iconScale, double textScale, Future Function() collapse, double buttonRadius, BuildContext context}) {
+  static Widget getButtons({required List<PanelMenuItem> items, bool? horizontal, double? iconScale, double? textScale, Future Function()? collapse, double? buttonRadius, BuildContext? context}) {
     return Column(
       mainAxisSize: MainAxisSize.max,
       crossAxisAlignment: CrossAxisAlignment.center,
@@ -55,7 +56,7 @@ class MenuPanel extends BoardPanel {
       children: items
           .where(($item) => $item.isVisible?.call() != false)
           .map(($item) {
-            var $actions = $item.actions.where(($action) => $action.isVisible?.call() != false).map(($action) {
+            var $actions = $item.actions!.where(($action) => $action.isVisible?.call() != false).map(($action) {
               var button;
 
               var buttonContent = Container(
@@ -80,7 +81,7 @@ class MenuPanel extends BoardPanel {
                                   alignment: Alignment.center,
                                   padding: EdgeInsets.all(5),
                                   child: Text(
-                                    $action.label().toUpperCase(),
+                                    $action.label!().toUpperCase(),
                                     textAlign: TextAlign.left,
                                     textScaleFactor: ($action.textScale ?? 1.05) * (textScale ?? 1),
                                     style: TextStyle(
@@ -110,7 +111,7 @@ class MenuPanel extends BoardPanel {
                                   alignment: Alignment.center,
                                   padding: const EdgeInsets.all(5),
                                   child: Text(
-                                    $action.label().toUpperCase(),
+                                    $action.label!().toUpperCase(),
                                     textAlign: TextAlign.center,
                                     textScaleFactor: ($action.textScale ?? 1.05) * (textScale ?? 1),
                                     style: TextStyle(
@@ -170,14 +171,14 @@ class MenuPanel extends BoardPanel {
               child: Row(mainAxisSize: MainAxisSize.max, crossAxisAlignment: CrossAxisAlignment.center, mainAxisAlignment: MainAxisAlignment.center, children: $actions),
             );
           })
-          .where((element) => element != null)
+          .whereNotNull()
           .toList(),
     );
   }
 
   @override
-  Widget content([Widget child]) {
-    if (autoHide == true && !items.any(($item) => $item.actions.any(($action) => $action.isVisible?.call() != false && $action.isDisabled?.call() != true))) {
+  Widget? content([Widget? child]) {
+    if (autoHide == true && !items.any(($item) => $item.actions!.any(($action) => $action.isVisible?.call() != false && $action.isDisabled?.call() != true))) {
       return null;
     }
 
@@ -193,7 +194,7 @@ class MenuPanel extends BoardPanel {
   BoxShadow get shadow => BoxShadow(offset: Offset(0, 0), blurRadius: 5, spreadRadius: 3, color: Color(0x3f555555));
 
   @override
-  Color get fill => fillColor ?? scope.application.settings.colors.navigation;
+  Color get fill => fillColor ?? scope!.application!.settings!.colors!.navigation;
 
   @override
   double get paddings => 8;
@@ -206,29 +207,29 @@ class MenuPanel extends BoardPanel {
 }
 
 class PanelMenuItem {
-  final List<PanelMenuAction> actions;
-  final Function() isVisible;
-  final double Function() height;
-  final double Function() width;
-  final EdgeInsets Function() padding;
+  final List<PanelMenuAction>? actions;
+  final Function()? isVisible;
+  final double Function()? height;
+  final double Function()? width;
+  final EdgeInsets Function()? padding;
 
   PanelMenuItem({this.actions, this.isVisible, this.height, this.width, this.padding});
 }
 
 class PanelMenuAction {
   final IconData Function() icon;
-  final String Function() label;
-  final bool Function() isVisible;
-  final bool Function() isDisabled;
-  final VoidCallback onPressed;
-  final double iconScale;
-  final double textScale;
-  final Color Function() iconColor;
-  final Color Function() fillColor;
-  final Color Function() textColor;
+  final String Function()? label;
+  final bool Function()? isVisible;
+  final bool Function()? isDisabled;
+  final VoidCallback? onPressed;
+  final double? iconScale;
+  final double? textScale;
+  final Color Function()? iconColor;
+  final Color Function()? fillColor;
+  final Color Function()? textColor;
 
   PanelMenuAction({
-    @required this.icon,
+    required this.icon,
     this.label,
     this.isVisible,
     this.isDisabled,

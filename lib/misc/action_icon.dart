@@ -5,19 +5,19 @@ import '../middleware/device.dart';
 
 class ActionIcon with ActionItem {
   final IconData Function() icon;
-  final double Function() size;
-  final Color Function() color;
-  final bool Function() isDisabled;
-  final bool Function() isVisible;
-  final VoidCallback onPressed;
-  final int Function() notifications;
-  final BoxDecoration notificationDecoration;
-  final TextStyle Function() notificationStyle;
-  final EdgeInsets Function() notificationPadding;
-  final Offset Function() notificationOffset;
+  final double Function()? size;
+  final Color Function()? color;
+  final bool Function()? isDisabled;
+  final bool Function()? isVisible;
+  final VoidCallback? onPressed;
+  final int Function()? notifications;
+  final BoxDecoration? notificationDecoration;
+  final TextStyle Function()? notificationStyle;
+  final EdgeInsets Function()? notificationPadding;
+  final Offset Function()? notificationOffset;
 
   ActionIcon({
-    @required this.icon,
+    required this.icon,
     this.size,
     this.color,
     this.isDisabled,

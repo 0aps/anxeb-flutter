@@ -4,23 +4,23 @@ import 'package:anxeb_flutter/misc/action_icon.dart';
 import 'package:flutter/material.dart';
 
 class ActionsHeader extends ScreenHeader {
-  Widget Function() _body;
+  Widget Function()? _body;
 
   ActionsHeader({
-    Scope scope,
-    Widget Function() title,
-    Widget Function() body,
-    Widget Function() bottom,
-    double Function() elevation,
-    double Function() height,
+    Scope? scope,
+    Widget Function()? title,
+    Widget Function()? body,
+    Widget Function()? bottom,
+    double Function()? elevation,
+    double Function()? height,
     this.actions,
-    VoidCallback dismiss,
-    VoidCallback back,
-    ActionIcon leading,
-    bool Function() isVisible,
-    Color Function() fill,
+    VoidCallback? dismiss,
+    VoidCallback? back,
+    ActionIcon? leading,
+    bool Function()? isVisible,
+    Color Function()? fill,
   }) : super(
-          scope: scope,
+          scope: scope as ScreenScope?,
           dismiss: dismiss,
           back: back,
           title: title,
@@ -35,24 +35,24 @@ class ActionsHeader extends ScreenHeader {
   }
 
   @protected
-  List<ActionItem> actions;
+  List<ActionItem>? actions;
 
   @override
-  Widget body() {
+  Widget? body() {
     return _body?.call() ?? null;
   }
 
   @override
-  List<Widget> content() {
-    var $actions = actions != null ? actions.where(($action) => $action.isVisible?.call() != false).map(($action) => $action.build()).toList() : null;
+  List<Widget>? content() {
+    var $actions = actions != null ? actions!.where(($action) => $action.isVisible?.call() != false).map(($action) => $action.build()).toList() : null;
     return $actions;
   }
 }
 
 abstract class ActionItem {
-  bool Function() isDisabled;
-  bool Function() isVisible;
-  VoidCallback onPressed;
+  bool Function()? isDisabled;
+  bool Function()? isVisible;
+  VoidCallback? onPressed;
 
   Widget build();
 }

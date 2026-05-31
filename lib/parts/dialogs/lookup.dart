@@ -11,17 +11,17 @@ import '../../widgets/fields/text.dart';
 
 class LookupDialog<V> extends ScopeDialog {
   final String title;
-  final IconData icon;
-  final Future<List<V>> Function(String text) list;
-  final String Function(V value) displayText;
-  final String label;
-  final FieldWidgetTheme theme;
-  final String initialLookup;
-  final String Function(V value) subtitleText;
+  final IconData? icon;
+  final Future<List<V>> Function(String text)? list;
+  final String Function(V value)? displayText;
+  final String? label;
+  final FieldWidgetTheme? theme;
+  final String? initialLookup;
+  final String Function(V value)? subtitleText;
 
   LookupDialog(
     Scope scope, {
-    this.title,
+    required this.title,
     this.icon,
     this.list,
     this.displayText,
@@ -49,9 +49,9 @@ class LookupDialog<V> extends ScopeDialog {
     ];
 
     return AlertDialog(
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(scope.application.settings.dialogs.dialogRadius ?? 20.0))),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(scope.application!.settings!.dialogs!.dialogRadius ?? 20.0))),
       contentPadding: EdgeInsets.only(bottom: 20, left: 24, right: 24, top: 5),
-      contentTextStyle: TextStyle(fontSize: title != null ? 16.4 : 20, color: scope.application.settings.colors.text, fontWeight: FontWeight.w400),
+      contentTextStyle: TextStyle(fontSize: title != null ? 16.4 : 20, color: scope.application!.settings!.colors!.text, fontWeight: FontWeight.w400),
       title: icon != null
           ? Padding(
               padding: const EdgeInsets.only(bottom: 10),
@@ -76,7 +76,7 @@ class LookupDialog<V> extends ScopeDialog {
           : Container(
               padding: EdgeInsets.only(bottom: 10),
               child: new Text(
-                title ?? scope.title,
+                title ?? scope.title!,
                 textAlign: TextAlign.center,
               ),
             ),
@@ -103,7 +103,7 @@ class LookupDialog<V> extends ScopeDialog {
                   padding: EdgeInsets.only(top: 10),
                   child: Row(
                     mainAxisSize: MainAxisSize.max,
-                    children: TextButton.createList(context, buttons, settings: scope.application.settings),
+                    children: TextButton.createList(context, buttons, settings: scope.application!.settings),
                   ),
                 )
               : Container()
@@ -115,21 +115,21 @@ class LookupDialog<V> extends ScopeDialog {
 
 class LookupListBlock<V> extends StatefulWidget {
   final Scope scope;
-  final Future<List<V>> Function(String text) list;
-  final String Function(V value) displayText;
-  final String label;
-  final FieldWidgetTheme theme;
+  final Future<List<V>> Function(String? text)? list;
+  final String Function(V value)? displayText;
+  final String? label;
+  final FieldWidgetTheme? theme;
   final Function(V item) onSelect;
-  final String Function(V value) subtitleText;
-  final String initialLookup;
+  final String Function(V value)? subtitleText;
+  final String? initialLookup;
 
   const LookupListBlock({
-    @required this.scope,
-    @required this.list,
-    @required this.displayText,
-    @required this.label,
-    @required this.theme,
-    @required this.onSelect,
+    required this.scope,
+    required this.list,
+    required this.displayText,
+    required this.label,
+    required this.theme,
+    required this.onSelect,
     this.subtitleText,
     this.initialLookup,
   });
@@ -139,9 +139,9 @@ class LookupListBlock<V> extends StatefulWidget {
 }
 
 class _LookupListBlockState<V> extends State<LookupListBlock<V>> {
-  List<V> _items;
+  List<V>? _items;
   final _formName = '_lookup_form';
-  bool _busy;
+  bool? _busy;
 
   @override
   void initState() {
@@ -152,7 +152,7 @@ class _LookupListBlockState<V> extends State<LookupListBlock<V>> {
         _busy = true;
       });
       try {
-        widget.list(widget.initialLookup).then((value) {
+        widget.list!(widget.initialLookup).then((value) {
           setState(() {
             _items = value;
           });
@@ -183,7 +183,7 @@ class _LookupListBlockState<V> extends State<LookupListBlock<V>> {
                 width: 80,
                 child: CircularProgressIndicator(
                   strokeWidth: 5,
-                  valueColor: AlwaysStoppedAnimation<Color>(widget.scope.application.settings.colors.primary),
+                  valueColor: AlwaysStoppedAnimation<Color>(widget.scope.application!.settings!.colors!.primary),
                 ),
               ),
             ],
@@ -193,7 +193,7 @@ class _LookupListBlockState<V> extends State<LookupListBlock<V>> {
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: _items?.isNotEmpty == true
-                    ? _items
+                    ? _items!
                         .map((e) => ListTitleBlock(
                               scope: widget.scope,
                               iconTrail: Icons.chevron_right,
@@ -202,14 +202,14 @@ class _LookupListBlockState<V> extends State<LookupListBlock<V>> {
                               busy: false,
                               iconScale: 0.6,
                               margin: const EdgeInsets.symmetric(vertical: 3),
-                              iconColor: widget.scope.application.settings.colors.secudary,
-                              title: widget.displayText(e),
+                              iconColor: widget.scope.application!.settings!.colors!.secudary,
+                              title: widget.displayText!(e),
                               subtitle: widget.subtitleText?.call(e),
                               onTap: () async {
                                 widget.onSelect?.call(e);
                               },
                               padding: EdgeInsets.only(left: 12, top: 5, bottom: widget.subtitleText != null ? 6 : 5, right: 5),
-                              borderRadius: BorderRadius.all(Radius.circular(widget.scope.application.settings.dialogs.buttonRadius)),
+                              borderRadius: BorderRadius.all(Radius.circular(widget.scope.application!.settings!.dialogs!.buttonRadius!)),
                             ))
                         .toList()
                     : []),
@@ -235,7 +235,7 @@ class _LookupListBlockState<V> extends State<LookupListBlock<V>> {
               _busy = true;
             });
             try {
-              _items = await widget.list(text);
+              _items = await widget.list!(text);
               form.focus('lookup', force: true);
               setState(() {});
             } catch (err) {
@@ -256,5 +256,5 @@ class _LookupListBlockState<V> extends State<LookupListBlock<V>> {
     );
   }
 
-  FieldsForm get form => widget.scope.forms[_formName];
+  FieldsForm get form => widget.scope.forms![_formName];
 }

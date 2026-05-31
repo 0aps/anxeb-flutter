@@ -3,22 +3,22 @@ import 'package:flutter/material.dart';
 import 'package:fluttericon/font_awesome5_icons.dart';
 
 class SelectorBlock extends StatelessWidget {
-  final Anxeb.Scope scope;
-  final String name;
-  final double nameFontSize;
-  final String reference;
-  final bool selected;
-  final String tail;
-  final String logoUrl;
-  final double width;
-  final double height;
-  final GestureTapCallback onTap;
-  final bool flat;
-  final Icon failedIcon;
-  final EdgeInsets margin;
-  final EdgeInsets padding;
+  final Anxeb.Scope? scope;
+  final String? name;
+  final double? nameFontSize;
+  final String? reference;
+  final bool? selected;
+  final String? tail;
+  final String? logoUrl;
+  final double? width;
+  final double? height;
+  final GestureTapCallback? onTap;
+  final bool? flat;
+  final Icon? failedIcon;
+  final EdgeInsets? margin;
+  final EdgeInsets? padding;
 
-  SelectorBlock({this.scope, this.name, this.nameFontSize, this.reference, this.selected, this.tail, this.logoUrl, this.width, this.height, this.onTap, this.flat, this.failedIcon, this.margin, this.padding, Key key}) : super(key: key);
+  SelectorBlock({this.scope, this.name, this.nameFontSize, this.reference, this.selected, this.tail, this.logoUrl, this.width, this.height, this.onTap, this.flat, this.failedIcon, this.margin, this.padding, Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -36,7 +36,7 @@ class SelectorBlock extends StatelessWidget {
                   border: Border(
                     bottom: BorderSide(
                       width: 1.0,
-                      color: scope.application.settings.colors.separator,
+                      color: scope!.application!.settings!.colors!.separator,
                     ),
                   ),
                 ),
@@ -47,7 +47,7 @@ class SelectorBlock extends StatelessWidget {
                         name ?? '',
                         overflow: TextOverflow.clip,
                         style: TextStyle(
-                          color: selected == true ? scope.application.settings.colors.success : scope.application.settings.colors.primary,
+                          color: selected == true ? scope!.application!.settings!.colors!.success : scope!.application!.settings!.colors!.primary,
                           height: 0.9,
                           fontSize: nameFontSize ?? 19,
                           fontWeight: selected == true ? FontWeight.w500 : FontWeight.w300,
@@ -59,7 +59,7 @@ class SelectorBlock extends StatelessWidget {
                       child: Container(
                         child: Icon(
                           Icons.check_circle,
-                          color: scope.application.settings.colors.success,
+                          color: scope!.application!.settings!.colors!.success,
                           size: 22,
                         ),
                       ),
@@ -76,7 +76,7 @@ class SelectorBlock extends StatelessWidget {
               child: Text(
                 reference?.toUpperCase() ?? '',
                 style: TextStyle(
-                  color: scope.application.settings.colors.primary,
+                  color: scope!.application!.settings!.colors!.primary,
                   fontSize: 12,
                   fontWeight: FontWeight.w400,
                 ),
@@ -85,7 +85,7 @@ class SelectorBlock extends StatelessWidget {
             Text(
               tail ?? '',
               style: TextStyle(
-                color: scope.application.settings.colors.primary,
+                color: scope!.application!.settings!.colors!.primary,
                 fontSize: 12,
                 fontWeight: FontWeight.w400,
               ),
@@ -102,11 +102,11 @@ class SelectorBlock extends StatelessWidget {
       child: Anxeb.ImageButton(
         height: height ?? (width == null ? 50 : null),
         width: width ?? (height == null ? 80 : null),
-        loadingColor: scope.application.settings.colors.primary.withOpacity(0.5),
+        loadingColor: scope!.application!.settings!.colors!.primary.withOpacity(0.5),
         loadingPadding: const EdgeInsets.all(15),
-        imageUrl: logoUrl != null ? (logoUrl.contains('http') ? logoUrl : scope.application.api.getUri('$logoUrl?webp=80&t=${scope.tick?.toString()}')) : null,
-        failedIconColor: scope.application.settings.colors.primary.withOpacity(0.2),
-        headers: {'Authorization': 'Bearer ${scope.application.api.token}'},
+        imageUrl: logoUrl != null ? (logoUrl!.contains('http') ? logoUrl : scope!.application!.api!.getUri('$logoUrl?webp=80&t=${scope!.tick?.toString()}')) : null,
+        failedIconColor: scope!.application!.settings!.colors!.primary.withOpacity(0.2),
+        headers: {'Authorization': 'Bearer ${scope!.application!.api!.token}'},
         outerRadius: 10,
         innerRadius: 5,
         innerPadding: flat == true ? EdgeInsets.zero : const EdgeInsets.symmetric(horizontal: 5, vertical: 3),
@@ -115,7 +115,7 @@ class SelectorBlock extends StatelessWidget {
         shadow: flat == true ? null : [BoxShadow(offset: Offset(0, 2), blurRadius: 2, spreadRadius: 0, color: Color(0x1f555555))],
         fit: BoxFit.contain,
         shape: BoxShape.rectangle,
-        onTap: onTap,
+        onTap: onTap as Future<dynamic> Function()?,
         horizontal: onlyImage == true ? false : true,
         expanded: true,
         margin: const EdgeInsets.only(top: 5, bottom: 5),
@@ -135,7 +135,7 @@ class SelectorBlock extends StatelessWidget {
                         border: Border(
                           left: BorderSide(
                             width: 1.0,
-                            color: scope.application.settings.colors.separator,
+                            color: scope!.application!.settings!.colors!.separator,
                           ),
                         ),
                       ),
@@ -152,7 +152,7 @@ class SelectorBlock extends StatelessWidget {
                   border: Border(
                     left: BorderSide(
                       width: 1.0,
-                      color: scope.application.settings.colors.separator,
+                      color: scope!.application!.settings!.colors!.separator,
                     ),
                   ),
                 ),

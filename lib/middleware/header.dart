@@ -2,20 +2,20 @@ import 'package:flutter/material.dart';
 import '../screen/scope.dart';
 
 class ScreenHeader {
-  final ScreenScope scope;
-  final List<Widget> childs;
-  final VoidCallback dismiss;
-  final VoidCallback back;
-  final Widget Function() title;
-  final double Function() elevation;
-  final double Function() height;
-  final Widget Function() bottom;
-  final bool Function() isVisible;
-  final Color Function() fill;
-  Widget leading;
+  final ScreenScope? scope;
+  final List<Widget>? childs;
+  final VoidCallback? dismiss;
+  final VoidCallback? back;
+  final Widget Function()? title;
+  final double Function()? elevation;
+  final double Function()? height;
+  final Widget Function()? bottom;
+  final bool Function()? isVisible;
+  final Color Function()? fill;
+  Widget? leading;
 
   ScreenHeader({
-    @required this.scope,
+    required this.scope,
     this.childs,
     this.dismiss,
     this.back,
@@ -29,19 +29,19 @@ class ScreenHeader {
   });
 
   @protected
-  List<Widget> content() => childs;
+  List<Widget>? content() => childs;
 
   @protected
-  Widget body() => null;
+  Widget? body() => null;
 
   PreferredSizeWidget build() {
     return AppBar(
-      title: body?.call() ?? this.title?.call() ?? (scope.view.title != null ? Text(scope.view.title) : null),
+      title: body?.call() ?? this.title?.call() ?? (scope!.view.title != null ? Text(scope!.view.title!) : null),
       elevation: elevation?.call(),
       automaticallyImplyLeading: (back == null && dismiss == null && leading == null) ? true : false,
       leading: leading ?? (back != null ? BackButton(onPressed: back) : (dismiss != null ? CloseButton(onPressed: dismiss) : null)),
-      backgroundColor: scope.window?.overlay?.background ?? fill?.call() ?? scope.application.settings.colors.primary,
-      bottom: scope?.view?.parts?.tabs?.header?.call(bottomBody: bottom?.call(), height: height) ?? bottom?.call(),
+      backgroundColor: scope!.window?.overlay?.background ?? fill?.call() ?? scope!.application!.settings!.colors!.primary,
+      bottom: scope?.view?.parts?.tabs?.header?.call(bottomBody: bottom?.call(), height: height) ?? bottom?.call() as PreferredSizeWidget?,
       actions: isVisible?.call() != false ? content() : [],
     );
   }

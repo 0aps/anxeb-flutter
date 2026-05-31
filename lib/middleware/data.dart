@@ -25,23 +25,23 @@ class Data {
     _items[key] = value;
   }
 
-  int get length {
+  int? get length {
     return _items.length;
   }
 
-  void include(Map<String, Object> data) {
+  void include(Map<String?, Object?> data) {
     data.forEach((key, value) {
       _items[key] = value;
     });
   }
 
   List<T> map<T>(String field, T predicate(e)) {
-    var list = _items[field] != null ? (_items[field] as List<dynamic>) : null;
+    var list = _items[field] != null ? (_items[field] as List<dynamic>?) : null;
     return list != null ? list.map(predicate).toList() : <T>[];
   }
 
-  List<T> list<T>(T predicate(data), {String field}) {
-    var list = (field != null && _items[field] != null ? _items[field] : _items) as List<dynamic>;
+  List<T> list<T>(T predicate(data), {String? field}) {
+    var list = (field != null && _items[field] != null ? _items[field] : _items) as List<dynamic>?;
     return list != null ? list.map(predicate).toList() : <T>[];
   }
 
@@ -80,7 +80,7 @@ class Data {
     items.remove(field);
   }
 
-  String toJson({bool pretty}) {
+  String toJson({bool? pretty}) {
     if (pretty == true) {
       var encoder = new JsonEncoder.withIndent('  ');
       return encoder.convert(toObjects());

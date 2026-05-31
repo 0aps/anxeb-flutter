@@ -7,36 +7,36 @@ enum OptionsInputFieldType { dropdown, dialog }
 
 class OptionsInputField<V> extends FieldWidget<V> {
   final Future<List<V>> Function() options;
-  final OptionsInputFieldType type;
-  final String Function(V value) displayText;
-  final IconData Function(V value) displayIcon;
-  final dynamic Function(V value) dataValue;
-  final bool Function(V option, V value) comparer;
+  final OptionsInputFieldType? type;
+  final String Function(V value)? displayText;
+  final IconData Function(V value)? displayIcon;
+  final dynamic Function(V value)? dataValue;
+  final bool Function(V option, V value)? comparer;
 
   OptionsInputField({
-    @required Scope scope,
-    Key key,
-    @required String name,
-    String group,
-    String label,
-    IconData icon,
-    EdgeInsets margin,
-    EdgeInsets padding,
-    bool readonly,
-    bool visible,
-    ValueChanged<V> onSubmitted,
-    ValueChanged<V> onApplied,
-    ValueChanged<V> onChanged,
-    GestureTapCallback onTab,
-    GestureTapCallback onBlur,
-    GestureTapCallback onFocus,
-    FormFieldValidator<V> validator,
-    V Function(dynamic value) parser,
-    FieldFocusType focusType,
-    Future<V> Function() fetcher,
-    Function(V value) applier,
-    @required this.options,
-    FieldWidgetTheme theme,
+    required Scope scope,
+    Key? key,
+    required String name,
+    String? group,
+    String? label,
+    IconData? icon,
+    EdgeInsets? margin,
+    EdgeInsets? padding,
+    bool? readonly,
+    bool? visible,
+    ValueChanged<V>? onSubmitted,
+    ValueChanged<V>? onApplied,
+    ValueChanged<V>? onChanged,
+    GestureTapCallback? onTab,
+    GestureTapCallback? onBlur,
+    GestureTapCallback? onFocus,
+    FormFieldValidator<V>? validator,
+    V Function(dynamic value)? parser,
+    FieldFocusType? focusType,
+    Future<V> Function()? fetcher,
+    Function(V value)? applier,
+    required this.options,
+    FieldWidgetTheme? theme,
     this.type,
     this.displayText,
     this.displayIcon,
@@ -73,9 +73,9 @@ class OptionsInputField<V> extends FieldWidget<V> {
   _OptionsInputFieldState createState() => _OptionsInputFieldState<V>();
 }
 
-class _OptionsInputFieldState<V> extends Field<V, OptionsInputField<V>> {
-  GlobalKey<FormState> _fieldKey;
-  List<V> _options;
+class _OptionsInputFieldState<V> extends Field<V?, OptionsInputField<V?>> {
+  GlobalKey<FormState>? _fieldKey;
+  List<V?>? _options;
 
   _OptionsInputFieldState() {
     _fieldKey = GlobalKey<FormState>();
@@ -88,22 +88,22 @@ class _OptionsInputFieldState<V> extends Field<V, OptionsInputField<V>> {
 
   @override
   dynamic data() {
-    return widget.dataValue != null ? widget.dataValue(value) : value;
+    return widget.dataValue != null ? widget.dataValue!(value) : value;
   }
 
   @override
-  Future<V> lookup() async {
+  Future<V?> lookup() async {
     await _loadOptions();
     focus();
 
     if (widget.type == OptionsInputFieldType.dialog) {
-      var result = await widget.scope.dialogs
-          .options<V>(
-            widget.label,
+      var result = await widget.scope!.dialogs!
+          .options<V?>(
+            widget.label!,
             options: options
-                .map(($option) => DialogButton<V>(
+                .map(($option) => DialogButton<V?>(
                     widget.displayText != null
-                        ? widget.displayText($option)
+                        ? widget.displayText!($option)
                         : $option?.toString(),
                     $option))
                 .toList(),
@@ -127,7 +127,7 @@ class _OptionsInputFieldState<V> extends Field<V, OptionsInputField<V>> {
   }
 
   @override
-  Widget display([String text]) {
+  Widget display([String? text]) {
     if ((widget.type == null ||
         widget.type == OptionsInputFieldType.dropdown)) {
       return DropdownButtonHideUnderline(
@@ -163,9 +163,9 @@ class _OptionsInputFieldState<V> extends Field<V, OptionsInputField<V>> {
               items: options.map((item) {
                 return DropdownMenuItem<V>(
                   value: item,
-                  child: Text(widget.displayText != null
-                      ? widget.displayText(item)
-                      : item?.toString()),
+                  child: Text((widget.displayText != null
+                      ? widget.displayText!(item)
+                      : item?.toString())!),
                 );
               }).toList(),
             ),
@@ -178,11 +178,11 @@ class _OptionsInputFieldState<V> extends Field<V, OptionsInputField<V>> {
   }
 
   void _openDropdown() {
-    GestureDetector detector;
+    GestureDetector? detector;
     void searchForGestureDetector(BuildContext element) {
       element.visitChildElements((element) {
         if (element.widget != null && element.widget is GestureDetector) {
-          detector = element.widget;
+          detector = element.widget as GestureDetector?;
           return false;
         } else {
           searchForGestureDetector(element);
@@ -192,17 +192,17 @@ class _OptionsInputFieldState<V> extends Field<V, OptionsInputField<V>> {
       });
     }
 
-    searchForGestureDetector(_fieldKey.currentContext);
+    searchForGestureDetector(_fieldKey!.currentContext!);
     assert(detector != null);
 
-    detector.onTap();
+    detector!.onTap!();
   }
 
   @override
-  Future<V> fetch([apply = true]) async {
+  Future<V?> fetch([apply = true]) async {
     if (widget.fetcher != null) {
       _options = [];
-      value = await widget.fetcher();
+      value = await widget.fetcher!();
       await _loadOptions();
     }
     return value;
@@ -218,9 +218,9 @@ class _OptionsInputFieldState<V> extends Field<V, OptionsInputField<V>> {
         busy = true;
       });
       _options = await widget.options?.call();
-      value = _options.firstWhere(
+      value = _options!.firstWhere(
           (item) => (widget.comparer != null
-              ? widget.comparer(item, value)
+              ? widget.comparer!(item, value)
               : item == value),
           orElse: () => null);
     } catch (err) {
@@ -233,5 +233,5 @@ class _OptionsInputFieldState<V> extends Field<V, OptionsInputField<V>> {
     }
   }
 
-  List<V> get options => _options ?? [];
+  List<V?> get options => _options ?? [];
 }

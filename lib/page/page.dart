@@ -6,26 +6,26 @@ import '../misc/after_init.dart';
 
 enum PagePushAction { replace, push }
 
-class PageMiddleware<A extends Application, M extends PageInfo> {
+class PageMiddleware<A extends Application, M extends PageInfo?> {
   final A application;
-  final Future<String> Function(BuildContext context, GoRouterState state, PageScope<A, M> scope, [M info]) redirect;
+  final Future<String> Function(BuildContext context, GoRouterState state, PageScope<A, M>? scope, [M info])? redirect;
 
-  M info;
+  M? info;
 
-  PageScope<A, M> get scope => info?.scope;
+  PageScope<A, M?>? get scope => info?.scope as PageScope<A, M?>?;
 
-  PageMiddleware({@required this.application, this.redirect});
+  PageMiddleware({required this.application, this.redirect});
 }
 
-class PageWidget<A extends Application, M extends PageInfo> extends StatefulWidget implements IView {
+class PageWidget<A extends Application, M extends PageInfo?> extends StatefulWidget implements IView {
   final String name;
   final String path;
-  final Key key;
+  final Key? key;
   final _PageArgs _inmeta = _PageArgs<A, M>();
 
   PageWidget(
     this.name, {
-    @required this.path,
+    required this.path,
     this.key,
   })  : assert(path != null),
         super(key: key);
@@ -38,22 +38,22 @@ class PageWidget<A extends Application, M extends PageInfo> extends StatefulWidg
     return [];
   }
 
-  Future init(PageMiddleware<A, M> middleware, {BuildContext context, GoRouterState state, M parent}) async {
+  Future init(PageMiddleware<A, M>? middleware, {BuildContext? context, GoRouterState? state, M? parent}) async {
     _inmeta.middleware = middleware;
     if (context != null) {
-      prepare(context, state, parent: parent);
+      prepare(context, state!, parent: parent);
     }
   }
 
-  void prepare(BuildContext context, GoRouterState state, {PageContainer<A, M> container, M parent}) {
+  void prepare(BuildContext context, GoRouterState state, {PageContainer<A, M>? container, M? parent}) {
     _inmeta.info = _inmeta.info ?? this.setup?.call(state) ?? PageInfo();
 
-    _inmeta.info._name = state.name;
-    _inmeta.info._context = context;
-    _inmeta.info._state = state;
-    _inmeta.info._container = container;
-    _inmeta.info._parent = parent;
-    middleware.info = _inmeta.info;
+    _inmeta.info!._name = state.name;
+    _inmeta.info!._context = context;
+    _inmeta.info!._state = state;
+    _inmeta.info!._container = container;
+    _inmeta.info!._parent = parent;
+    middleware!.info = _inmeta.info as M?;
 
     if (state.extra != null && (state.extra as dynamic)['preload'] != null) {
       if (state.matchedLocation == state.location) {
@@ -67,16 +67,16 @@ class PageWidget<A extends Application, M extends PageInfo> extends StatefulWidg
   }
 
   @protected
-  M setup(GoRouterState state) => null;
+  M? setup(GoRouterState state) => null;
 
   Future<String> redirect(BuildContext context, GoRouterState state) async {
     if (info == null) {
       prepare(context, state);
     }
-    return await middleware?.redirect?.call(context, state, info?.scope ?? middleware.scope, info);
+    return (await middleware?.redirect?.call(context, state, info?.scope as PageScope<A, M?>? ?? middleware!.scope, info))!;
   }
 
-  List<RouteBase> getRoutes([String prefix]) {
+  List<RouteBase> getRoutes([String? prefix]) {
     final items = childs();
     var routes = <RouteBase>[];
 
@@ -103,7 +103,7 @@ class PageWidget<A extends Application, M extends PageInfo> extends StatefulWidg
     return routes;
   }
 
-  static CustomTransitionPage transitionBuilder<T>({@required BuildContext context, @required GoRouterState state, @required Widget child}) {
+  static CustomTransitionPage transitionBuilder<T>({required BuildContext context, required GoRouterState state, required Widget child}) {
     return CustomTransitionPage<T>(
       key: state.pageKey,
       child: child,
@@ -112,37 +112,37 @@ class PageWidget<A extends Application, M extends PageInfo> extends StatefulWidg
     );
   }
 
-  M get info => _inmeta.info;
+  M? get info => _inmeta.info as M?;
 
-  PageMiddleware<A, M> get middleware => _inmeta.middleware;
+  PageMiddleware<A, M?>? get middleware => _inmeta.middleware as PageMiddleware<A, M?>?;
 
-  A get application => middleware.application;
+  A get application => middleware!.application;
 }
 
-abstract class PageState<T extends PageWidget, A extends Application, M extends PageInfo> extends State<T> {
-  String path;
+abstract class PageState<T extends PageWidget, A extends Application, M extends PageInfo?> extends State<T> {
+  String? path;
 
-  PageScope<A, M> scope;
+  PageScope<A, M>? scope;
 
   Future<bool> dismiss();
 
   Future<bool> submit([value]);
 
-  Future<bool> pop({dynamic result, bool force});
+  Future<bool> pop({dynamic result, bool? force});
 }
 
-class PageView<T extends PageWidget, A extends Application, M extends PageInfo> extends PageState<T, A, M> with AfterInitMixin<T> {
-  GlobalKey<ScaffoldState> _scaffold;
-  PageScope<A, M> _scope;
-  bool _initialized;
-  bool _initializing;
-  bool _postinitialized;
+class PageView<T extends PageWidget, A extends Application, M extends PageInfo?> extends PageState<T, A, M> with AfterInitMixin<T> {
+  GlobalKey<ScaffoldState>? _scaffold;
+  PageScope<A, M>? _scope;
+  bool? _initialized;
+  bool? _initializing;
+  bool? _postinitialized;
 
   PageView() {
     _scaffold = GlobalKey<ScaffoldState>();
   }
 
-  void rasterize([VoidCallback fn]) {
+  void rasterize([VoidCallback? fn]) {
     if (!mounted) {
       fn?.call();
     } else {
@@ -161,7 +161,7 @@ class PageView<T extends PageWidget, A extends Application, M extends PageInfo> 
   }
 
   @protected
-  Future setup([dynamic value]) => null;
+  Future? setup([dynamic value]) => null;
 
   @override
   void didInitState() {
@@ -169,10 +169,10 @@ class PageView<T extends PageWidget, A extends Application, M extends PageInfo> 
   }
 
   Future _init() async {
-    _scope = PageScope(context, this);
-    widget.info._scope = _scope;
-    await _scope.setup();
-    widget.info._onChildPoped = ([value]) async {
+    _scope = PageScope(context, this as PageView<PageWidget<Application, PageInfo>, A, Never>);
+    widget.info!._scope = _scope;
+    await _scope!.setup();
+    widget.info!._onChildPoped = ([value]) async {
       await setup();
       rasterize();
     };
@@ -180,8 +180,8 @@ class PageView<T extends PageWidget, A extends Application, M extends PageInfo> 
     if (_initialized != true && _initializing != true) {
       _initializing = true;
       await init();
-      if (info.state.matchedLocation == info.state.location) {
-        setup().then((value) {
+      if (info!.state!.matchedLocation == info!.state!.location) {
+        setup()!.then((value) {
           rasterize();
         });
       }
@@ -207,19 +207,19 @@ class PageView<T extends PageWidget, A extends Application, M extends PageInfo> 
       key: _scaffold,
       resizeToAvoidBottomInset: true,
       drawer: $drawer == true ? application.drawer(scope) : ($drawer is Drawer ? $drawer : null),
-      backgroundColor: application.settings.colors.background,
-      extendBody: _scope.window.overlay.extendBody,
-      extendBodyBehindAppBar: _scope.window.overlay.extendBodyBehindAppBar,
+      backgroundColor: application.settings!.colors!.background,
+      extendBody: _scope!.window!.overlay!.extendBody,
+      extendBodyBehindAppBar: _scope!.window!.overlay!.extendBodyBehindAppBar,
       body: WillPopScope(
         onWillPop: () async {
-          if (_scope.isBusy) {
+          if (_scope!.isBusy) {
             return false;
           } else {
-            if (_scope.alerts.isAny) {
-              await _scope.alerts.dispose();
+            if (_scope!.alerts!.isAny) {
+              await _scope!.alerts!.dispose();
               return false;
-            } else if (scaffold != null && scaffold.currentState != null && scaffold.currentState.isDrawerOpen) {
-              scaffold.currentState.openEndDrawer();
+            } else if (scaffold != null && scaffold!.currentState != null && scaffold!.currentState!.isDrawerOpen) {
+              scaffold!.currentState!.openEndDrawer();
               return false;
             }
             var result = await beforePop();
@@ -231,11 +231,11 @@ class PageView<T extends PageWidget, A extends Application, M extends PageInfo> 
         },
         child: Container(
           child: LayoutBuilder(builder: (BuildContext context, BoxConstraints viewportConstraints) {
-            _scope.window.update(constraints: viewportConstraints);
+            _scope!.window!.update(constraints: viewportConstraints);
             return GestureDetector(
               onTap: () {
-                _scope.unfocus();
-                _scope.alerts.dispose();
+                _scope!.unfocus();
+                _scope!.alerts!.dispose();
               },
               child: (_initialized == true ? content() : null) ?? Container(),
             );
@@ -261,7 +261,7 @@ class PageView<T extends PageWidget, A extends Application, M extends PageInfo> 
 
   @protected
   Future<bool> beforePop() async {
-    if (scope.isBusy) {
+    if (scope!.isBusy) {
       return false;
     } else {
       return true;
@@ -278,9 +278,9 @@ class PageView<T extends PageWidget, A extends Application, M extends PageInfo> 
 
   Future<bool> submit([value]) async => await pop(result: value, force: true);
 
-  Future<bool> pop({dynamic result, bool force}) async {
-    await scope.idle();
-    await scope.alerts.dispose(quick: true);
+  Future<bool> pop({dynamic result, bool? force}) async {
+    await scope!.idle();
+    await scope!.alerts!.dispose(quick: true);
 
     if (force == true) {
       await _beginPop(result);
@@ -297,30 +297,30 @@ class PageView<T extends PageWidget, A extends Application, M extends PageInfo> 
     return false;
   }
 
-  void go(String route, {bool force, Map<String, String> params, Map<String, dynamic> query, void Function(M info) preload}) async {
-    await scope.idle();
+  void go(String route, {bool? force, Map<String, String>? params, Map<String, dynamic>? query, void Function(M? info)? preload}) async {
+    await scope!.idle();
 
     var value = force == true ? true : await beforePop();
     if (value == true) {
-      await scope.alerts.dispose(quick: true);
+      await scope!.alerts!.dispose(quick: true);
       if (params != null) {
-        scope.context.goNamed(route, pathParameters: params, queryParameters: query ?? Map(), extra: {'preload': preload});
+        scope!.context!.goNamed(route, pathParameters: params, queryParameters: query ?? Map(), extra: {'preload': preload});
       } else {
-        scope.context.go(route);
+        scope!.context!.go(route);
       }
     }
   }
 
-  Future push(String route, {bool force, Map<String, String> params, Map<String, dynamic> query}) async {
-    await scope.idle();
+  Future push(String route, {bool? force, Map<String, String>? params, Map<String, dynamic>? query}) async {
+    await scope!.idle();
 
     var value = force == true ? true : await beforePop();
     if (value == true) {
-      await scope.alerts.dispose(quick: true);
+      await scope!.alerts!.dispose(quick: true);
       if (params != null) {
-        scope.context.pushNamed(route, pathParameters: params, queryParameters: query ?? Map());
+        scope!.context!.pushNamed(route, pathParameters: params, queryParameters: query ?? Map());
       } else {
-        scope.context.push(route);
+        scope!.context!.push(route);
       }
     }
   }
@@ -330,18 +330,18 @@ class PageView<T extends PageWidget, A extends Application, M extends PageInfo> 
     if (info?.parent != null) {
       info?.parent?._onChildPoped?.call(result);
     }
-    _scope.context.pop();
+    _scope!.context!.pop();
     await closed();
   }
 
-  Future process(Future Function() func, {String busyLabel}) async {
-    await scope.busy(text: busyLabel ?? translate('anxeb.common.loading'));
+  Future process(Future Function() func, {String? busyLabel}) async {
+    await scope!.busy(text: busyLabel ?? translate('anxeb.common.loading'));
     try {
       await func();
     } catch (err) {
-      scope.alerts.error(err).show();
+      scope!.alerts!.error(err).show();
     } finally {
-      await scope.idle();
+      await scope!.idle();
     }
   }
 
@@ -351,45 +351,45 @@ class PageView<T extends PageWidget, A extends Application, M extends PageInfo> 
 
   String get path => widget.path;
 
-  PageScope<A, M> get scope => _scope;
+  PageScope<A, M>? get scope => _scope;
 
-  Window get window => _scope.window;
+  Window? get window => _scope!.window;
 
-  A get application => widget.middleware.application;
+  A get application => widget.middleware!.application as A;
 
-  Settings get settings => application?.settings;
+  Settings? get settings => application?.settings;
 
-  M get info => widget.info;
+  M? get info => widget.info as M?;
 
-  PageContainer<A, M> get container => info.container;
+  PageContainer<A, M?>? get container => info!.container as PageContainer<A, M?>?;
 
-  GlobalKey<ScaffoldState> get scaffold => _scaffold;
+  GlobalKey<ScaffoldState>? get scaffold => _scaffold;
 }
 
-class _PageArgs<A extends Application, M extends PageInfo> {
-  M info;
+class _PageArgs<A extends Application, M extends PageInfo?> {
+  M? info;
 
-  PageMiddleware<A, M> middleware;
+  PageMiddleware<A, M>? middleware;
 }
 
 class PageInfo {
-  String _name;
-  BuildContext _context;
-  GoRouterState _state;
-  PageContainer _container;
-  PageInfo _parent;
-  PageScope _scope;
-  Function([dynamic value]) _onChildPoped;
+  String? _name;
+  BuildContext? _context;
+  GoRouterState? _state;
+  PageContainer? _container;
+  PageInfo? _parent;
+  PageScope? _scope;
+  Function([dynamic value])? _onChildPoped;
 
-  String get name => _name;
+  String? get name => _name;
 
-  BuildContext get context => _context;
+  BuildContext? get context => _context;
 
-  GoRouterState get state => _state;
+  GoRouterState? get state => _state;
 
-  PageContainer get container => _container;
+  PageContainer? get container => _container;
 
-  PageInfo get parent => _parent;
+  PageInfo? get parent => _parent;
 
-  PageScope get scope => _scope;
+  PageScope? get scope => _scope;
 }

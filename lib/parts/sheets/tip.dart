@@ -6,14 +6,14 @@ import '../../middleware/device.dart';
 
 class TipSheet extends ScopeSheet {
   final String title;
-  final String message;
-  final Color fill;
-  final Color foreground;
-  final IconData icon;
-  final Widget body;
-  final bool flat;
+  final String? message;
+  final Color? fill;
+  final Color? foreground;
+  final IconData? icon;
+  final Widget? body;
+  final bool? flat;
 
-  TipSheet(Scope scope, {this.title, this.message, this.fill, this.foreground, this.icon, this.body, this.flat})
+  TipSheet(Scope? scope, {required this.title, this.message, this.fill, this.foreground, this.icon, this.body, this.flat})
       : assert(title != null),
         super(scope);
 
@@ -21,7 +21,7 @@ class TipSheet extends ScopeSheet {
   Widget build(BuildContext context) {
     return ConstrainedBox(
       constraints: BoxConstraints(
-        maxHeight: scope.window.vertical(0.66),
+        maxHeight: scope!.window!.vertical(0.66),
         minHeight: 0,
       ),
       child: Container(
@@ -31,8 +31,8 @@ class TipSheet extends ScopeSheet {
                   begin: FractionalOffset.topCenter,
                   end: FractionalOffset.bottomCenter,
                   colors: [
-                    fill.withOpacity(1),
-                    fill.withOpacity(0.8),
+                    fill!.withOpacity(1),
+                    fill!.withOpacity(0.8),
                   ],
                   stops: [0.0, 1.0],
                 ),
@@ -43,7 +43,7 @@ class TipSheet extends ScopeSheet {
           top: false,
           bottom: true,
           child: Padding(
-            padding: scope.window.overlay.extendBodyFullScreen && (Device.isAndroid)
+            padding: scope!.window!.overlay!.extendBodyFullScreen && (Device.isAndroid)
                 ? EdgeInsets.only(
                     top: 25,
                     left: 25,
@@ -60,7 +60,7 @@ class TipSheet extends ScopeSheet {
                     margin: EdgeInsets.only(bottom: 10),
                     decoration: BoxDecoration(
                       border: Border(
-                        bottom: BorderSide(width: 0.5, color: foreground ?? scope.application.settings.colors.header),
+                        bottom: BorderSide(width: 0.5, color: foreground ?? scope!.application!.settings!.colors!.header),
                       ),
                     ),
                     child: Row(
@@ -70,7 +70,7 @@ class TipSheet extends ScopeSheet {
                                 padding: const EdgeInsets.only(right: 10),
                                 child: Icon(
                                   icon,
-                                  color: foreground ?? scope.application.settings.colors.header,
+                                  color: foreground ?? scope!.application!.settings!.colors!.header,
                                   size: 23,
                                 ),
                               )
@@ -82,7 +82,7 @@ class TipSheet extends ScopeSheet {
                               fontSize: 20,
                               letterSpacing: 0.5,
                               fontWeight: FontWeight.w400,
-                              color: foreground ?? scope.application.settings.colors.header,
+                              color: foreground ?? scope!.application!.settings!.colors!.header,
                             ),
                           ),
                         ),
@@ -91,12 +91,12 @@ class TipSheet extends ScopeSheet {
                   ),
                   message != null
                       ? Text(
-                          message,
+                          message!,
                           style: TextStyle(
                             fontSize: 16,
                             fontWeight: FontWeight.w300,
                             letterSpacing: 0.3,
-                            color: foreground ?? scope.application.settings.colors.text,
+                            color: foreground ?? scope!.application!.settings!.colors!.text,
                           ),
                         )
                       : Container(),

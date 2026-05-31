@@ -2,14 +2,14 @@ import 'package:anxeb_flutter/parts/headers/actions.dart';
 import 'package:flutter/material.dart';
 
 class ActionMenu with ActionItem {
-  final IconData Function() icon;
-  final Color Function() color;
-  final bool Function() isDisabled;
-  final bool Function() isVisible;
-  final VoidCallback onPressed;
-  final bool divided;
-  final List<ActionMenuItem> actions;
-  final Offset offset;
+  final IconData Function()? icon;
+  final Color Function()? color;
+  final bool Function()? isDisabled;
+  final bool Function()? isVisible;
+  final VoidCallback? onPressed;
+  final bool? divided;
+  final List<ActionMenuItem>? actions;
+  final Offset? offset;
 
   ActionMenu({
     this.icon,
@@ -28,14 +28,14 @@ class ActionMenu with ActionItem {
 
     var items = <PopupMenuEntry<dynamic>>[];
 
-    for (var action in actions) {
+    for (var action in actions!) {
       if (action.isVisible?.call() == false) {
         continue;
       }
       if (action.divided?.call() == true) {
         items.add(PopupMenuDivider());
       }
-      items.add(action.build());
+      items.add(action.build() as PopupMenuEntry<dynamic>);
     }
 
     return PopupMenuButton(
@@ -45,11 +45,11 @@ class ActionMenu with ActionItem {
       shape: RoundedRectangleBorder(borderRadius: new BorderRadius.circular(10.0)),
       padding: EdgeInsets.all(0),
       enabled: isDisabled?.call() != true,
-      onSelected: (value) {
+      onSelected: (dynamic value) {
         var action = (value as ActionMenuItem);
         if (action.onPressed != null && action.isDisabled?.call() != true) {
           Future.delayed(Duration(milliseconds: 0), () {
-            action.onPressed();
+            action.onPressed!();
           });
         }
       },
@@ -58,18 +58,18 @@ class ActionMenu with ActionItem {
 }
 
 class ActionMenuItem {
-  final IconData Function() icon;
+  final IconData Function()? icon;
   final String Function() caption;
-  final Color Function() color;
-  final Color Function() iconColor;
-  final bool Function() isDisabled;
-  final bool Function() isVisible;
-  final VoidCallback onPressed;
-  final bool Function() divided;
-  final double iconSize;
+  final Color Function()? color;
+  final Color Function()? iconColor;
+  final bool Function()? isDisabled;
+  final bool Function()? isVisible;
+  final VoidCallback? onPressed;
+  final bool Function()? divided;
+  final double? iconSize;
 
   ActionMenuItem({
-    @required this.caption,
+    required this.caption,
     this.icon,
     this.color,
     this.iconColor,
@@ -90,7 +90,7 @@ class ActionMenuItem {
       child: Row(
         children: <Widget>[
           Container(
-            child: icon != null ? Icon(icon(), size: iconSize ?? 24, color: iconColor?.call() ?? $color) : Container(),
+            child: icon != null ? Icon(icon!(), size: iconSize ?? 24, color: iconColor?.call() ?? $color) : Container(),
             width: 26,
           ),
           Container(

@@ -5,33 +5,33 @@ import 'package:anxeb_flutter/middleware/scope.dart';
 
 class MultiInputField<V> extends FieldWidget<List<V>> {
   final Future<List<V>> Function() options;
-  final String Function(V value) displayText;
-  final bool Function(V option, List<V> value) comparer;
+  final String Function(V value)? displayText;
+  final bool Function(V option, List<V>? value)? comparer;
 
   MultiInputField({
-    @required Scope scope,
-    Key key,
-    @required String name,
-    String group,
-    String label,
-    IconData icon,
-    EdgeInsets margin,
-    EdgeInsets padding,
-    bool readonly,
-    bool visible,
-    ValueChanged<List<V>> onSubmitted,
-    ValueChanged<List<V>> onApplied,
-    GestureTapCallback onTab,
-    GestureTapCallback onBlur,
-    GestureTapCallback onFocus,
-    ValueChanged<List<V>> onChanged,
-    FormFieldValidator<List<V>> validator,
-    List<V> Function(dynamic value) parser,
-    FieldFocusType focusType,
-    Future<List<V>> Function() fetcher,
-    Function(List<V> value) applier,
-    FieldWidgetTheme theme,
-    @required this.options,
+    required Scope scope,
+    Key? key,
+    required String name,
+    String? group,
+    String? label,
+    IconData? icon,
+    EdgeInsets? margin,
+    EdgeInsets? padding,
+    bool? readonly,
+    bool? visible,
+    ValueChanged<List<V>>? onSubmitted,
+    ValueChanged<List<V>>? onApplied,
+    GestureTapCallback? onTab,
+    GestureTapCallback? onBlur,
+    GestureTapCallback? onFocus,
+    ValueChanged<List<V>>? onChanged,
+    FormFieldValidator<List<V>>? validator,
+    List<V> Function(dynamic value)? parser,
+    FieldFocusType? focusType,
+    Future<List<V>> Function()? fetcher,
+    Function(List<V> value)? applier,
+    FieldWidgetTheme? theme,
+    required this.options,
     this.comparer,
     this.displayText,
   })  : assert(name != null),
@@ -64,8 +64,8 @@ class MultiInputField<V> extends FieldWidget<List<V>> {
   _MultiInputFieldState createState() => _MultiInputFieldState();
 }
 
-class _MultiInputFieldState<V> extends Field<List<V>, MultiInputField<V>> {
-  List<V> _options;
+class _MultiInputFieldState<V> extends Field<List<V>?, MultiInputField<V>> {
+  List<V>? _options;
 
   @override
   void init() {
@@ -73,16 +73,16 @@ class _MultiInputFieldState<V> extends Field<List<V>, MultiInputField<V>> {
   }
 
   @override
-  Future<List<V>> lookup() async {
+  Future<List<V>?> lookup() async {
     await _loadOptions();
     focus();
 
-    var result = await widget.scope.dialogs
+    var result = await widget.scope!.dialogs!
         .multi<V>(
-      widget.label,
+      widget.label!,
       options: options
           .map(($option) => DialogButton<V>(
-          widget.displayText != null ? widget.displayText($option) : $option?.toString(), $option))
+          widget.displayText != null ? widget.displayText!($option) : $option?.toString(), $option))
           .toList(),
       selectedValues: value ?? [],
       icon: widget.icon,
@@ -101,12 +101,12 @@ class _MultiInputFieldState<V> extends Field<List<V>, MultiInputField<V>> {
   }
 
   @override
-  Widget display([String text]) {
+  Widget display([String? text]) {
     if (value?.isNotEmpty == true) {
       return Padding(
         padding: const EdgeInsets.only(bottom: 10.0),
         child: Wrap(
-          children: value
+          children: value!
               .map(
                 (item) => Container(
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 2),
@@ -150,8 +150,8 @@ class _MultiInputFieldState<V> extends Field<List<V>, MultiInputField<V>> {
         busy = true;
       });
       _options = await widget.options?.call();
-      final selected = _options
-          .where((item) => (widget.comparer != null ? widget.comparer(item, value) : value != null ? value.contains(item) : false))
+      final selected = _options!
+          .where((item) => (widget.comparer != null ? widget.comparer!(item, value) : value != null ? value!.contains(item) : false))
           .toList();
       value = selected.isEmpty ? null : selected;
     } catch (err) {

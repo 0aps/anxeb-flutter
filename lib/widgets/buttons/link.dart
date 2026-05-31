@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
 
 class LinkButton extends StatefulWidget {
-  final EdgeInsets margin;
-  final EdgeInsets padding;
-  final String text;
-  final Color color;
-  final double fontSize;
-  final FontWeight fontWeight;
-  final VoidCallback onPressed;
-  final TextAlign textAlign;
-  final TextStyle style;
+  final EdgeInsets? margin;
+  final EdgeInsets? padding;
+  final String? text;
+  final Color? color;
+  final double? fontSize;
+  final FontWeight? fontWeight;
+  final VoidCallback? onPressed;
+  final TextAlign? textAlign;
+  final TextStyle? style;
 
   const LinkButton({
     this.margin,
@@ -40,7 +40,7 @@ class _LinkButtonState extends State<LinkButton> {
             widget.onPressed?.call();
           },
           child: Text(
-            widget.text,
+            widget.text!,
             textAlign: widget.textAlign,
             style: widget.style ?? TextStyle(color: widget.color ?? Colors.blue, fontSize: widget.fontSize ?? 17, fontWeight: widget.fontWeight ?? FontWeight.w300),
           ),

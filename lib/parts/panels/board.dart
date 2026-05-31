@@ -3,29 +3,29 @@ import 'package:anxeb_flutter/middleware/scope.dart';
 import 'package:flutter/material.dart';
 
 class BoardPanel extends ScreenPanel {
-  final Widget child;
-  bool _rebuild;
-  BoxDecoration _decoration;
-  EdgeInsets _padding;
-  EdgeInsets _margin;
-  Color _fill;
+  final Widget? child;
+  bool? _rebuild;
+  BoxDecoration? _decoration;
+  EdgeInsets? _padding;
+  EdgeInsets? _margin;
+  Color? _fill;
 
   BoardPanel({
-    Scope scope,
+    Scope? scope,
     this.child,
-    double height,
-    bool Function() isDisabled,
-    bool gapless,
-    Color barColor,
-    bool showBar,
-    bool rebuild,
-    BoxDecoration decoration,
-    EdgeInsets padding,
-    EdgeInsets margin,
-    Color fill,
-    double backdropOpacity,
-    double minHeight,
-    Function(double state) onPanelSlide,
+    double? height,
+    bool Function()? isDisabled,
+    bool? gapless,
+    Color? barColor,
+    bool? showBar,
+    bool? rebuild,
+    BoxDecoration? decoration,
+    EdgeInsets? padding,
+    EdgeInsets? margin,
+    Color? fill,
+    double? backdropOpacity,
+    double? minHeight,
+    Function(double state)? onPanelSlide,
   }) : super(
           scope: scope,
           height: height ?? 400,
@@ -45,10 +45,10 @@ class BoardPanel extends ScreenPanel {
   }
 
   @override
-  Widget content([Widget child]) {
+  Widget? content([Widget? child]) {
     return super.content(Container(
-      height: (dynamicHeight ?? height) - 70,
-      width: scope.window.available.width,
+      height: (dynamicHeight ?? height)! - 70,
+      width: scope!.window!.available!.width,
       margin: _margin ?? EdgeInsets.symmetric(horizontal: margins),
       padding: _padding ?? EdgeInsets.all(paddings),
       decoration: _decoration ??

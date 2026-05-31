@@ -2,11 +2,11 @@ import 'package:anxeb_flutter/middleware/scope.dart';
 import 'package:flutter/material.dart';
 
 class ContextMenu {
-  final List<ContextMenuItem> items;
-  final Widget child;
-  final double itemHeight;
-  final Offset offset;
-  final TextStyle textStyle;
+  final List<ContextMenuItem>? items;
+  final Widget? child;
+  final double? itemHeight;
+  final Offset? offset;
+  final TextStyle? textStyle;
 
   ContextMenu({
     this.items,
@@ -18,15 +18,15 @@ class ContextMenu {
 }
 
 class ContextMenuBlock extends StatelessWidget {
-  final Scope scope;
-  final List<ContextMenuItem> items;
-  final Widget child;
-  final IconData icon;
-  final double itemHeight;
-  final Offset offset;
-  final TextStyle textStyle;
-  final double iconSize;
-  final ShapeBorder shape;
+  final Scope? scope;
+  final List<ContextMenuItem>? items;
+  final Widget? child;
+  final IconData? icon;
+  final double? itemHeight;
+  final Offset? offset;
+  final TextStyle? textStyle;
+  final double? iconSize;
+  final ShapeBorder? shape;
 
   ContextMenuBlock({
     this.scope,
@@ -55,8 +55,8 @@ class ContextMenuBlock extends StatelessWidget {
       itemBuilder: (BuildContext context) {
         var result = <PopupMenuEntry<Function>>[];
 
-        for (var i = 0; i < items.length; i++) {
-          var item = items[i];
+        for (var i = 0; i < items!.length; i++) {
+          var item = items![i];
           if (item.visible == false) {
             continue;
           }
@@ -67,21 +67,21 @@ class ContextMenuBlock extends StatelessWidget {
 
           result.add(PopupMenuItem<Function>(
             height: itemHeight ?? 35,
-            onTap: item.enabled == false ? () {} : (item.onTap ?? () {}),
+            onTap: item.enabled == false ? () {} : (item.onTap as void Function()? ?? () {}),
             enabled: item.enabled != false,
             child: Row(
               children: [
                 Container(
-                  child: Icon(item.icon, size: iconSize, color: item.color ?? scope.application.settings.colors.primary),
+                  child: Icon(item.icon, size: iconSize, color: item.color ?? scope!.application!.settings!.colors!.primary),
                   width: 26,
                 ),
                 Container(
                   child: item.enabled == false
                       ? Opacity(
                           opacity: 0.5,
-                          child: Text(item.label, style: textStyle ?? TextStyle(color: scope.application.settings.colors.primary)),
+                          child: Text(item.label!, style: textStyle ?? TextStyle(color: scope!.application!.settings!.colors!.primary)),
                         )
-                      : Text(item.label, style: textStyle ?? TextStyle(color: scope.application.settings.colors.primary)),
+                      : Text(item.label!, style: textStyle ?? TextStyle(color: scope!.application!.settings!.colors!.primary)),
                   padding: EdgeInsets.only(left: 12),
                 ),
               ],
@@ -96,13 +96,13 @@ class ContextMenuBlock extends StatelessWidget {
 }
 
 class ContextMenuItem {
-  final IconData icon;
-  final Color color;
-  final String label;
-  final Function onTap;
-  final bool divided;
-  final bool visible;
-  final bool enabled;
+  final IconData? icon;
+  final Color? color;
+  final String? label;
+  final Function? onTap;
+  final bool? divided;
+  final bool? visible;
+  final bool? enabled;
 
   ContextMenuItem({this.icon, this.label, this.onTap, this.divided, this.color, this.visible, this.enabled});
 }

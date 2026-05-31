@@ -6,26 +6,26 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 
 class EntryScreen extends StatelessWidget {
   final ScreenWidget home;
-  final ThemeData theme;
+  final ThemeData? theme;
 
-  EntryScreen({this.home, this.theme}) : assert(home != null);
+  EntryScreen({required this.home, this.theme}) : assert(home != null);
 
   @override
   Widget build(BuildContext context) {
-    final isLocalized = this.home.application.localization != null;
+    final isLocalized = this.home.application!.localization != null;
 
-    var localizationDelegate = this.home.application.localization;
+    var localizationDelegate = this.home.application!.localization;
 
     var app = MaterialApp(
         home: this.home,
-        navigatorObservers: this.home.application.settings.analytics.available == true ? [this.home.application.analytics.observer] : [],
+        navigatorObservers: this.home.application!.settings!.analytics!.available == true ? [this.home.application!.analytics!.observer!] : [],
         theme: this.theme ??
             ThemeData(
-              primaryColor: this.home.application.settings.colors.primary,
+              primaryColor: this.home.application!.settings!.colors!.primary,
               colorScheme: ColorScheme.light(
-                primary: this.home.application.settings.colors.primary,
-                secondary: this.home.application.settings.colors.secudary,
-                secondaryContainer: this.home.application.settings.colors.navigation,
+                primary: this.home.application!.settings!.colors!.primary,
+                secondary: this.home.application!.settings!.colors!.secudary,
+                secondaryContainer: this.home.application!.settings!.colors!.navigation,
                 onSecondary: Colors.white,
                 brightness: Brightness.light,
               ),
@@ -33,7 +33,7 @@ class EntryScreen extends StatelessWidget {
             ),
         localizationsDelegates: isLocalized
             ? [
-                localizationDelegate,
+                localizationDelegate!,
                 GlobalMaterialLocalizations.delegate,
                 GlobalWidgetsLocalizations.delegate,
                 GlobalCupertinoLocalizations.delegate,
@@ -44,7 +44,7 @@ class EntryScreen extends StatelessWidget {
                 GlobalCupertinoLocalizations.delegate,
               ],
         supportedLocales: isLocalized
-            ? localizationDelegate.supportedLocales
+            ? localizationDelegate!.supportedLocales
             : [
                 const Locale('en'),
                 const Locale('es'),
@@ -59,16 +59,16 @@ class EntryScreen extends StatelessWidget {
   }
 }
 
-class EntryPage<A extends Application, M extends PageInfo> extends StatefulWidget {
-  final ThemeData theme;
-  final String title;
+class EntryPage<A extends Application, M extends PageInfo?> extends StatefulWidget {
+  final ThemeData? theme;
+  final String? title;
   final PageMiddleware<A, M> middleware;
-  final List<PageWidget Function()> pages;
-  final List<PageContainer<A, M> Function()> containers;
-  final PageWidget Function() errorPage;
+  final List<PageWidget Function()>? pages;
+  final List<PageContainer<A, M> Function()>? containers;
+  final PageWidget Function()? errorPage;
 
   EntryPage({
-    @required this.middleware,
+    required this.middleware,
     this.pages,
     this.containers,
     this.theme,
@@ -81,7 +81,7 @@ class EntryPage<A extends Application, M extends PageInfo> extends StatefulWidge
 }
 
 class _EntryPageState extends State<EntryPage> {
-  GoRouter _router;
+  GoRouter? _router;
 
   @override
   Widget build(BuildContext context) {
@@ -90,7 +90,7 @@ class _EntryPageState extends State<EntryPage> {
 
     if (_router == null) {
       final pages = this.widget.pages;
-      final containers = this.widget.containers;
+      final List<PageContainer<Application, PageInfo?> Function()>? containers = this.widget.containers;
       var routes = <RouteBase>[];
 
       if (containers != null) {
@@ -133,7 +133,7 @@ class _EntryPageState extends State<EntryPage> {
       _router = GoRouter(
         routes: routes,
         errorPageBuilder: (context, state) {
-          final page = widget.errorPage();
+          final page = widget.errorPage!();
           page.init(widget.middleware, context: context, state: state);
           return PageWidget.transitionBuilder(context: context, state: state, child: page);
         },
@@ -145,14 +145,14 @@ class _EntryPageState extends State<EntryPage> {
 
     return MaterialApp.router(
         routerConfig: _router,
-        title: this.widget.title,
+        title: this.widget.title!,
         theme: this.widget.theme ??
             ThemeData(
-              primaryColor: application.settings.colors.primary,
+              primaryColor: application.settings!.colors!.primary,
               colorScheme: ColorScheme.light(
-                primary: application.settings.colors.primary,
-                secondary: application.settings.colors.secudary,
-                secondaryContainer: application.settings.colors.navigation,
+                primary: application.settings!.colors!.primary,
+                secondary: application.settings!.colors!.secudary,
+                secondaryContainer: application.settings!.colors!.navigation,
                 onSecondary: Colors.white,
                 brightness: Brightness.light,
               ),
@@ -160,7 +160,7 @@ class _EntryPageState extends State<EntryPage> {
             ),
         localizationsDelegates: isLocalized
             ? [
-                localizationDelegate,
+                localizationDelegate!,
                 GlobalMaterialLocalizations.delegate,
                 GlobalWidgetsLocalizations.delegate,
                 GlobalCupertinoLocalizations.delegate,
@@ -171,7 +171,7 @@ class _EntryPageState extends State<EntryPage> {
                 GlobalCupertinoLocalizations.delegate,
               ],
         supportedLocales: isLocalized
-            ? localizationDelegate.supportedLocales
+            ? localizationDelegate!.supportedLocales
             : [
                 const Locale('en'),
                 const Locale('es'),

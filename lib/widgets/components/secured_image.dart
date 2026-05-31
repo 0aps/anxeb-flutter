@@ -6,9 +6,9 @@ import 'package:flutter/painting.dart';
 
 class SecuredImage extends ImageProvider<SecuredImage> {
   final Client _client = new Client();
-  final String url;
+  final String? url;
   final double scale;
-  final Map<String, String> headers;
+  final Map<String, String>? headers;
 
   SecuredImage(
     this.url, {
@@ -34,7 +34,7 @@ class SecuredImage extends ImageProvider<SecuredImage> {
 
   Future<ui.Codec> _loadAsync(SecuredImage key, decode) async {
     assert(key == this);
-    final Uri resolved = Uri.base.resolve(key.url);
+    final Uri resolved = Uri.base.resolve(key.url!);
     final Response response = await _client.get(resolved, headers: headers);
 
     if (response.statusCode != 200) throw Exception('HTTP request failed, statusCode: ${response?.statusCode}, $resolved');

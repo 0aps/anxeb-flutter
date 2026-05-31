@@ -9,12 +9,12 @@ import '../../screen/scope.dart';
 class PreviewerBlock extends StatefulWidget {
   final ScreenScope scope;
   final File file;
-  final PhotoViewComputedScale initialScale;
-  final String tag;
+  final PhotoViewComputedScale? initialScale;
+  final String? tag;
 
   PreviewerBlock({
-    @required this.scope,
-    @required this.file,
+    required this.scope,
+    required this.file,
     this.initialScale,
     this.tag,
   });
@@ -24,9 +24,9 @@ class PreviewerBlock extends StatefulWidget {
 }
 
 class _PreviewerBlockState extends State<PreviewerBlock> {
-  PhotoViewControllerBase _imageController;
-  Completer<PDFViewController> _controllerAlt;
-  int _pages = 1;
+  PhotoViewControllerBase? _imageController;
+  late Completer<PDFViewController> _controllerAlt;
+  int? _pages = 1;
   int _currentPage = 1;
 
   @override
@@ -38,7 +38,7 @@ class _PreviewerBlockState extends State<PreviewerBlock> {
 
   @override
   void dispose() {
-    _imageController.dispose();
+    _imageController!.dispose();
     super.dispose();
   }
 
@@ -64,17 +64,17 @@ class _PreviewerBlockState extends State<PreviewerBlock> {
                 });
               },
               onError: (error) {
-                scope.alerts.error(error).show();
+                scope.alerts!.error(error).show();
               },
               onPageError: (page, error) {
-                scope.alerts.error(error).show();
+                scope.alerts!.error(error).show();
               },
               onViewCreated: (PDFViewController pdfViewController) {
                 _controllerAlt.complete(pdfViewController);
               },
-              onPageChanged: (int page, int total) {
+              onPageChanged: (int? page, int? total) {
                 setState(() {
-                  _currentPage = (page + 1);
+                  _currentPage = (page! + 1);
                   _pages = total;
                 });
               },
@@ -121,7 +121,7 @@ class _PreviewerBlockState extends State<PreviewerBlock> {
                 child: Icon(
                   Icons.broken_image,
                   size: 140,
-                  color: application.settings.colors.primary.withOpacity(0.2),
+                  color: application!.settings!.colors!.primary.withOpacity(0.2),
                 ),
               );
             },
@@ -145,12 +145,12 @@ class _PreviewerBlockState extends State<PreviewerBlock> {
       child: Container(
         decoration: BoxDecoration(
           color: Colors.black45,
-          borderRadius: BorderRadius.circular(scope.application.settings.dialogs.dialogRadius ?? 20),
+          borderRadius: BorderRadius.circular(scope.application!.settings!.dialogs!.dialogRadius ?? 20),
         ),
         padding: EdgeInsets.symmetric(horizontal: 18, vertical: 16),
         margin: EdgeInsets.only(bottom: 10),
         child: Text(
-          widget.tag,
+          widget.tag!,
           textAlign: TextAlign.center,
           style: TextStyle(color: Colors.white, fontWeight: FontWeight.w400, fontSize: 16),
         ),
@@ -159,12 +159,12 @@ class _PreviewerBlockState extends State<PreviewerBlock> {
   }
 
   Widget _getLoading() {
-    var length = scope.window.horizontal(0.16);
+    var length = scope.window!.horizontal(0.16);
     return Center(
       child: SizedBox(
         child: CircularProgressIndicator(
           strokeWidth: 5,
-          valueColor: AlwaysStoppedAnimation<Color>(scope.application.settings.colors.primary),
+          valueColor: AlwaysStoppedAnimation<Color>(scope.application!.settings!.colors!.primary),
         ),
         height: length,
         width: length,
@@ -172,7 +172,7 @@ class _PreviewerBlockState extends State<PreviewerBlock> {
     );
   }
 
-  Application get application => scope.application;
+  Application? get application => scope.application;
 
   ScreenScope get scope => widget.scope;
 

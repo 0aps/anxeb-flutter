@@ -53,68 +53,68 @@ class ImageButton extends StatefulWidget {
     this.tooltipFillColor,
     this.tooltipTextColor,
     this.replaceFailedWidget,
-    GlobalKey key,
+    GlobalKey? key,
   }) : super(key: key);
 
-  final bool enabled;
-  final Color splashColor;
-  final Color splashHihglight;
-  final IconData failedIcon;
-  final double failedIconSize;
-  final Color failedIconColor;
-  final ImageProvider imageAsset;
-  final String imageUrl;
-  final Map<String, String> headers;
-  final double width;
-  final double height;
-  final double outerHeight;
-  final EdgeInsets padding;
-  final EdgeInsets margin;
-  final Future Function() onTap;
-  final Function(bool, [ImageInfo]) onLoaded;
-  final double loadingThickness;
-  final Color loadingColor;
-  final EdgeInsets loadingPadding;
-  final double progressSize;
-  final double imageScale;
-  final EdgeInsets imagePadding;
-  final BoxShape shape;
-  final BoxFit fit;
-  final List<BoxShadow> shadow;
-  final String label;
-  final Widget body;
-  final Widget failedBody;
-  final bool autohide;
-  final bool horizontal;
-  final bool expanded;
+  final bool? enabled;
+  final Color? splashColor;
+  final Color? splashHihglight;
+  final IconData? failedIcon;
+  final double? failedIconSize;
+  final Color? failedIconColor;
+  final ImageProvider? imageAsset;
+  final String? imageUrl;
+  final Map<String, String>? headers;
+  final double? width;
+  final double? height;
+  final double? outerHeight;
+  final EdgeInsets? padding;
+  final EdgeInsets? margin;
+  final Future Function()? onTap;
+  final Function(bool?, [ImageInfo?])? onLoaded;
+  final double? loadingThickness;
+  final Color? loadingColor;
+  final EdgeInsets? loadingPadding;
+  final double? progressSize;
+  final double? imageScale;
+  final EdgeInsets? imagePadding;
+  final BoxShape? shape;
+  final BoxFit? fit;
+  final List<BoxShadow>? shadow;
+  final String? label;
+  final Widget? body;
+  final Widget? failedBody;
+  final bool? autohide;
+  final bool? horizontal;
+  final bool? expanded;
 
-  final double outerRadius;
-  final double outerThickness;
-  final Color outerFill;
-  final Color outerBorderColor;
+  final double? outerRadius;
+  final double? outerThickness;
+  final Color? outerFill;
+  final Color? outerBorderColor;
 
-  final double innerThickness;
-  final EdgeInsets innerPadding;
-  final double innerRadius;
-  final Color innerBorderColor;
-  final ColorFilter filter;
-  final String tooltip;
-  final Color tooltipFillColor;
-  final Color tooltipTextColor;
-  final Widget tooltipContent;
-  final AxisDirection tooltipDirection;
-  final double tooltipOffset;
-  final bool replaceFailedWidget;
+  final double? innerThickness;
+  final EdgeInsets? innerPadding;
+  final double? innerRadius;
+  final Color? innerBorderColor;
+  final ColorFilter? filter;
+  final String? tooltip;
+  final Color? tooltipFillColor;
+  final Color? tooltipTextColor;
+  final Widget? tooltipContent;
+  final AxisDirection? tooltipDirection;
+  final double? tooltipOffset;
+  final bool? replaceFailedWidget;
 
   @override
   _ImageButtonState createState() => _ImageButtonState();
 }
 
 class _ImageButtonState extends State<ImageButton> {
-  bool _imageLoaded;
-  bool _busy;
-  bool _displayImage;
-  SecuredImage _netImage;
+  bool? _imageLoaded;
+  bool? _busy;
+  bool? _displayImage;
+  SecuredImage? _netImage;
 
   @override
   void initState() {
@@ -129,7 +129,7 @@ class _ImageButtonState extends State<ImageButton> {
     super.initState();
   }
 
-  void _setupImage(String image) {
+  void _setupImage(String? image) {
     _imageLoaded = null;
     _displayImage = true;
 
@@ -151,7 +151,7 @@ class _ImageButtonState extends State<ImageButton> {
       headers: widget.headers,
     );
 
-    _netImage.resolve(ImageConfiguration()).addListener(
+    _netImage!.resolve(ImageConfiguration()).addListener(
           ImageStreamListener((ImageInfo image, bool synchronousCall) {
             _imageLoaded = true;
             Future.delayed(Duration(milliseconds: 50), () {
@@ -167,7 +167,7 @@ class _ImageButtonState extends State<ImageButton> {
             if (mounted) {
               setState(() {});
             }
-          }, onError: (exception, StackTrace stackTrace) {
+          }, onError: (exception, StackTrace? stackTrace) {
             //TODO, try again
             _imageLoaded = false;
             Future.delayed(Duration(milliseconds: 50), () {
@@ -189,7 +189,7 @@ class _ImageButtonState extends State<ImageButton> {
 
   @override
   Widget build(BuildContext context) {
-    if (widget.imageUrl != null && (_netImage == null || _netImage.url != widget.imageUrl)) {
+    if (widget.imageUrl != null && (_netImage == null || _netImage!.url != widget.imageUrl)) {
       _setupImage(widget.imageUrl);
     }
 
@@ -251,7 +251,7 @@ class _ImageButtonState extends State<ImageButton> {
                   } else {
                     _busy = true;
                   }
-                  await widget.onTap();
+                  await widget.onTap!();
                   if (mounted) {
                     setState(() {
                       _busy = false;
@@ -264,12 +264,12 @@ class _ImageButtonState extends State<ImageButton> {
             : null,
         splashColor: widget.splashColor,
         highlightColor: widget.splashHihglight,
-        borderRadius: widget.shape != BoxShape.rectangle ? BorderRadius.all(Radius.circular(widget.width ?? widget.height ?? 100)) : (widget.outerRadius != null ? BorderRadius.all(Radius.circular(widget.outerRadius)) : null),
+        borderRadius: widget.shape != BoxShape.rectangle ? BorderRadius.all(Radius.circular(widget.width ?? widget.height ?? 100)) : (widget.outerRadius != null ? BorderRadius.all(Radius.circular(widget.outerRadius!)) : null),
         child: Container(
           padding: widget.innerPadding,
           decoration: BoxDecoration(
             shape: widget.shape ?? BoxShape.circle,
-            borderRadius: widget.outerRadius != null ? BorderRadius.all(Radius.circular(widget.outerRadius)) : null,
+            borderRadius: widget.outerRadius != null ? BorderRadius.all(Radius.circular(widget.outerRadius!)) : null,
           ),
           child: emptyWidget,
         ),
@@ -333,16 +333,16 @@ class _ImageButtonState extends State<ImageButton> {
                             shape: widget.shape ?? BoxShape.circle,
                             borderRadius: widget.innerRadius != null
                                 ? BorderRadius.all(Radius.circular(
-                                    widget.innerRadius,
+                                    widget.innerRadius!,
                                   ))
                                 : null,
-                            border: widget.innerThickness != null ? Border.all(width: widget.innerThickness, color: widget.innerBorderColor) : null,
+                            border: widget.innerThickness != null ? Border.all(width: widget.innerThickness!, color: widget.innerBorderColor!) : null,
                             image: widget.imageAsset != null || _netImage != null
                                 ? DecorationImage(
                                     colorFilter: widget.filter ?? (widget.enabled != false ? null : ColorFilter.mode(Colors.black.withOpacity(0.9), BlendMode.screen)),
                                     fit: widget.fit ?? BoxFit.cover,
                                     alignment: Alignment.center,
-                                    image: _netImage ?? widget.imageAsset,
+                                    image: _netImage ?? widget.imageAsset!,
                                   )
                                 : null,
                           ),
@@ -362,22 +362,22 @@ class _ImageButtonState extends State<ImageButton> {
                             shape: widget.shape ?? BoxShape.circle,
                             borderRadius: widget.innerRadius != null
                                 ? BorderRadius.all(Radius.circular(
-                                    widget.innerRadius,
+                                    widget.innerRadius!,
                                   ))
                                 : null,
-                            border: widget.innerThickness != null ? Border.all(width: widget.innerThickness, color: widget.innerBorderColor) : null,
+                            border: widget.innerThickness != null ? Border.all(width: widget.innerThickness!, color: widget.innerBorderColor!) : null,
                             image: widget.imageAsset != null || _netImage != null
                                 ? DecorationImage(
                                     colorFilter: widget.filter ?? (widget.enabled != false ? null : ColorFilter.mode(Colors.black.withOpacity(0.9), BlendMode.screen)),
                                     fit: widget.fit ?? BoxFit.cover,
                                     alignment: Alignment.center,
-                                    image: _netImage ?? widget.imageAsset,
+                                    image: _netImage ?? widget.imageAsset!,
                                   )
                                 : null,
                           ),
                         ),
                       ),
-                      widget.body != null ? (widget.expanded == true ? Expanded(child: widget.body) : widget.body) : Container()
+                      widget.body != null ? (widget.expanded == true ? Expanded(child: widget.body!) : widget.body!) : Container()
                     ],
                   ),
           )
@@ -399,10 +399,10 @@ class _ImageButtonState extends State<ImageButton> {
                   shape: widget.shape ?? BoxShape.circle,
                   borderRadius: widget.outerRadius != null
                       ? BorderRadius.all(Radius.circular(
-                          widget.outerRadius,
+                          widget.outerRadius!,
                         ))
                       : null,
-                  border: widget.outerThickness != null ? Border.all(width: widget.outerThickness, color: widget.outerBorderColor) : null,
+                  border: widget.outerThickness != null ? Border.all(width: widget.outerThickness!, color: widget.outerBorderColor!) : null,
                   color: widget.outerFill,
                 ),
                 child: Container(
@@ -434,7 +434,7 @@ class _ImageButtonState extends State<ImageButton> {
           padding: EdgeInsets.all(6),
           child: widget.tooltipContent ??
               Text(
-                widget.tooltip,
+                widget.tooltip!,
                 style: TextStyle(fontSize: 10, fontWeight: FontWeight.w500, color: widget.tooltipTextColor),
               ),
         ),

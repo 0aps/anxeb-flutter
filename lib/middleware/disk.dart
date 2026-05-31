@@ -3,7 +3,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'data.dart';
 
 class Disk {
-  SharedPreferences _shared;
+  SharedPreferences? _shared;
   
   Future store(String key, value) async {
     await _check();
@@ -20,14 +20,14 @@ class Disk {
     }
   }
 
-  Future<T> retrieve<T>(String key) async {
+  Future<T?> retrieve<T>(String key) async {
     await _check();
     var $value = _shared?.get(key);
 
     if (T is Data) {
-      return Data($value as String) as T;
+      return Data($value as String?) as T;
     } else {
-      return $value as T;
+      return $value as T?;
     }
   }
 

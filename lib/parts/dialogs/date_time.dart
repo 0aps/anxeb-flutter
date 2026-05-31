@@ -4,9 +4,9 @@ import 'package:anxeb_flutter/middleware/utils.dart';
 import 'package:flutter/material.dart' hide Dialog;
 
 class DateTimeDialog extends ScopeDialog {
-  final DateTime value;
-  final bool pickTime;
-  final Locale locale;
+  final DateTime? value;
+  final bool? pickTime;
+  final Locale? locale;
 
   DateTimeDialog(Scope scope, {this.value, this.pickTime, this.locale}) : super(scope);
 
@@ -14,7 +14,7 @@ class DateTimeDialog extends ScopeDialog {
   Future show() async {
     var initialDate = value;
     var finalDate = await showDatePicker(
-      context: scope.context,
+      context: scope.context!,
       locale: locale ?? scope.application?.localization?.currentLocale ?? Locale('es', 'DO'),
       initialDate: initialDate ?? DateTime.now(),
       firstDate: new DateTime(1900),
@@ -22,7 +22,7 @@ class DateTimeDialog extends ScopeDialog {
     );
     if (finalDate != null) {
       if (pickTime == true) {
-        final finalTime = await showTimePicker(context: scope.context, initialTime: Utils.convert.fromDateToTime(initialDate ?? finalDate));
+        final finalTime = await showTimePicker(context: scope.context!, initialTime: Utils.convert.fromDateToTime(initialDate ?? finalDate));
         if (finalTime != null) {
           return DateTime(finalDate.year, finalDate.month, finalDate.day, finalTime.hour, finalTime.minute);
         }

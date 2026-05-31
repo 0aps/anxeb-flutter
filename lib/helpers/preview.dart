@@ -8,11 +8,11 @@ import 'package:flutter/material.dart';
 import '../middleware/device.dart';
 
 class ImagePreviewHelper extends ScreenWidget {
-  final String title;
-  final ImageProvider image;
-  final bool canRemove;
-  final bool fullImage;
-  final bool fromCamera;
+  final String? title;
+  final ImageProvider? image;
+  final bool? canRemove;
+  final bool? fullImage;
+  final bool? fromCamera;
 
   ImagePreviewHelper({this.title, this.image, this.canRemove, this.fullImage, this.fromCamera}) : super('anxeb_preview_helper', title: title);
 
@@ -21,12 +21,12 @@ class ImagePreviewHelper extends ScreenWidget {
 }
 
 class _ImagePreviewState extends ScreenView<ImagePreviewHelper, Application> {
-  PhotoViewControllerBase _controller;
+  PhotoViewControllerBase? _controller;
 
   @override
   void setup() {
-    window.overlay.brightness = Brightness.light;
-    window.overlay.extendBodyFullScreen = true;
+    window!.overlay!.brightness = Brightness.light;
+    window!.overlay!.extendBodyFullScreen = true;
   }
 
   @override
@@ -36,17 +36,17 @@ class _ImagePreviewState extends ScreenView<ImagePreviewHelper, Application> {
 
   @override
   void dispose() {
-    _controller.dispose();
+    _controller!.dispose();
     super.dispose();
   }
 
   Widget _getLoading() {
-    var length = window.horizontal(0.16);
+    var length = window!.horizontal(0.16);
     return Center(
       child: SizedBox(
         child: CircularProgressIndicator(
           strokeWidth: 5,
-          valueColor: AlwaysStoppedAnimation<Color>(scope.application.settings.colors.primary),
+          valueColor: AlwaysStoppedAnimation<Color>(scope!.application!.settings!.colors!.primary),
         ),
         height: length,
         width: length,
@@ -56,8 +56,8 @@ class _ImagePreviewState extends ScreenView<ImagePreviewHelper, Application> {
 
   @override
   Widget content() {
-    double size = scope.window.horizontal(0.90);
-    double topPadding = scope.window.vertical(0.1);
+    double size = scope!.window!.horizontal(0.90);
+    double topPadding = scope!.window!.vertical(0.1);
 
     if (widget.fullImage == true) {
       return PhotoView(
@@ -82,7 +82,7 @@ class _ImagePreviewState extends ScreenView<ImagePreviewHelper, Application> {
             child: Icon(
               Icons.broken_image,
               size: 140,
-              color: application.settings.colors.primary.withOpacity(0.2),
+              color: application!.settings!.colors!.primary.withOpacity(0.2),
             ),
           );
         },
@@ -107,7 +107,7 @@ class _ImagePreviewState extends ScreenView<ImagePreviewHelper, Application> {
           image: DecorationImage(
             fit: BoxFit.contain,
             alignment: Alignment.center,
-            image: widget.image,
+            image: widget.image!,
           ),
         ),
       ),
@@ -118,12 +118,12 @@ class _ImagePreviewState extends ScreenView<ImagePreviewHelper, Application> {
   ScreenAction action() {
     return ScreenAction(
       scope: scope,
-      color: () => scope.application.settings.colors.secudary,
+      color: () => scope!.application!.settings!.colors!.secudary,
       icon: () => widget.fromCamera == true ? null : (Device.isAndroid ? Icons.arrow_back : Icons.chevron_left),
       onPressed: () => pop(result: true),
       alternates: [
         AltAction(
-          color: () => scope.application.settings.colors.secudary,
+          color: () => scope!.application!.settings!.colors!.secudary,
           isVisible: () => widget.fromCamera == true,
           icon: () => Icons.delete,
           onPressed: () => dismiss(),

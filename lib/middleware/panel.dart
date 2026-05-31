@@ -3,21 +3,21 @@ import 'package:sliding_up_panel/sliding_up_panel.dart';
 import 'scope.dart';
 
 class ScreenPanel {
-  final Scope scope;
-  final double height;
-  final bool Function() isDisabled;
-  final bool gapless;
-  final Color barColor;
-  final bool showBar;
-  final double backdropOpacity;
-  final double minHeight;
-  final Function(double position) onPanelSlide;
-  PanelController _controller;
-  bool rebuild = false;
-  bool _display;
+  final Scope? scope;
+  final double? height;
+  final bool Function()? isDisabled;
+  final bool? gapless;
+  final Color? barColor;
+  final bool? showBar;
+  final double? backdropOpacity;
+  final double? minHeight;
+  final Function(double position)? onPanelSlide;
+  PanelController? _controller;
+  bool? rebuild = false;
+  bool? _display;
 
   ScreenPanel({
-    @required this.scope,
+    required this.scope,
     this.height,
     this.isDisabled,
     this.gapless,
@@ -34,7 +34,7 @@ class ScreenPanel {
   Future collapse() async => await _controller?.close();
 
   @protected
-  Widget content([Widget child]) => child ?? Container();
+  Widget? content([Widget? child]) => child ?? Container();
 
   Widget wrap(Widget parent) {
     if (isDisabled?.call() == true) {
@@ -50,15 +50,15 @@ class ScreenPanel {
       controller: _controller,
       onPanelSlide: (position) {
         onPanelSlide?.call(position);
-        var disp = _controller.isAttached && position < 0.2;
+        var disp = _controller!.isAttached && position < 0.2;
         if (_display != disp) {
-          scope.rasterize(() {
+          scope!.rasterize(() {
             _display = disp;
           });
         }
       },
       panel: Container(
-        width: scope.window.available.width,
+        width: scope!.window!.available!.width,
         color: Colors.transparent,
         child: showBar != false
             ? Column(
@@ -66,14 +66,14 @@ class ScreenPanel {
                 children: <Widget>[
                   Container(
                     child: AnimatedOpacity(
-                      opacity: _display ? 1 : 0,
+                      opacity: _display! ? 1 : 0,
                       duration: Duration(milliseconds: 200),
                       child: Container(
                         height: 15,
                         width: 100,
                         margin: gapless == true ? EdgeInsets.only(bottom: 20, top: 35) : EdgeInsets.only(bottom: 35, top: 20),
                         decoration: BoxDecoration(
-                          color: barColor ?? (gapless == true ? scope.application.settings.colors.navigation : scope.application.settings.colors.primary),
+                          color: barColor ?? (gapless == true ? scope!.application!.settings!.colors!.navigation : scope!.application!.settings!.colors!.primary),
                           borderRadius: BorderRadius.only(
                             topLeft: Radius.elliptical(30, gapless == true ? 15 : 9),
                             topRight: Radius.elliptical(30, gapless == true ? 15 : 9),
@@ -111,5 +111,5 @@ class ScreenPanel {
   }
 
   @protected
-  double get dynamicHeight => null;
+  double? get dynamicHeight => null;
 }

@@ -5,14 +5,14 @@ import 'package:flutter/material.dart' hide Dialog, TextButton;
 
 class MultiOptionsDialog<V> extends ScopeDialog {
   final String title;
-  final IconData icon;
-  final List<DialogButton<V>> options;
-  final List<V> selectedValues;
-  final List<DialogButton> buttons;
+  final IconData? icon;
+  final List<DialogButton<V>>? options;
+  final List<V>? selectedValues;
+  final List<DialogButton>? buttons;
 
   MultiOptionsDialog(
       Scope scope, {
-        this.title,
+        required this.title,
         this.icon,
         this.options,
         this.selectedValues,
@@ -27,11 +27,11 @@ class MultiOptionsDialog<V> extends ScopeDialog {
     return AlertDialog(
       backgroundColor: Colors.white,
       shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.all(Radius.circular(scope.application.settings.dialogs.dialogRadius ?? 20.0))),
+          borderRadius: BorderRadius.all(Radius.circular(scope.application!.settings!.dialogs!.dialogRadius ?? 20.0))),
       contentPadding: EdgeInsets.only(bottom: 20, left: 24, right: 24, top: 5),
       contentTextStyle: TextStyle(
           fontSize: title != null ? 16.4 : 20,
-          color: scope.application.settings.colors.text,
+          color: scope.application!.settings!.colors!.text,
           fontWeight: FontWeight.w400),
       title: icon != null
           ? Padding(
@@ -57,7 +57,7 @@ class MultiOptionsDialog<V> extends ScopeDialog {
           : Container(
         padding: EdgeInsets.only(bottom: 10),
         child: new Text(
-          title ?? scope.title,
+          title ?? scope.title!,
           textAlign: TextAlign.center,
         ),
       ),
@@ -69,11 +69,11 @@ class MultiOptionsDialog<V> extends ScopeDialog {
             children: <Widget>[
               ...TextButton.createMultiOptions<V>(
                 context,
-                options,
+                options!,
                 selectedValues: selectedValues,
                 onChanged: (DialogButton<V> option, newValue) {
                   setState(() {
-                    newValue ? selectedValues?.add(option.value) : selectedValues?.remove(option.value);
+                    newValue! ? selectedValues?.add(option.value) : selectedValues?.remove(option.value);
                   });
                 },
               ),
@@ -82,7 +82,7 @@ class MultiOptionsDialog<V> extends ScopeDialog {
                 padding: EdgeInsets.only(top: 10),
                 child: Row(
                   mainAxisSize: MainAxisSize.max,
-                  children: TextButton.createList(context, buttons, settings: scope.application.settings),
+                  children: TextButton.createList(context, buttons!, settings: scope.application!.settings),
                 ),
               )
                   : Container(),

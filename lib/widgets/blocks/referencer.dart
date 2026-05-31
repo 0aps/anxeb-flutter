@@ -5,15 +5,15 @@ import 'package:flutter/material.dart';
 class ReferencerBlock<V> extends StatefulWidget {
   final Anxeb.Scope scope;
   final Anxeb.Referencer<V> referencer;
-  final Anxeb.ReferenceItemWidget<V> itemWidget;
-  final Anxeb.ReferenceHeaderWidget<V> headerWidget;
-  final Anxeb.ReferenceCreateWidget<V> footerWidget;
-  final Anxeb.ReferenceEmptyWidget<V> emptyWidget;
-  final EdgeInsets padding;
+  final Anxeb.ReferenceItemWidget<V>? itemWidget;
+  final Anxeb.ReferenceHeaderWidget<V>? headerWidget;
+  final Anxeb.ReferenceCreateWidget<V>? footerWidget;
+  final Anxeb.ReferenceEmptyWidget<V>? emptyWidget;
+  final EdgeInsets? padding;
 
   ReferencerBlock({
-    @required this.scope,
-    this.referencer,
+    required this.scope,
+    required this.referencer,
     this.itemWidget,
     this.headerWidget,
     this.emptyWidget,
@@ -25,7 +25,7 @@ class ReferencerBlock<V> extends StatefulWidget {
   _ReferencerBlockState createState() => _ReferencerBlockState<V>();
 }
 
-class _ReferencerBlockState<V> extends State<ReferencerBlock<V>> {
+class _ReferencerBlockState<V> extends State<ReferencerBlock<V?>> {
   @override
   void initState() {
     widget.referencer.updater = () {
@@ -46,13 +46,13 @@ class _ReferencerBlockState<V> extends State<ReferencerBlock<V>> {
             lineLength: double.infinity,
             lineThickness: 1,
             dashLength: 2,
-            dashColor: widget.scope.application.settings.colors.primary,
+            dashColor: widget.scope.application!.settings!.colors!.primary,
             dashRadius: 0.0,
             dashGapLength: 4.0,
             dashGapColor: Colors.transparent,
           ),
         ),
-        widget.footerWidget(page),
+        widget.footerWidget!(page),
       ];
     }
     return [];
@@ -75,18 +75,18 @@ class _ReferencerBlockState<V> extends State<ReferencerBlock<V>> {
                 children: <Widget>[
                   widget?.headerWidget?.call($page) ?? Container(),
                   Expanded(
-                    child: $page.items.isEmpty == true
+                    child: ($page.items.isEmpty == true
                         ? widget.emptyWidget?.call($page)
                         : SingleChildScrollView(
                             child: Column(
                               mainAxisSize: MainAxisSize.min,
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                ...$page.items.map(($item) => widget.itemWidget($page, $item)).toList(),
+                                ...$page.items.map(($item) => widget.itemWidget!($page, $item)).toList(),
                                 ..._getFooterWidget($page),
                               ],
                             ),
-                          ),
+                          ))!,
                   ),
                 ],
               ),

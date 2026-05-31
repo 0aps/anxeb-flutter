@@ -6,15 +6,15 @@ import '../../middleware/device.dart';
 
 class FormSheet extends ScopeSheet {
   final String title;
-  final Color fill;
-  final LinearGradient gradient;
-  final BoxDecoration boxDecoration;
-  final EdgeInsets titlePadding;
-  final TextStyle titleStyle;
+  final Color? fill;
+  final LinearGradient? gradient;
+  final BoxDecoration? boxDecoration;
+  final EdgeInsets? titlePadding;
+  final TextStyle? titleStyle;
 
   FormSheet(
     Scope scope, {
-    this.title,
+    required this.title,
     this.fill,
     this.gradient,
     this.boxDecoration,
@@ -24,7 +24,7 @@ class FormSheet extends ScopeSheet {
         super(scope);
 
   @protected
-  Widget content(BuildContext context, Scope scope) {
+  Widget content(BuildContext context, Scope? scope) {
     return Container();
   }
 
@@ -35,7 +35,7 @@ class FormSheet extends ScopeSheet {
         minHeight: 0,
       ),
       child: Container(
-        padding: EdgeInsets.only(bottom: scope.window.insets.bottom),
+        padding: EdgeInsets.only(bottom: scope!.window!.insets!.bottom),
         decoration: this.boxDecoration ??
             BoxDecoration(
               color: this.fill,
@@ -46,8 +46,8 @@ class FormSheet extends ScopeSheet {
                     begin: FractionalOffset.topCenter,
                     end: FractionalOffset.bottomCenter,
                     colors: [
-                      fill.withOpacity(1),
-                      fill.withOpacity(1),
+                      fill!.withOpacity(1),
+                      fill!.withOpacity(1),
                     ],
                     stops: [0.0, 1.0],
                   ),
@@ -56,7 +56,7 @@ class FormSheet extends ScopeSheet {
           top: false,
           bottom: true,
           child: Padding(
-            padding: scope.window.overlay.extendBodyFullScreen && Device.isAndroid ? EdgeInsets.only(bottom: 64) : EdgeInsets.zero,
+            padding: scope!.window!.overlay!.extendBodyFullScreen && Device.isAndroid ? EdgeInsets.only(bottom: 64) : EdgeInsets.zero,
             child: SingleChildScrollView(
               child: Column(
                 mainAxisSize: MainAxisSize.min,
@@ -75,7 +75,7 @@ class FormSheet extends ScopeSheet {
                                     fontSize: 20,
                                     letterSpacing: 0.5,
                                     fontWeight: FontWeight.w600,
-                                    color: scope.application.settings.colors.primary,
+                                    color: scope!.application!.settings!.colors!.primary,
                                   ),
                             ),
                           ),
@@ -84,7 +84,7 @@ class FormSheet extends ScopeSheet {
                           icon: const Icon(Icons.clear),
                           iconSize: 24,
                           padding: EdgeInsets.zero,
-                          color: scope.application.settings.colors.primary,
+                          color: scope!.application!.settings!.colors!.primary,
                           onPressed: () {
                             Navigator.of(context).pop();
                           },

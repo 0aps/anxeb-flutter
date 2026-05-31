@@ -20,14 +20,14 @@ import 'package:url_launcher/url_launcher.dart' as Launcher;
 
 class DocumentView extends ScreenWidget {
   final FileInputValue file;
-  final String launchUrl;
-  final bool readonly;
-  final Future Function(FileInputValue) updated;
-  final String tag;
-  final PhotoViewComputedScale initialScale;
+  final String? launchUrl;
+  final bool? readonly;
+  final Future Function(FileInputValue?)? updated;
+  final String? tag;
+  final PhotoViewComputedScale? initialScale;
 
   DocumentView({
-    @required this.file,
+    required this.file,
     this.launchUrl,
     this.readonly = true,
     this.updated,
@@ -41,12 +41,12 @@ class DocumentView extends ScreenWidget {
 }
 
 class _DocumentState extends ScreenView<DocumentView, Application> {
-  PhotoViewControllerBase _controller;
-  File _data;
-  bool _refreshing;
-  PDFView _pdfFileAlt;
-  Completer<PDFViewController> _controllerAlt;
-  int _pages = 1;
+  PhotoViewControllerBase? _controller;
+  File? _data;
+  bool? _refreshing;
+  PDFView? _pdfFileAlt;
+  late Completer<PDFViewController> _controllerAlt;
+  int? _pages = 1;
   int _currentPage = 1;
 
   @override
@@ -58,7 +58,7 @@ class _DocumentState extends ScreenView<DocumentView, Application> {
 
   @override
   void dispose() {
-    _controller.dispose();
+    _controller!.dispose();
     super.dispose();
   }
 
@@ -112,7 +112,7 @@ class _DocumentState extends ScreenView<DocumentView, Application> {
               //TR Eliminar Archivo
               icon: () => Icons.close,
               divided: () => true,
-              color: () => scope.application.settings.colors.danger,
+              color: () => scope!.application!.settings!.colors!.danger,
               onPressed: () => _removeFile(),
               isVisible: () => widget.readonly != true && widget.file?.url != null,
             ),
@@ -142,7 +142,7 @@ class _DocumentState extends ScreenView<DocumentView, Application> {
       return Stack(
         children: [
           PhotoView(
-            imageProvider: FileImage(_data),
+            imageProvider: FileImage(_data!),
             gaplessPlayback: true,
             backgroundDecoration: BoxDecoration(
                 gradient: LinearGradient(
@@ -161,7 +161,7 @@ class _DocumentState extends ScreenView<DocumentView, Application> {
                 child: Icon(
                   Icons.broken_image,
                   size: 140,
-                  color: application.settings.colors.primary.withOpacity(0.2),
+                  color: application!.settings!.colors!.primary.withOpacity(0.2),
                 ),
               );
             },
@@ -219,12 +219,12 @@ class _DocumentState extends ScreenView<DocumentView, Application> {
       child: Container(
         decoration: BoxDecoration(
           color: Colors.black45,
-          borderRadius: BorderRadius.circular(scope.application.settings.dialogs.dialogRadius ?? 20),
+          borderRadius: BorderRadius.circular(scope!.application!.settings!.dialogs!.dialogRadius ?? 20),
         ),
         padding: EdgeInsets.symmetric(horizontal: 18, vertical: 16),
         margin: EdgeInsets.only(bottom: 10),
         child: Text(
-          widget.tag,
+          widget.tag!,
           textAlign: TextAlign.center,
           style: TextStyle(color: Colors.white, fontWeight: FontWeight.w400, fontSize: 22),
         ),
@@ -233,12 +233,12 @@ class _DocumentState extends ScreenView<DocumentView, Application> {
   }
 
   Widget _getLoading() {
-    var length = window.horizontal(0.16);
+    var length = window!.horizontal(0.16);
     return Center(
       child: SizedBox(
         child: CircularProgressIndicator(
           strokeWidth: 5,
-          valueColor: AlwaysStoppedAnimation<Color>(scope.application.settings.colors.primary),
+          valueColor: AlwaysStoppedAnimation<Color>(scope!.application!.settings!.colors!.primary),
         ),
         height: length,
         width: length,
@@ -247,32 +247,32 @@ class _DocumentState extends ScreenView<DocumentView, Application> {
   }
 
   void _share() {
-    var $title = widget.file.title;
+    var $title = widget.file.title!;
     var $msg = '${translate('anxeb.helpers.document.dialog.shared_file')}\n\n${$title}'; //TR Archivo Compartido
     var $mime = _isPdf ? 'application/pdf' : 'image/${widget.file.extension}';
     var $extension = _isPdf ? '.pdf' : '.${widget.file.extension}';
-    var haveExt = Path.extension(_data.path)?.isNotEmpty == true;
-    String newFileName = Path.join(Path.dirname(_data.path), $title + (haveExt ? '' : $extension));
-    _data.copy(newFileName);
+    var haveExt = Path.extension(_data!.path).isNotEmpty == true;
+    String newFileName = Path.join(Path.dirname(_data!.path), $title + (haveExt ? '' : $extension));
+    _data!.copy(newFileName);
 
-    final RenderBox box = scope.context.findRenderObject();
+    final RenderBox? box = scope!.context!.findRenderObject() as RenderBox?;
     if (_data != null) {
-      Share.shareFiles([newFileName], mimeTypes: [$mime], text: $msg, subject: $title, sharePositionOrigin: box.localToGlobal(Offset.zero) & box.size);
+      Share.shareFiles([newFileName], mimeTypes: [$mime], text: $msg, subject: $title, sharePositionOrigin: box!.localToGlobal(Offset.zero) & box.size);
     } else {
       _fetchFileData((data) {
-        Share.shareFiles([newFileName], mimeTypes: [$mime], text: $msg, subject: $title, sharePositionOrigin: box.localToGlobal(Offset.zero) & box.size);
+        Share.shareFiles([newFileName], mimeTypes: [$mime], text: $msg, subject: $title, sharePositionOrigin: box!.localToGlobal(Offset.zero) & box.size);
       });
     }
   }
 
-  void _launch({bool download}) async {
+  void _launch({bool? download}) async {
     var option = download == true ? 'download' : 'open';
     var url = '${widget.launchUrl}${widget.file.url}/$option';
 
     if (await Launcher.canLaunchUrl(Uri.parse(url))) {
       await Launcher.launchUrl(Uri.parse(url));
     } else {
-      scope.alerts.error(translate('anxeb.helpers.document.dialog.error_launching_file')).show(); //TR Error abriendo archivo
+      scope!.alerts!.error(translate('anxeb.helpers.document.dialog.error_launching_file')).show(); //TR Error abriendo archivo
     }
   }
 
@@ -280,7 +280,7 @@ class _DocumentState extends ScreenView<DocumentView, Application> {
     _launch(download: true);
   }
 
-  Future<File> _fetchFileData([Function(File data) callback]) async {
+  Future<File?> _fetchFileData([Function(File data)? callback]) async {
     try {
       var data = await _fetch(silent: true);
       if (data != null && callback != null) {
@@ -288,14 +288,14 @@ class _DocumentState extends ScreenView<DocumentView, Application> {
       }
       return data;
     } catch (err) {
-      scope.alerts.error(err).show();
+      scope!.alerts!.error(err).show();
     }
     return null;
   }
 
-  Future<File> _fetch({bool silent}) async {
+  Future<File?> _fetch({bool? silent}) async {
     var controller = DialogProcessController();
-    scope.dialogs.progress(translate('anxeb.helpers.document.dialog.downloading_file'), icon: Icons.file_download, controller: controller, isDownload: true).show(); //TR 'Descargando Archivo'
+    scope!.dialogs!.progress(translate('anxeb.helpers.document.dialog.downloading_file'), icon: Icons.file_download, controller: controller, isDownload: true).show(); //TR 'Descargando Archivo'
     var cacheDirectory = await getTemporaryDirectory();
 
     var cancelToken = CancelToken();
@@ -308,13 +308,13 @@ class _DocumentState extends ScreenView<DocumentView, Application> {
     var $url = widget.file.useFullUrl ? '${widget.file.url}' : '${widget.file.url}/open';
 
     try {
-      var data = await scope.api.download(
+      var data = (await scope!.api!.download(
         $url,
         progress: (count, total) {
           controller.update(total: total.toDouble(), value: count.toDouble());
         },
         cancelToken: cancelToken,
-      );
+      ))!;
 
       File file = File($filePath);
       var raf = file.openSync(mode: FileMode.write);
@@ -329,7 +329,7 @@ class _DocumentState extends ScreenView<DocumentView, Application> {
       return File($filePath);
     } catch (err) {
       controller.failed(message: err.toString());
-      scope.alerts.error(err).show();
+      scope!.alerts!.error(err).show();
     }
     return null;
   }
@@ -346,7 +346,7 @@ class _DocumentState extends ScreenView<DocumentView, Application> {
     try {
       if (widget.file.path != null) {
         rasterize(() {
-          _data = File(widget.file.path);
+          _data = File(widget.file.path!);
         });
       } else {
         _data = await _fetch(
@@ -361,7 +361,7 @@ class _DocumentState extends ScreenView<DocumentView, Application> {
       if (_isPdf) {
         rasterize(() async {
           _pdfFileAlt = PDFView(
-            filePath: _data.path,
+            filePath: _data!.path,
             fitEachPage: true,
             fitPolicy: FitPolicy.WIDTH,
             enableSwipe: true,
@@ -376,17 +376,17 @@ class _DocumentState extends ScreenView<DocumentView, Application> {
               });
             },
             onError: (error) {
-              scope.alerts.error(error).show();
+              scope!.alerts!.error(error).show();
             },
             onPageError: (page, error) {
-              scope.alerts.error(error).show();
+              scope!.alerts!.error(error).show();
             },
             onViewCreated: (PDFViewController pdfViewController) {
               _controllerAlt.complete(pdfViewController);
             },
-            onPageChanged: (int page, int total) {
+            onPageChanged: (int? page, int? total) {
               setState(() {
-                _currentPage = (page + 1);
+                _currentPage = (page! + 1);
                 _pages = total;
               });
             },
@@ -394,7 +394,7 @@ class _DocumentState extends ScreenView<DocumentView, Application> {
         });
       }
     } catch (err) {
-      scope.alerts.error(err).show();
+      scope!.alerts!.error(err).show();
     }
 
     rasterize(() {
@@ -403,23 +403,23 @@ class _DocumentState extends ScreenView<DocumentView, Application> {
   }
 
   Future _removeFile() async {
-    var result = await scope.dialogs.confirm(translate('anxeb.helpers.document.dialog.delete_confirmation')).show(); //TR ¿Estás seguro que quieres eliminar este archivo?
+    var result = await scope!.dialogs!.confirm(translate('anxeb.helpers.document.dialog.delete_confirmation')).show(); //TR ¿Estás seguro que quieres eliminar este archivo?
     if (result) {
       try {
-        await scope.busy();
-        await scope.api.delete(widget.file.url);
+        await scope!.busy();
+        await scope!.api!.delete(widget.file.url);
         await widget.updated?.call(null);
         pop(force: true);
       } catch (err) {
-        scope.alerts.error(err).show();
+        scope!.alerts!.error(err).show();
       } finally {
-        await scope.idle();
+        await scope!.idle();
       }
     }
   }
 
   Future _changeTitle() async {
-    var title = await scope.dialogs
+    var title = await scope!.dialogs!
         .prompt(
           translate('anxeb.helpers.document.dialog.new_title'), //TR 'Título Nuevo'
           hint: translate('anxeb.helpers.document.dialog.title'), //TR 'Título'
@@ -434,8 +434,8 @@ class _DocumentState extends ScreenView<DocumentView, Application> {
         widget.file.title = title;
       });
       try {
-        await scope.busy();
-        await scope.api.post(widget.file.url, {
+        await scope!.busy();
+        await scope!.api!.post(widget.file.url, {
           'file': {
             'id': widget.file.id,
             'title': widget.file.title,
@@ -443,9 +443,9 @@ class _DocumentState extends ScreenView<DocumentView, Application> {
         });
         await widget.updated?.call(widget.file);
       } catch (err) {
-        scope.alerts.error(err).show();
+        scope!.alerts!.error(err).show();
       } finally {
-        await scope.idle();
+        await scope!.idle();
       }
     }
   }

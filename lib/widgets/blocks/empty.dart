@@ -4,8 +4,8 @@ import 'paragraph.dart';
 
 class EmptyBlock extends StatelessWidget {
   const EmptyBlock({
-    @required this.scope,
-    @required this.message,
+    required this.scope,
+    required this.message,
     this.icon,
     this.loading,
     this.actionCallback,
@@ -18,18 +18,18 @@ class EmptyBlock extends StatelessWidget {
     this.fillColor,
   });
 
-  final Scope scope;
+  final Scope? scope;
   final String message;
-  final IconData icon;
-  final bool loading;
-  final VoidCallback actionCallback;
-  final String actionText;
-  final bool visible;
-  final double iconScale;
-  final bool fawIcon;
-  final bool tight;
-  final EdgeInsets margin;
-  final Color fillColor;
+  final IconData? icon;
+  final bool? loading;
+  final VoidCallback? actionCallback;
+  final String? actionText;
+  final bool? visible;
+  final double? iconScale;
+  final bool? fawIcon;
+  final bool? tight;
+  final EdgeInsets? margin;
+  final Color? fillColor;
 
   @override
   Widget build(BuildContext context) {
@@ -48,7 +48,7 @@ class EmptyBlock extends StatelessWidget {
       child: Icon(
         icon,
         size: 110 * (iconScale ?? 1.0) * (fawIcon == true ? 0.8 : 1.0),
-        color: fillColor ?? scope.application.settings.colors.navigation.withOpacity(0.1),
+        color: fillColor ?? scope!.application!.settings!.colors!.navigation.withOpacity(0.1),
       ),
     );
 
@@ -59,7 +59,7 @@ class EmptyBlock extends StatelessWidget {
         width: 50 * (iconScale ?? 1.0) * (fawIcon == true ? 0.8 : 1.0),
         child: CircularProgressIndicator(
           strokeWidth: 4,
-          valueColor: AlwaysStoppedAnimation<Color>(fillColor ?? scope.application.settings.colors.primary.withOpacity(0.8)),
+          valueColor: AlwaysStoppedAnimation<Color>(fillColor ?? scope!.application!.settings!.colors!.primary.withOpacity(0.8)),
         ),
       );
     }
@@ -91,12 +91,12 @@ class EmptyBlock extends StatelessWidget {
               child: ParagraphBlock(
                 content: <TextSpan>[
                   TextSpan(
-                    text: actionText.toUpperCase(),
+                    text: actionText!.toUpperCase(),
                     style: TextStyle(
                       fontSize: 15,
                       letterSpacing: 0.15,
                       fontWeight: FontWeight.w400,
-                      color: scope.application.settings.colors.link,
+                      color: scope!.application!.settings!.colors!.link,
                     ),
                   ),
                 ],
@@ -121,7 +121,7 @@ class EmptyBlock extends StatelessWidget {
     return Center(
       child: Container(
         width: size.width * 0.66,
-        margin: margin ?? EdgeInsets.only(bottom: size.height * (0.07 + ((scope is ScreenScope && (scope as ScreenScope)?.view?.isFooter == false) ? 0.03 : 0))),
+        margin: margin ?? EdgeInsets.only(bottom: size.height * (0.07 + ((scope is ScreenScope && (scope as ScreenScope?)?.view?.isFooter == false) ? 0.03 : 0))),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [$icon, $message, $action],

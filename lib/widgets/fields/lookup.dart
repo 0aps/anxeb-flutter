@@ -3,33 +3,33 @@ import 'package:anxeb_flutter/middleware/scope.dart';
 import 'package:flutter/material.dart';
 
 class LookupInputField<V> extends FieldWidget<V> {
-  final Future<V> Function() onLookup;
-  final String Function(V value) displayText;
-  final dynamic Function(V value) dataValue;
+  final Future<V> Function()? onLookup;
+  final String Function(V value)? displayText;
+  final dynamic Function(V value)? dataValue;
 
   LookupInputField({
-    @required Scope scope,
-    Key key,
-    @required String name,
-    String group,
-    String label,
-    IconData icon,
-    EdgeInsets margin,
-    EdgeInsets padding,
-    bool readonly,
-    bool visible,
-    ValueChanged<V> onSubmitted,
-    ValueChanged<V> onApplied,
-    ValueChanged<V> onChanged,
-    GestureTapCallback onTab,
-    GestureTapCallback onBlur,
-    GestureTapCallback onFocus,
-    FormFieldValidator<V> validator,
-    V Function(dynamic value) parser,
-    FieldFocusType focusType,
-    Future<V> Function() fetcher,
-    Function(V value) applier,
-    FieldWidgetTheme theme,
+    required Scope scope,
+    Key? key,
+    required String name,
+    String? group,
+    String? label,
+    IconData? icon,
+    EdgeInsets? margin,
+    EdgeInsets? padding,
+    bool? readonly,
+    bool? visible,
+    ValueChanged<V>? onSubmitted,
+    ValueChanged<V>? onApplied,
+    ValueChanged<V>? onChanged,
+    GestureTapCallback? onTab,
+    GestureTapCallback? onBlur,
+    GestureTapCallback? onFocus,
+    FormFieldValidator<V>? validator,
+    V Function(dynamic value)? parser,
+    FieldFocusType? focusType,
+    Future<V> Function()? fetcher,
+    Function(V value)? applier,
+    FieldWidgetTheme? theme,
     this.onLookup,
     this.displayText,
     this.dataValue,
@@ -63,14 +63,14 @@ class LookupInputField<V> extends FieldWidget<V> {
   _LookupInputFieldState createState() => _LookupInputFieldState<V>();
 }
 
-class _LookupInputFieldState<V> extends Field<V, LookupInputField<V>> {
+class _LookupInputFieldState<V> extends Field<V?, LookupInputField<V?>> {
   @override
   dynamic data() => widget.dataValue?.call(value) ?? value;
 
   @override
-  Future<V> lookup() => widget.onLookup?.call() ?? null;
+  Future<V?>? lookup() => widget.onLookup?.call() ?? null;
 
   @override
-  Widget display([String text]) =>
+  Widget display([String? text]) =>
       super.display(widget?.displayText?.call(value));
 }

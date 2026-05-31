@@ -6,29 +6,29 @@ import 'package:flutter_translate/flutter_translate.dart';
 import 'actions.dart';
 
 class SearchHeader extends ActionsHeader {
-  final bool actionRightPositioned;
-  final int Function() submitDelay;
-  final String hint;
-  final Future Function(String text) onSearch;
-  final Future Function() onClear;
-  final Function(String text) onCompleted;
-  final Future Function() onBegin;
-  TextEditingController _inputController;
-  FocusNode _focusNode;
-  String _currentText;
-  bool _active;
-  bool _busy;
+  final bool? actionRightPositioned;
+  final int Function()? submitDelay;
+  final String? hint;
+  final Future Function(String? text)? onSearch;
+  final Future Function()? onClear;
+  final Function(String text)? onCompleted;
+  final Future Function()? onBegin;
+  TextEditingController? _inputController;
+  FocusNode? _focusNode;
+  String? _currentText;
+  bool? _active;
+  bool? _busy;
 
   SearchHeader({
-    Scope scope,
-    Widget Function() title,
-    List<ActionItem> actions,
-    VoidCallback dismiss,
-    VoidCallback back,
-    ActionIcon leading,
-    Widget Function() bottom,
-    double Function() elevation,
-    double Function() height,
+    Scope? scope,
+    Widget Function()? title,
+    List<ActionItem>? actions,
+    VoidCallback? dismiss,
+    VoidCallback? back,
+    ActionIcon? leading,
+    Widget Function()? bottom,
+    double Function()? elevation,
+    double Function()? height,
     this.actionRightPositioned,
     this.hint,
     this.submitDelay,
@@ -41,10 +41,10 @@ class SearchHeader extends ActionsHeader {
 
     if (actionRightPositioned == true) {
       ActionItem item = ActionIcon(icon: () => Icons.search, onPressed: _beginSearch);
-      super.actions.add(item);
+      super.actions!.add(item);
     } else {
       ActionItem item = ActionIcon(icon: () => Icons.search, onPressed: _beginSearch);
-      super.actions.insert(0, item);
+      super.actions!.insert(0, item);
     }
     _init();
   }
@@ -55,32 +55,32 @@ class SearchHeader extends ActionsHeader {
     _busy = false;
     _active = false;
     _currentText = '';
-    Timer writeTimer;
+    Timer? writeTimer;
     int searchTick;
 
-    _focusNode.addListener(() {
-      if (!_focusNode.hasFocus) {
+    _focusNode!.addListener(() {
+      if (!_focusNode!.hasFocus) {
         if (_active == true && _busy != true) {
           _endSearch();
         }
       }
     });
 
-    _inputController.addListener(() {
-      if (submitDelay != null && submitDelay() != null && submitDelay() > 0) {
+    _inputController!.addListener(() {
+      if (submitDelay != null && submitDelay!() != null && submitDelay!() > 0) {
         searchTick = DateTime.now().toUtc().millisecondsSinceEpoch;
 
-        if (writeTimer == null || writeTimer.isActive == false) {
-          writeTimer = Timer.periodic(new Duration(milliseconds: submitDelay() ?? 250), (timer) {
+        if (writeTimer == null || writeTimer!.isActive == false) {
+          writeTimer = Timer.periodic(new Duration(milliseconds: submitDelay!() ?? 250), (timer) {
             var currentTick = DateTime.now().toUtc().millisecondsSinceEpoch;
             if (currentTick - searchTick > 500) {
-              _lookup(_inputController.text);
-              writeTimer.cancel();
+              _lookup(_inputController!.text);
+              writeTimer!.cancel();
             }
           });
         }
       } else {
-        _lookup(_inputController.text);
+        _lookup(_inputController!.text);
       }
     });
   }
@@ -89,48 +89,48 @@ class SearchHeader extends ActionsHeader {
     if (_currentText != text) {
       _currentText = text;
       _busy = true;
-      scope.rasterize();
+      scope!.rasterize();
       await onSearch?.call(_currentText);
       _busy = false;
-      scope.rasterize();
+      scope!.rasterize();
     }
   }
 
-  Future clear({bool inactivate}) async {
+  Future clear({bool? inactivate}) async {
     _busy = true;
-    scope.rasterize();
+    scope!.rasterize();
     await onClear?.call();
-    _inputController.clear();
+    _inputController!.clear();
     _currentText = '';
     _busy = false;
     if (inactivate == true) {
       _active = false;
     }
-    scope.rasterize();
+    scope!.rasterize();
   }
 
   Future _beginSearch() async {
     _active = true;
     _busy = true;
-    scope.rasterize();
+    scope!.rasterize();
     await onBegin?.call();
-    _inputController.clear();
+    _inputController!.clear();
     _currentText = '';
     _focusSearch();
     _busy = false;
-    scope.rasterize();
+    scope!.rasterize();
   }
 
   Future _endSearch() async {
     _busy = true;
-    scope.rasterize();
-    var result = _inputController.text;
-    _inputController.clear();
+    scope!.rasterize();
+    var result = _inputController!.text;
+    _inputController!.clear();
     _currentText = '';
     _active = false;
     _busy = false;
     await onCompleted?.call(result);
-    scope.rasterize();
+    scope!.rasterize();
   }
 
   Future end() async {
@@ -139,15 +139,15 @@ class SearchHeader extends ActionsHeader {
 
   void _focusSearch() {
     Future.delayed(Duration(milliseconds: 200), () {
-      scope.focus(_focusNode);
-      _inputController.selection = TextSelection(baseOffset: 0, extentOffset: _inputController.text.length);
+      scope!.focus(_focusNode);
+      _inputController!.selection = TextSelection(baseOffset: 0, extentOffset: _inputController!.text.length);
     });
   }
 
   AppBar _buildSearchBar() {
     var $actions = <Widget>[];
 
-    if (_busy) {
+    if (_busy!) {
       $actions.add(Container(
         alignment: Alignment.center,
         padding: EdgeInsets.only(right: 15),
@@ -160,7 +160,7 @@ class SearchHeader extends ActionsHeader {
           height: 18,
         ),
       ));
-    } else if (_inputController.text.length > 0) {
+    } else if (_inputController!.text.length > 0) {
       $actions.add(IconButton(
         icon: const Icon(Icons.clear),
         onPressed: () {
@@ -195,11 +195,11 @@ class SearchHeader extends ActionsHeader {
         },
         onTap: _focusSearch,
         onChanged: (val) {
-          scope.rasterize();
+          scope!.rasterize();
         },
       ),
       actions: $actions,
-      bottom: scope?.view?.parts?.tabs?.header?.call(bottomBody: bottom?.call(), height: height) ?? bottom?.call(),
+      bottom: scope?.view?.parts?.tabs?.header?.call(bottomBody: bottom?.call(), height: height) ?? bottom?.call() as PreferredSizeWidget?,
       automaticallyImplyLeading: false,
       leading: BackButton(
         onPressed: () {
@@ -209,7 +209,7 @@ class SearchHeader extends ActionsHeader {
     );
   }
 
-  String get text => _currentText;
+  String? get text => _currentText;
 
   bool get isActive => _active == true;
 
@@ -218,5 +218,5 @@ class SearchHeader extends ActionsHeader {
   bool get isEmpty => !isNotEmpty;
 
   @override
-  PreferredSizeWidget build() => _active ? _buildSearchBar() : super.build();
+  PreferredSizeWidget build() => _active! ? _buildSearchBar() : super.build();
 }

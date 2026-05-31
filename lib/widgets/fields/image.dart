@@ -7,42 +7,42 @@ import 'package:flutter/material.dart';
 enum ImageInputFieldType { front, rear, local, web }
 
 class ImageInputField extends FieldWidget<String> {
-  final ImageInputFieldType type;
-  final bool fullImage;
-  final bool initFaceCamera;
-  final bool flash;
-  final double height;
-  final bool returnPath;
-  final ResolutionPreset resolution;
-  final FileSourceOption fileSourceOption;
-  final bool showSize;
-  final String url;
-  final Future Function({String title, ImageProvider image, bool fullImage}) onPreview;
-  final BoxFit fit;
+  final ImageInputFieldType? type;
+  final bool? fullImage;
+  final bool? initFaceCamera;
+  final bool? flash;
+  final double? height;
+  final bool? returnPath;
+  final ResolutionPreset? resolution;
+  final FileSourceOption? fileSourceOption;
+  final bool? showSize;
+  final String? url;
+  final Future Function({String? title, ImageProvider? image, bool? fullImage})? onPreview;
+  final BoxFit? fit;
 
   ImageInputField({
-    @required Scope scope,
-    Key key,
-    @required String name,
-    String group,
-    String label,
-    IconData icon,
-    EdgeInsets margin,
-    EdgeInsets padding,
-    bool readonly,
-    bool visible,
-    ValueChanged<String> onSubmitted,
-    ValueChanged<String> onApplied,
-    GestureTapCallback onTab,
-    GestureTapCallback onBlur,
-    GestureTapCallback onFocus,
-    ValueChanged<String> onChanged,
-    FormFieldValidator<String> validator,
-    String Function(String value) parser,
-    FieldFocusType focusType,
-    Future<String> Function() fetcher,
-    Function(String value) applier,
-    FieldWidgetTheme theme,
+    required Scope scope,
+    Key? key,
+    required String name,
+    String? group,
+    String? label,
+    IconData? icon,
+    EdgeInsets? margin,
+    EdgeInsets? padding,
+    bool? readonly,
+    bool? visible,
+    ValueChanged<String>? onSubmitted,
+    ValueChanged<String>? onApplied,
+    GestureTapCallback? onTab,
+    GestureTapCallback? onBlur,
+    GestureTapCallback? onFocus,
+    ValueChanged<String>? onChanged,
+    FormFieldValidator<String>? validator,
+    String Function(String value)? parser,
+    FieldFocusType? focusType,
+    Future<String> Function()? fetcher,
+    Function(String value)? applier,
+    FieldWidgetTheme? theme,
     this.type,
     this.fullImage,
     this.initFaceCamera,
@@ -74,7 +74,7 @@ class ImageInputField extends FieldWidget<String> {
           onFocus: onFocus,
           onChanged: onChanged,
           validator: validator,
-          parser: parser,
+          parser: parser as String Function(dynamic)?,
           focusType: focusType,
           fetcher: fetcher,
           applier: applier,
@@ -85,9 +85,9 @@ class ImageInputField extends FieldWidget<String> {
   _ImageInputFieldState createState() => _ImageInputFieldState();
 }
 
-class _ImageInputFieldState extends Field<String, ImageInputField> {
-  ImageProvider _imageData;
-  String _imageSize;
+class _ImageInputFieldState extends Field<String?, ImageInputField> {
+  ImageProvider? _imageData;
+  String? _imageSize;
 
   @override
   void init() {
@@ -98,7 +98,7 @@ class _ImageInputFieldState extends Field<String, ImageInputField> {
   }
 
   @override
-  Future<String> fetch([apply = true]) async {
+  Future<String?> fetch([apply = true]) async {
     await super.fetch();
     _loadImage();
     return value;
@@ -112,13 +112,13 @@ class _ImageInputFieldState extends Field<String, ImageInputField> {
       rasterize(() async {
         busy = true;
       });
-      final req = await widget.scope.api.request(
+      final req = (await widget.scope!.api!.request(
         ApiMethods.GET,
         widget.url,
         options: Options(
           responseType: ResponseType.bytes,
         ),
-      );
+      ))!;
       _imageData = Image.memory(req.data).image;
       _imageSize = Utils.convert.fromAnyToDataSize(req.data.length);
     } catch (err) {
@@ -133,9 +133,9 @@ class _ImageInputFieldState extends Field<String, ImageInputField> {
   }
 
   @override
-  Future<String> lookup() async {
+  Future<String?> lookup() async {
     if (Device.isWeb == true) {
-      PlatformFile dataFile = await Device.browse<PlatformFile>(
+      PlatformFile? dataFile = await Device.browse<PlatformFile>(
         scope: widget.scope,
         type: FileType.custom,
         allowMultiple: false,
@@ -148,11 +148,11 @@ class _ImageInputFieldState extends Field<String, ImageInputField> {
       );
 
       if (dataFile?.bytes?.isNotEmpty == true) {
-        return 'data:image/png;base64,${base64Encode(dataFile.bytes)}';
+        return 'data:image/png;base64,${base64Encode(dataFile!.bytes!)}';
       }
     } else {
-      File result = await Device.photo(
-        scope: widget.scope,
+      File? result = await Device.photo(
+        scope: widget.scope as ScreenScope?,
         title: widget.label,
         fullImage: widget.fullImage,
         initFaceCamera: widget.initFaceCamera,
@@ -183,7 +183,7 @@ class _ImageInputFieldState extends Field<String, ImageInputField> {
   }
 
   @override
-  Widget display([String text]) {
+  Widget display([String? text]) {
     if (super.busy == true || _imageData == null) {
       return Container(
         padding: EdgeInsets.only(top: 2),
@@ -198,11 +198,11 @@ class _ImageInputFieldState extends Field<String, ImageInputField> {
       child: Container(
         decoration: BoxDecoration(
           color: Colors.white,
-          borderRadius: BorderRadius.circular(widget.scope.application.settings.dialogs.dialogRadius),
+          borderRadius: BorderRadius.circular(widget.scope!.application!.settings!.dialogs!.dialogRadius!),
           image: DecorationImage(
             fit: widget.fit ?? BoxFit.cover,
             alignment: Alignment.center,
-            image: _imageData,
+            image: _imageData!,
           ),
         ),
       ),
@@ -217,14 +217,14 @@ class _ImageInputFieldState extends Field<String, ImageInputField> {
   }
 
   @override
-  String label() => widget.showSize == true && _imageSize != null ? '${widget.label} - $_imageSize' : null;
+  String? label() => widget.showSize == true && _imageSize != null ? '${widget.label} - $_imageSize' : null;
 
   @override
   void present() {
     if (value?.isNotEmpty == true && mounted) {
       if (value != null) {
         if (Device.isWeb == false && widget.returnPath == true) {
-          var file = File(value);
+          var file = File(value!);
           if (file.existsSync()) {
             _imageData = Image.file(file).image;
             _imageSize = Utils.convert.fromAnyToDataSize(file.lengthSync());
@@ -233,8 +233,8 @@ class _ImageInputFieldState extends Field<String, ImageInputField> {
             _imageSize = null;
           }
         } else {
-          _imageData = Image.memory(base64Decode(value.substring(22))).image;
-          _imageSize = Utils.convert.fromAnyToDataSize(value.length);
+          _imageData = Image.memory(base64Decode(value!.substring(22))).image;
+          _imageSize = Utils.convert.fromAnyToDataSize(value!.length);
         }
       } else {
         _imageData = null;
@@ -249,7 +249,7 @@ class _ImageInputFieldState extends Field<String, ImageInputField> {
     if (image != null) {
       var result;
       if (widget.onPreview != null) {
-        result = await widget.onPreview.call(
+        result = await widget.onPreview!.call(
           title: widget.label,
           image: image,
           fullImage: widget.fullImage,

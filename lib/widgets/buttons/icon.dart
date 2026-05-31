@@ -4,44 +4,44 @@ import 'package:just_the_tooltip/just_the_tooltip.dart';
 import '../blocks/menu.dart';
 
 class IconButton extends StatefulWidget {
-  final bool keyless;
-  final EdgeInsets margin;
-  final EdgeInsets padding;
-  final Future Function() action;
-  final Future Function() cancel;
-  final bool busy;
-  final bool enabled;
-  final IconData icon;
-  final double iconSize;
-  final double scale;
-  final EdgeInsets iconPadding;
-  final double size;
-  final Color borderColor;
-  final Color fillColor;
-  final Color innerColor;
-  final Color innerBorderColor;
-  final double borderWidth;
-  final double borderPadding;
-  final bool opaque;
-  final double contextMenuItemHeight;
-  final double contextMenuIconSize;
-  final Offset contextMenuOffset;
-  final TextStyle contextMenuTextStyle;
-  final List<ContextMenuItem> contextMenuItems;
-  final Color contextMenuTextColor;
-  final Widget tooltipContent;
-  final String tooltipText;
-  final AxisDirection tooltipDirection;
-  final double tooltipElevation;
-  final double tooltipTailBaseWidth;
-  final Color tooltipFillColor;
-  final Border tooltipBorderRadius;
-  final double tooltipOffset;
-  final double tooltipTailLength;
-  final Duration tooltipFadeDuration;
-  final Color splashColor;
-  final Color hoverColor;
-  final bool visible;
+  final bool? keyless;
+  final EdgeInsets? margin;
+  final EdgeInsets? padding;
+  final Future Function()? action;
+  final Future Function()? cancel;
+  final bool? busy;
+  final bool? enabled;
+  final IconData? icon;
+  final double? iconSize;
+  final double? scale;
+  final EdgeInsets? iconPadding;
+  final double? size;
+  final Color? borderColor;
+  final Color? fillColor;
+  final Color? innerColor;
+  final Color? innerBorderColor;
+  final double? borderWidth;
+  final double? borderPadding;
+  final bool? opaque;
+  final double? contextMenuItemHeight;
+  final double? contextMenuIconSize;
+  final Offset? contextMenuOffset;
+  final TextStyle? contextMenuTextStyle;
+  final List<ContextMenuItem>? contextMenuItems;
+  final Color? contextMenuTextColor;
+  final Widget? tooltipContent;
+  final String? tooltipText;
+  final AxisDirection? tooltipDirection;
+  final double? tooltipElevation;
+  final double? tooltipTailBaseWidth;
+  final Color? tooltipFillColor;
+  final Border? tooltipBorderRadius;
+  final double? tooltipOffset;
+  final double? tooltipTailLength;
+  final Duration? tooltipFadeDuration;
+  final Color? splashColor;
+  final Color? hoverColor;
+  final bool? visible;
 
   IconButton({
     this.keyless,
@@ -100,7 +100,7 @@ class _IconButtonState extends State<IconButton> {
 
     var $fill = widget.fillColor ?? Colors.green;
     var $fore = widget.innerColor ?? Colors.white;
-    PopupMenuButton<Function> contextMenu;
+    PopupMenuButton<Function>? contextMenu;
 
     if (widget.contextMenuItems?.isNotEmpty == true) {
       contextMenu = PopupMenuButton<Function>(
@@ -119,8 +119,8 @@ class _IconButtonState extends State<IconButton> {
         itemBuilder: (BuildContext context) {
           var result = <PopupMenuEntry<Function>>[];
 
-          for (var i = 0; i < widget.contextMenuItems.length; i++) {
-            var item = widget.contextMenuItems[i];
+          for (var i = 0; i < widget.contextMenuItems!.length; i++) {
+            var item = widget.contextMenuItems![i];
             if (item.onTap == null || item.visible == false) {
               continue;
             }
@@ -131,7 +131,7 @@ class _IconButtonState extends State<IconButton> {
 
             result.add(PopupMenuItem<Function>(
               height: widget.contextMenuItemHeight ?? 35,
-              onTap: item.onTap ?? () {},
+              onTap: item.onTap as void Function()? ?? () {},
               child: Row(
                 children: [
                   Container(
@@ -139,7 +139,7 @@ class _IconButtonState extends State<IconButton> {
                     width: 26,
                   ),
                   Container(
-                    child: Text(item.label, style: widget.contextMenuTextStyle ?? TextStyle(color: widget.contextMenuTextColor ?? const Color(0xff333333))),
+                    child: Text(item.label!, style: widget.contextMenuTextStyle ?? TextStyle(color: widget.contextMenuTextColor ?? const Color(0xff333333))),
                     padding: EdgeInsets.only(left: 12),
                   ),
                 ],
@@ -221,7 +221,7 @@ class _IconButtonState extends State<IconButton> {
                       }
                     : () async {
                         if (widget.cancel != null) {
-                          await widget.cancel();
+                          await widget.cancel!();
                         }
                       },
                 child: iconBody,
@@ -236,12 +236,12 @@ class _IconButtonState extends State<IconButton> {
       child: Row(
         children: <Widget>[
           Container(
-            padding: widget.borderPadding != null ? EdgeInsets.all(widget.borderPadding) : null,
-            decoration: widget.borderWidth != null && widget.borderWidth > 0
+            padding: widget.borderPadding != null ? EdgeInsets.all(widget.borderPadding!) : null,
+            decoration: widget.borderWidth != null && widget.borderWidth! > 0
                 ? BoxDecoration(
                     color: widget.innerBorderColor,
                     borderRadius: BorderRadius.all(Radius.circular(45)),
-                    border: Border.all(width: widget.borderWidth, color: widget.borderColor ?? widget.fillColor),
+                    border: Border.all(width: widget.borderWidth!, color: widget.borderColor ?? widget.fillColor!),
                   )
                 : null,
             child: widget.tooltipContent != null || widget.tooltipText != null
@@ -249,14 +249,14 @@ class _IconButtonState extends State<IconButton> {
                     content: widget.tooltipContent ??
                         Container(
                           padding: EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-                          child: Text(widget.tooltipText, style: TextStyle(color: Colors.white, fontWeight: FontWeight.w600)),
+                          child: Text(widget.tooltipText!, style: TextStyle(color: Colors.white, fontWeight: FontWeight.w600)),
                         ),
                     preferredDirection: widget.tooltipDirection ?? AxisDirection.right,
                     elevation: widget.tooltipElevation ?? 4.0,
                     tailBaseWidth: widget.tooltipTailBaseWidth ?? 12,
                     tailLength: widget.tooltipTailLength ?? 8,
                     backgroundColor: widget.tooltipFillColor ?? Colors.blue,
-                    borderRadius: widget.tooltipBorderRadius ?? BorderRadius.circular(6),
+                    borderRadius: widget.tooltipBorderRadius as BorderRadiusGeometry? ?? BorderRadius.circular(6),
                     offset: widget.tooltipOffset ?? 12,
                     hoverShowDuration: Duration.zero,
                     fadeOutDuration: widget.tooltipFadeDuration ?? Duration(milliseconds: 500),

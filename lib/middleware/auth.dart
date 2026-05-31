@@ -12,7 +12,7 @@ class AuthProvider {
 
   Future logout() async => {};
 
-  Future<AuthResultModel> login() async => null;
+  Future<AuthResultModel?> login() async => null;
 }
 
 class AuthResultModel extends Model<AuthResultModel> {
@@ -30,13 +30,13 @@ class AuthResultModel extends Model<AuthResultModel> {
     field(() => meta, (v) => meta = v, 'meta');
   }
 
-  String id;
-  String firstNames;
-  String lastNames;
-  String email;
-  String photo;
-  String token;
-  String provider;
+  String? id;
+  String? firstNames;
+  String? lastNames;
+  String? email;
+  String? photo;
+  String? token;
+  String? provider;
   dynamic meta;
 
   @override
@@ -44,9 +44,9 @@ class AuthResultModel extends Model<AuthResultModel> {
 }
 
 class AuthProviders {
-  GoogleAuth _google;
-  FacebookAuth _facebook;
-  AppleAuth _apple;
+  GoogleAuth? _google;
+  FacebookAuth? _facebook;
+  AppleAuth? _apple;
 
   AuthProviders(Application application) {
     _google = GoogleAuth(application);
@@ -54,9 +54,9 @@ class AuthProviders {
     _apple = AppleAuth(application);
   }
 
-  GoogleAuth get google => _google;
+  GoogleAuth? get google => _google;
 
-  FacebookAuth get facebook => _facebook;
+  FacebookAuth? get facebook => _facebook;
 
-  AppleAuth get apple => _apple;
+  AppleAuth? get apple => _apple;
 }

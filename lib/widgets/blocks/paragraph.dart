@@ -8,15 +8,15 @@ class ParagraphBlock extends StatelessWidget {
     this.bold,
   });
 
-  final String text;
-  final List<TextSpan> content;
-  final TextAlign alignment;
-  final bool bold;
+  final String? text;
+  final List<TextSpan>? content;
+  final TextAlign? alignment;
+  final bool? bold;
 
   @override
   Widget build(BuildContext context) {
     return RichText(
-      textAlign: alignment != null ? alignment : TextAlign.left,
+      textAlign: alignment != null ? alignment! : TextAlign.left,
       text: new TextSpan(
         style: TextStyle(
           fontSize: 18,

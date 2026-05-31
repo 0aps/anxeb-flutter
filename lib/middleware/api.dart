@@ -10,15 +10,15 @@ import 'package:flutter/foundation.dart' show kIsWeb;
 enum ApiMethods { PUT, GET, POST, DELETE }
 
 class Api {
-  String _uri;
-  Dio _dio;
-  String token;
+  String? _uri;
+  late Dio _dio;
+  String? token;
 
-  Api(String uri, {this.token, Duration connectTimeout, Duration receiveTimeout}) {
+  Api(String uri, {this.token, Duration? connectTimeout, Duration? receiveTimeout}) {
     _uri = uri;
 
     _dio = Dio(BaseOptions(
-      baseUrl: _uri,
+      baseUrl: _uri!,
       connectTimeout: connectTimeout ?? const Duration(seconds: 7),
       receiveTimeout: receiveTimeout ?? const Duration(seconds: 7),
     ));
@@ -50,12 +50,12 @@ class Api {
 
   Interceptors get interceptors => _dio.interceptors;
 
-  Future<Data> _process(ApiMethods method, String route, {data, query, Function(int count, int total) progress, CancelToken cancelToken, Options options}) async {
-    var res = await request(method, route, data: data, query: query, progress: progress, cancelToken: cancelToken, options: options);
+  Future<Data> _process(ApiMethods method, String? route, {data, query, Function(int count, int total)? progress, CancelToken? cancelToken, Options? options}) async {
+    var res = (await request(method, route, data: data, query: query, progress: progress, cancelToken: cancelToken, options: options))!;
     return Data(res.data);
   }
 
-  Future<Response> request(ApiMethods method, String route, {data, query, Function(int count, int total) progress, CancelToken cancelToken, Options options}) async {
+  Future<Response?> request(ApiMethods method, String? route, {data, query, Function(int count, int total)? progress, CancelToken? cancelToken, Options? options}) async {
     var body;
     if (data != null) {
       if (data is Data) {
@@ -74,13 +74,13 @@ class Api {
     try {
       switch (method) {
         case ApiMethods.GET:
-          return await _dio.get(route, queryParameters: query, cancelToken: cancelToken, options: options);
+          return await _dio.get(route!, queryParameters: query, cancelToken: cancelToken, options: options);
         case ApiMethods.DELETE:
-          return await _dio.delete(route, queryParameters: query, cancelToken: cancelToken, data: body, options: options);
+          return await _dio.delete(route!, queryParameters: query, cancelToken: cancelToken, data: body, options: options);
         case ApiMethods.POST:
-          return await _dio.post(route, queryParameters: query, cancelToken: cancelToken, onSendProgress: progress, data: body, options: options);
+          return await _dio.post(route!, queryParameters: query, cancelToken: cancelToken, onSendProgress: progress, data: body, options: options);
         case ApiMethods.PUT:
-          return await _dio.put(route, queryParameters: query, cancelToken: cancelToken, onSendProgress: progress, data: body, options: options);
+          return await _dio.put(route!, queryParameters: query, cancelToken: cancelToken, onSendProgress: progress, data: body, options: options);
       }
     } catch (err) {
       var apiException = ApiException.fromErr(err);
@@ -93,27 +93,27 @@ class Api {
     return null;
   }
 
-  String getUri(String path) => _uri + path;
+  String getUri(String path) => _uri! + path;
 
-  Future<Data> delete(String route, [data]) => _process(ApiMethods.DELETE, route, data: data);
+  Future<Data> delete(String? route, [data]) => _process(ApiMethods.DELETE, route, data: data);
 
-  Future<Data> post(String route, data, {Function(int count, int total) progress, CancelToken cancelToken, Options options}) => _process(ApiMethods.POST, route, data: data, progress: progress, cancelToken: cancelToken, options: options);
+  Future<Data> post(String? route, data, {Function(int count, int total)? progress, CancelToken? cancelToken, Options? options}) => _process(ApiMethods.POST, route, data: data, progress: progress, cancelToken: cancelToken, options: options);
 
-  Future<Data> put(String route, data, {Function(int count, int total) progress, CancelToken cancelToken}) => _process(ApiMethods.PUT, route, data: data, progress: progress, cancelToken: cancelToken);
+  Future<Data> put(String route, data, {Function(int count, int total)? progress, CancelToken? cancelToken}) => _process(ApiMethods.PUT, route, data: data, progress: progress, cancelToken: cancelToken);
 
   Future<Data> get(String route, [query]) => _process(ApiMethods.GET, route, query: query);
 
-  Future<Uint8List> download(String route, {Function(int count, int total) progress, CancelToken cancelToken, query}) async {
+  Future<Uint8List?> download(String route, {Function(int count, int total)? progress, CancelToken? cancelToken, query}) async {
     try {
       Response response = await _dio.get(
         route,
-        onReceiveProgress: (count, total) => progress(count, count > total ? count : total),
+        onReceiveProgress: (count, total) => progress!(count, count > total ? count : total),
         cancelToken: cancelToken,
         queryParameters: query,
         options: Options(
           responseType: ResponseType.bytes,
           followRedirects: false,
-          validateStatus: (status) => status < 500,
+          validateStatus: (status) => status! < 500,
         ),
       );
       return response.data;
@@ -127,7 +127,7 @@ class Api {
     }
   }
 
-  Future<Data> upload(String route, {Map<String, dynamic> form, Map<String, PlatformFile> files, Function(int count, int total) progress, CancelToken cancelToken, query}) async {
+  Future<Data?> upload(String route, {required Map<String, dynamic> form, required Map<String, PlatformFile> files, Function(int count, int total)? progress, CancelToken? cancelToken, query}) async {
     try {
       for (var i = 0; i < files.entries.length; i++) {
         var element = files.entries.elementAt(i);
@@ -135,15 +135,15 @@ class Api {
         var $key = element.key ?? 'file';
 
         if (file != null) {
-          var contentType = lookupMimeType(file.name);
-          form[$key] = MultipartFile.fromBytes(file.bytes, filename: file.name, contentType: MediaType.parse(contentType));
+          var contentType = lookupMimeType(file.name)!;
+          form[$key] = MultipartFile.fromBytes(file.bytes!, filename: file.name, contentType: MediaType.parse(contentType));
         }
       }
 
       var res = await _dio.put(
         route,
         data: FormData.fromMap(form),
-        onSendProgress: (count, total) => progress(count, total),
+        onSendProgress: (count, total) => progress!(count, total),
         cancelToken: cancelToken,
         queryParameters: query,
       );
@@ -161,14 +161,14 @@ class Api {
     return null;
   }
 
-  String get uri => _uri;
+  String? get uri => _uri;
 }
 
 class ApiException implements Exception {
-  final String message;
+  final String? message;
   final dynamic code;
   final dynamic raw;
-  final ApiException inner;
+  final ApiException? inner;
 
   ApiException(this.message, this.code, this.raw, [this.inner]);
 
@@ -190,13 +190,13 @@ class ApiException implements Exception {
         return ApiException(translate('anxeb.middleware.api.exception.socket_exception'), 0, err); //TR Error de comunicación, favor revisar su conexión al Internet
       } else {
         try {
-          if (err != null && err.response != null && err.response.data != null && err.response.data['data'] != null && err.response.data['data']['status'] != null) {
-            var status = err.response.data['data']['status'];
-            return ApiException._getStatusException(err, status: status) ?? ApiException(err.response.data['message'] ?? translate('anxeb.middleware.api.exception.internal_error'), status, err); //TR Error interno
-          } else if (err != null && err.response != null && err.response.data != null && err.response.data['message'] != null && err.response.data['code'] != null) {
-            var code = err.response.data['code'];
-            final inner = err.response.data['inner'] != null ? ApiException.fromData(err.response.data['inner']) : null;
-            return ApiException._getStatusException(err, status: code, inner: inner) ?? ApiException(err.response.data['message'] ?? translate('anxeb.middleware.api.exception.internal_error'), code, err, inner); //TR Error interno
+          if (err != null && err.response != null && err.response!.data != null && err.response!.data['data'] != null && err.response!.data['data']['status'] != null) {
+            var status = err.response!.data['data']['status'];
+            return ApiException._getStatusException(err, status: status) ?? ApiException(err.response!.data['message'] ?? translate('anxeb.middleware.api.exception.internal_error'), status, err); //TR Error interno
+          } else if (err != null && err.response != null && err.response!.data != null && err.response!.data['message'] != null && err.response!.data['code'] != null) {
+            var code = err.response!.data['code'];
+            final inner = err.response!.data['inner'] != null ? ApiException.fromData(err.response!.data['inner']) : null;
+            return ApiException._getStatusException(err, status: code, inner: inner) ?? ApiException(err.response!.data['message'] ?? translate('anxeb.middleware.api.exception.internal_error'), code, err, inner); //TR Error interno
           } else {
             return null;
           }
@@ -209,7 +209,7 @@ class ApiException implements Exception {
     }
   }
 
-  static ApiException _getStatusException(err, {dynamic status, String body, ApiException inner}) {
+  static ApiException? _getStatusException(err, {dynamic status, String? body, ApiException? inner}) {
     var bodyStatus;
 
     if (body != null) {
@@ -250,7 +250,7 @@ class ApiException implements Exception {
   dynamic get meta {
     if (raw is DioException) {
       try {
-        return (raw as DioException).response.data['meta'];
+        return (raw as DioException).response!.data['meta'];
       } catch (err) {
         return null;
       }
@@ -260,6 +260,6 @@ class ApiException implements Exception {
   }
 
   String toString() {
-    return message;
+    return message!;
   }
 }

@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 import 'package:anxeb_flutter/anxeb.dart' as Anxeb;
+import 'package:collection/collection.dart' show IterableExtension;
 import 'package:flutter/material.dart';
 import 'dart:core' as Core;
 import 'dart:core';
@@ -18,19 +19,19 @@ import 'utils.dart';
 
 class Printer {
   final Application application;
-  BluetoothPrint _manager;
+  late BluetoothPrint _manager;
   bool _connected = false;
-  Future Function(dynamic) _persist;
-  dynamic Function() _fetch;
-  int _lastFoundLength;
-  BluetoothDevice _device;
-  int _autoDiesconnectDelay;
+  Future Function(dynamic)? _persist;
+  dynamic Function()? _fetch;
+  int? _lastFoundLength;
+  BluetoothDevice? _device;
+  int? _autoDiesconnectDelay;
 
   Printer(this.application) {
     _manager = BluetoothPrint.instance;
   }
 
-  Future init({Future Function(dynamic) persistDevice, dynamic Function() fetchDevice, int autoDiesconnectDelay}) async {
+  Future init({Future Function(dynamic)? persistDevice, dynamic Function()? fetchDevice, int? autoDiesconnectDelay}) async {
     _persist = persistDevice;
     _fetch = fetchDevice;
     if (autoDiesconnectDelay != null) {
@@ -61,13 +62,13 @@ class Printer {
     return !isEnabled || !isAvailable || !isGranted || !isAllowed;
   }
 
-  Future<BluetoothDevice> _lookupDevice(String address, [timeout = 2000]) async {
+  Future<BluetoothDevice> _lookupDevice(String? address, [timeout = 2000]) async {
     var a = DateTime.now().millisecondsSinceEpoch;
     var completer = Completer<BluetoothDevice>();
     _manager.startScan(timeout: Duration(milliseconds: timeout)).then((value) {
       _manager.scanResults.listen((event) async {
         _lastFoundLength = event.length;
-        final foundDevice = event.firstWhere((element) => element.address == address, orElse: () => null);
+        final foundDevice = event.firstWhereOrNull((element) => element.address == address);
 
         event.map((e) => print('ADDRESS FOUND: ${e.address} == $address : ${e.address == address}'));
         if (foundDevice != null) {
@@ -82,7 +83,7 @@ class Printer {
           }
         }
       });
-    }).onError((error, stackTrace) {
+    }).onError((dynamic error, stackTrace) {
       completer.completeError(error);
     });
 
@@ -99,20 +100,20 @@ class Printer {
     var completer = Completer();
     future.then((value) {
       completer.complete(value);
-    }).onError((error, stackTrace) {
+    }).onError((dynamic error, stackTrace) {
       completer.completeError(error);
     });
     return completer.future;
   }
 
-  void set({int autoDiesconnectDelay}) {
+  void set({int? autoDiesconnectDelay}) {
     _autoDiesconnectDelay = autoDiesconnectDelay;
-    if (_autoDiesconnectDelay != null && _autoDiesconnectDelay > 0) {
+    if (_autoDiesconnectDelay != null && _autoDiesconnectDelay! > 0) {
       _disconnect();
     }
   }
 
-  Future send({@required Scope scope, dynamic data, String layout}) async {
+  Future send({required Scope scope, dynamic data, String? layout}) async {
     try {
       await _handleFuture(Permission.bluetooth.request());
       await _handleFuture(Permission.bluetoothConnect.request());
@@ -123,7 +124,7 @@ class Printer {
 
     try {
       if (await _needPermission() == true) {
-        var result = await scope.dialogs.exception(
+        var result = await scope.dialogs!.exception(
           translate('anxeb.middleware.printer.bt_disabled_title'), //Bluetooth Desactivado
           dismissible: true,
           message: translate('anxeb.middleware.printer.bt_desabled_message'),
@@ -155,9 +156,9 @@ class Printer {
         if (fetchedDevice != null) {
           try {
             _device = BluetoothDevice();
-            _device.type = fetchedDevice['type'];
-            _device.address = fetchedDevice['address'];
-            _device.name = fetchedDevice['name'];
+            _device!.type = fetchedDevice['type'];
+            _device!.address = fetchedDevice['address'];
+            _device!.name = fetchedDevice['name'];
 
             final result = await _tryConnect();
 
@@ -165,7 +166,7 @@ class Printer {
               await scope.idle();
               await _handleFuture(_manager.disconnect());
               _connected = false;
-              var result = await scope.dialogs.exception(
+              var result = await scope.dialogs!.exception(
                 translate('anxeb.middleware.printer.bt_reset_dialog.title'), //Dispositivo No Responde
                 dismissible: true,
                 message: translate('anxeb.middleware.printer.bt_reset_dialog.message'),
@@ -208,7 +209,7 @@ class Printer {
       }
     } catch (err) {
       print('-- ERROR ------------------------------------------------------------------------------------------------------------');
-      scope.alerts.error(Anxeb.translate('anxeb.middleware.printer.error_connecting')).show();
+      scope.alerts!.error(Anxeb.translate('anxeb.middleware.printer.error_connecting')).show();
       return;
     }
 
@@ -220,17 +221,17 @@ class Printer {
         Map<String, dynamic> config = Map();
         List<LineText> list = [];
         const splitter = LineSplitter();
-        final text = splitter.convert(layout);
+        final text = splitter.convert(layout!);
 
         for (var item in text) {
           if (item.startsWith('//') || item.startsWith('#') || item.length < 1) {
             continue;
           }
-          var $align = LineText.ALIGN_LEFT;
+          Core.int? $align = LineText.ALIGN_LEFT;
           final params = _parseParams(_parseData(item, data));
           var $type = params['T'];
 
-          var $content = '';
+          Core.String? $content = '';
 
           if ($type == 'X') {
             $type = LineText.TYPE_TEXT;
@@ -243,7 +244,7 @@ class Printer {
           }
 
           if ($type == LineText.TYPE_IMAGE) {
-            var url = scope.application.api.getUri(params['CL'] ?? params['CC'] ?? params['CR']);
+            var url = scope.application!.api!.getUri(params['CL'] ?? params['CC'] ?? params['CR']);
             if (params['CL'] != null) {
               $align = LineText.ALIGN_LEFT;
             } else if (params['CC'] != null) {
@@ -260,7 +261,7 @@ class Printer {
             if (params['CC'] != null) {
               $content = params['CC'];
               final pc = _getInt(params['PC']);
-              if (pc != null && pc < $content.length) {
+              if (pc != null && pc < $content!.length) {
                 $content = $content.substring(0, pc);
               }
               $align = LineText.ALIGN_CENTER;
@@ -269,7 +270,7 @@ class Printer {
                 $content = _padRight(params['CL'], _getInt(params['PL']));
               }
               if (params['CR'] != null) {
-                $content = $content + _padLeft(params['CR'], _getInt(params['PR']));
+                $content = $content! + _padLeft(params['CR'], _getInt(params['PR']))!;
                 $align = LineText.ALIGN_RIGHT;
               }
             }
@@ -304,28 +305,28 @@ class Printer {
         _attemptDisconnect();
         await scope.idle();
       } catch (err) {
-        scope.alerts.error(err).show();
+        scope.alerts!.error(err).show();
       } finally {
         await scope.idle();
       }
     } else {
       _connected = false;
-      scope.alerts.error(Anxeb.translate('anxeb.middleware.printer.error_connecting')).show();
+      scope.alerts!.error(Anxeb.translate('anxeb.middleware.printer.error_connecting')).show();
     }
   }
 
-  int _tick;
+  int? _tick;
 
   void _notDisconnect() {
     _tick = DateTime.now().millisecondsSinceEpoch;
   }
 
   void _attemptDisconnect() {
-    if (_autoDiesconnectDelay != null && _autoDiesconnectDelay > 0) {
+    if (_autoDiesconnectDelay != null && _autoDiesconnectDelay! > 0) {
       _tick = DateTime.now().millisecondsSinceEpoch;
 
       final thisTick = _tick;
-      Future.delayed(Duration(milliseconds: _autoDiesconnectDelay)).then((value) {
+      Future.delayed(Duration(milliseconds: _autoDiesconnectDelay!)).then((value) {
         if (thisTick == _tick) {
           _disconnect();
         }
@@ -343,10 +344,10 @@ class Printer {
 
   Future _persistDevice() async {
     if (_device != null) {
-      await _persist({
-        'address': _device.address,
-        'type': _device.type,
-        'name': _device.name,
+      await _persist!({
+        'address': _device!.address,
+        'type': _device!.type,
+        'name': _device!.name,
       });
     }
   }
@@ -354,11 +355,11 @@ class Printer {
   Future<bool> _tryConnect([lookupTimeout = 2000]) async {
     if (_device != null) {
       if (_connected == false) {
-        await _lookupDevice(_device.address, lookupTimeout);
+        await _lookupDevice(_device!.address, lookupTimeout);
       }
 
       if (await _manager.isConnected == false || _connected == false) {
-        await _manager.connect(_device);
+        await _manager.connect(_device!);
         await Future.delayed(Duration(milliseconds: 3600));
         if (await isConnected() != true) {
           _device = null;
@@ -371,7 +372,7 @@ class Printer {
     return false;
   }
 
-  _formatValue(value, String format) {
+  _formatValue(value, String? format) {
     if (format == null || value == null || format.length == 0) {
       return value;
     }
@@ -405,28 +406,28 @@ class Printer {
     }
   }
 
-  int _getInt(String value) {
+  int? _getInt(String? value) {
     if (value == null) {
       return null;
     }
     return int.tryParse(value);
   }
 
-  String _padLeft(String text, int pad) {
+  String? _padLeft(String? text, int? pad) {
     if (pad == null) {
       return text;
     }
-    if (text.length >= pad) {
+    if (text!.length >= pad) {
       return text.substring(0, pad);
     }
     return text.padLeft(pad, ' ');
   }
 
-  String _padRight(String text, int pad) {
+  String? _padRight(String? text, int? pad) {
     if (pad == null) {
       return text;
     }
-    if (text.length >= pad) {
+    if (text!.length >= pad) {
       return text.substring(0, pad);
     }
     return text.padRight(pad, ' ');
@@ -521,9 +522,9 @@ class Printer {
     return completer.future;
   }
 
-  bool _isScanning;
+  bool? _isScanning;
 
-  Future<BluetoothDevice> _chooseDevice(Scope scope) async {
+  Future<BluetoothDevice?> _chooseDevice(Scope scope) async {
     if (_isScanning != true) {
       _handleFuture(_manager.startScan(timeout: Duration(seconds: 4)));
 
@@ -532,7 +533,7 @@ class Printer {
       });
     }
 
-    return await scope.dialogs.custom(
+    return await (scope.dialogs!.custom(
       body: (context) {
         return Column(
           children: [
@@ -548,20 +549,20 @@ class Printer {
                             margin: EdgeInsets.only(right: 12),
                             decoration: BoxDecoration(
                               border: Border(
-                                right: BorderSide(width: 1.0, color: scope.application.settings.colors.separator),
+                                right: BorderSide(width: 1.0, color: scope.application!.settings!.colors!.separator),
                               ),
                             ),
                             child: Icon(
-                              _lastFoundLength != null && _lastFoundLength > 0 ? Icons.print : Icons.print_disabled,
+                              _lastFoundLength != null && _lastFoundLength! > 0 ? Icons.print : Icons.print_disabled,
                               size: 48,
-                              color: _lastFoundLength != null && _lastFoundLength > 0 ? scope.application.settings.colors.primary : scope.application.settings.colors.danger,
+                              color: _lastFoundLength != null && _lastFoundLength! > 0 ? scope.application!.settings!.colors!.primary : scope.application!.settings!.colors!.danger,
                             ),
                           ),
                           Expanded(
                             child: Text(
-                              _lastFoundLength != null && _lastFoundLength > 0 ? translate('anxeb.middleware.printer.select_dialog_title') : translate('anxeb.middleware.printer.not_found'), //SELECCIONA UNA IMPRESORA\nDE LA LISTA
+                              _lastFoundLength != null && _lastFoundLength! > 0 ? translate('anxeb.middleware.printer.select_dialog_title') : translate('anxeb.middleware.printer.not_found'), //SELECCIONA UNA IMPRESORA\nDE LA LISTA
                               textAlign: TextAlign.left,
-                              style: TextStyle(fontSize: 16.2, color: scope.application.settings.colors.primary, fontWeight: FontWeight.w500, letterSpacing: 0.4),
+                              style: TextStyle(fontSize: 16.2, color: scope.application!.settings!.colors!.primary, fontWeight: FontWeight.w500, letterSpacing: 0.4),
                             ),
                           ),
                         ],
@@ -573,13 +574,13 @@ class Printer {
                             margin: EdgeInsets.only(right: 12),
                             decoration: BoxDecoration(
                               border: Border(
-                                right: BorderSide(width: 1.0, color: scope.application.settings.colors.separator),
+                                right: BorderSide(width: 1.0, color: scope.application!.settings!.colors!.separator),
                               ),
                             ),
                             child: SizedBox(
                               child: CircularProgressIndicator(
                                 strokeWidth: 5,
-                                valueColor: AlwaysStoppedAnimation<Color>(scope.application.settings.colors.primary),
+                                valueColor: AlwaysStoppedAnimation<Color>(scope.application!.settings!.colors!.primary),
                               ),
                               height: 48,
                               width: 48,
@@ -589,7 +590,7 @@ class Printer {
                             child: Text(
                               translate('anxeb.middleware.printer.scan_dialog_title'),
                               textAlign: TextAlign.left,
-                              style: TextStyle(fontSize: 16.2, color: scope.application.settings.colors.primary, fontWeight: FontWeight.w500, letterSpacing: 0.4),
+                              style: TextStyle(fontSize: 16.2, color: scope.application!.settings!.colors!.primary, fontWeight: FontWeight.w500, letterSpacing: 0.4),
                             ),
                           ),
                         ],
@@ -600,12 +601,12 @@ class Printer {
               stream: _manager.scanResults,
               initialData: [],
               builder: (c, snapshot) {
-                _lastFoundLength = snapshot.data.length;
+                _lastFoundLength = snapshot.data!.length;
                 return Column(
-                  children: snapshot.data
+                  children: snapshot.data!
                       .map((device) => ListTile(
-                            title: Text(device.name),
-                            subtitle: Text(device.address),
+                            title: Text(device.name!),
+                            subtitle: Text(device.address!),
                             dense: true,
                             onTap: () async {
                               if (_isScanning == true) {
@@ -615,7 +616,7 @@ class Printer {
                             },
                             trailing: Icon(
                               Icons.bluetooth,
-                              color: device.connected == true ? scope.application.settings.colors.success : scope.application.settings.colors.primary,
+                              color: device.connected == true ? scope.application!.settings!.colors!.success : scope.application!.settings!.colors!.primary,
                             ),
                           ))
                       .toList(),
@@ -631,15 +632,15 @@ class Printer {
                     Expanded(
                       child: Anxeb.TextButton(
                         caption: translate('anxeb.common.scan'),
-                        radius: scope.application.settings.dialogs.buttonRadius,
-                        color: scope.application.settings.colors.primary,
+                        radius: scope.application!.settings!.dialogs!.buttonRadius,
+                        color: scope.application!.settings!.colors!.primary,
                         enabled: snapshot.data == false,
                         textColor: Colors.white,
                         margin: EdgeInsets.only(top: 10, right: 5),
                         onPressed: () async {
-                          _handleFuture(_manager.startScan(timeout: Duration(seconds: 4))).onError((error, stackTrace) {
+                          _handleFuture(_manager.startScan(timeout: Duration(seconds: 4))).onError((dynamic error, stackTrace) {
                             Navigator.of(context).pop(null);
-                            scope.alerts.error(Anxeb.translate('anxeb.middleware.printer.error_scanning')).show();
+                            scope.alerts!.error(Anxeb.translate('anxeb.middleware.printer.error_scanning')).show();
                           });
                         },
                         type: ButtonType.primary,
@@ -649,8 +650,8 @@ class Printer {
                     Expanded(
                       child: Anxeb.TextButton(
                         caption: snapshot.data == true ? translate('anxeb.common.cancel') : translate('anxeb.common.close'),
-                        radius: scope.application.settings.dialogs.buttonRadius,
-                        color: scope.application.settings.colors.primary,
+                        radius: scope.application!.settings!.dialogs!.buttonRadius,
+                        color: scope.application!.settings!.colors!.primary,
                         textColor: Colors.white,
                         margin: EdgeInsets.only(top: 10, left: 5),
                         onPressed: () {
@@ -672,6 +673,6 @@ class Printer {
           ],
         );
       },
-    ).show();
+    ).show() as FutureOr<BluetoothDevice?>);
   }
 }

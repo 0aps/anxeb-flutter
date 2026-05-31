@@ -10,8 +10,8 @@ import 'package:flutter_translate/flutter_translate.dart';
 import '../middleware/device.dart';
 
 class ScannerHelper extends ScreenWidget {
-  final String title;
-  final bool autoflash;
+  final String? title;
+  final bool? autoflash;
 
   ScannerHelper({
     this.title,
@@ -23,8 +23,8 @@ class ScannerHelper extends ScreenWidget {
 }
 
 class _ScannerHelperState extends ScreenView<ScannerHelper, Application> {
-  ScannerController _scannerController;
-  bool _flashOn;
+  late ScannerController _scannerController;
+  bool? _flashOn;
 
   @override
   Future init() async {
@@ -84,8 +84,8 @@ class _ScannerHelperState extends ScreenView<ScannerHelper, Application> {
 
   @override
   void setup() {
-    window.overlay.brightness = Brightness.dark;
-    window.overlay.extendBodyFullScreen = false;
+    window!.overlay!.brightness = Brightness.dark;
+    window!.overlay!.extendBodyFullScreen = false;
   }
 
   @override
@@ -102,7 +102,7 @@ class _ScannerHelperState extends ScreenView<ScannerHelper, Application> {
   @override
   Widget content() {
     return Container(
-      color: scope.application.settings.colors.navigation,
+      color: scope!.application!.settings!.colors!.navigation,
       child: Center(
         child: PlatformAiBarcodeScannerWidget(
           platformScannerController: _scannerController,
@@ -116,7 +116,7 @@ class _ScannerHelperState extends ScreenView<ScannerHelper, Application> {
     return ScreenAction(
       scope: scope,
       icon: () => _flashOn == true ? Icons.lightbulb : Icons.lightbulb_outline,
-      color: () => scope.application.settings.colors.secudary,
+      color: () => scope!.application!.settings!.colors!.secudary,
       onPressed: () {
         rasterize(() {
           _flashOn = _flashOn != true;
@@ -129,7 +129,7 @@ class _ScannerHelperState extends ScreenView<ScannerHelper, Application> {
       },
       alternates: [
         AltAction(
-          color: () => scope.application.settings.colors.secudary,
+          color: () => scope!.application!.settings!.colors!.secudary,
           icon: () => Icons.clear,
           onPressed: () => dismiss(),
         ),

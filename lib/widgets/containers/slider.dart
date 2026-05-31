@@ -2,13 +2,13 @@ import 'package:flutter/material.dart';
 import 'dart:async';
 
 class Slide {
-  final ImageProvider image;
-  final double zoomFrom;
-  final Offset pushFrom;
-  final Offset pushTo;
-  final double scale;
+  final ImageProvider? image;
+  final double? zoomFrom;
+  final Offset? pushFrom;
+  final Offset? pushTo;
+  final double? scale;
   int index = 0;
-  SliderOptions options;
+  SliderOptions? options;
 
   Slide({
     this.image,
@@ -20,11 +20,11 @@ class Slide {
 }
 
 class SliderOptions {
-  final Duration fadeinDuration;
-  final Duration fadeoutDuration;
-  final Duration transformDuration;
-  final Duration transitionDuration;
-  final double scale;
+  final Duration? fadeinDuration;
+  final Duration? fadeoutDuration;
+  final Duration? transformDuration;
+  final Duration? transitionDuration;
+  final double? scale;
   int index = 0;
 
   SliderOptions({
@@ -39,7 +39,7 @@ class SliderOptions {
 class SliderContainer extends StatefulWidget {
   SliderContainer({
     this.body,
-    this.slides,
+    required this.slides,
     this.gradient,
     this.options,
     this.image,
@@ -52,11 +52,11 @@ class SliderContainer extends StatefulWidget {
     }
   }
 
-  final Widget Function() body;
+  final Widget Function()? body;
   final List<Slide> slides;
-  final Gradient gradient;
-  final SliderOptions options;
-  final ImageProvider image;
+  final Gradient? gradient;
+  final SliderOptions? options;
+  final ImageProvider? image;
 
   @override
   _SliderContainerState createState() => _SliderContainerState(body: this.body, gradient: this.gradient, slides: this.slides);
@@ -64,7 +64,7 @@ class SliderContainer extends StatefulWidget {
 
 class _Slide extends StatefulWidget {
   final Slide definition;
-  final bool visible;
+  final bool? visible;
 
   _Slide(this.definition, {this.visible});
 
@@ -75,13 +75,13 @@ class _Slide extends StatefulWidget {
 class _SlideState extends State<_Slide> with TickerProviderStateMixin {
   final Slide definition;
 
-  AnimationController _opacityController;
-  Animation<double> _opacityAnimation;
-  AnimationController _scaleController;
-  Animation<double> _scaleAnimation;
-  AnimationController _positionController;
-  Animation<Offset> _positionAnimation;
-  bool _isVisible = false;
+  late AnimationController _opacityController;
+  late Animation<double> _opacityAnimation;
+  late AnimationController _scaleController;
+  late Animation<double> _scaleAnimation;
+  late AnimationController _positionController;
+  late Animation<Offset> _positionAnimation;
+  bool? _isVisible = false;
 
 
   _SlideState(this.definition);
@@ -197,7 +197,7 @@ class _SlideState extends State<_Slide> with TickerProviderStateMixin {
           child: FadeTransition(
             opacity: _opacityAnimation,
             child: Image(
-              image: this.widget.definition?.image,
+              image: this.widget.definition?.image!,
             ),
           ),
         ),
@@ -207,11 +207,11 @@ class _SlideState extends State<_Slide> with TickerProviderStateMixin {
 }
 
 class _SliderContainerState extends State<SliderContainer> {
-  final Widget Function() body;
-  final Gradient gradient;
+  final Widget Function()? body;
+  final Gradient? gradient;
   final List<Slide> slides;
 
-  _SliderContainerState({this.body, this.gradient, this.slides}) : assert(slides != null);
+  _SliderContainerState({this.body, this.gradient, required this.slides}) : assert(slides != null);
   int _currentIndex = 0;
 
   void _nextSlide() {
@@ -230,7 +230,7 @@ class _SliderContainerState extends State<SliderContainer> {
   @override
   initState() {
     super.initState();
-    Timer.periodic(widget.options.transitionDuration ?? Duration(milliseconds: 2000), (timer) {
+    Timer.periodic(widget.options!.transitionDuration ?? Duration(milliseconds: 2000), (timer) {
       _nextSlide();
     });
   }
@@ -257,14 +257,14 @@ class _SliderContainerState extends State<SliderContainer> {
             : Container(),
         widget.image != null ? Container(
           child: Image(
-            image: widget.image,
+            image: widget.image!,
             fit: BoxFit.fill,
             width: size.width,
             height: size.height,
             alignment: Alignment.topCenter,
           ),
         ) : Container(),
-        body()
+        body!()
       ],
     );
   }

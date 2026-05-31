@@ -4,11 +4,11 @@ import 'package:flutter/material.dart';
 class PlaceholderBlock extends StatelessWidget implements PreferredSizeWidget {
   final double Function() height;
   final Widget Function() body;
-  final bool Function() isVisible;
+  final bool Function()? isVisible;
 
   PlaceholderBlock({
-    @required this.height,
-    @required this.body,
+    required this.height,
+    required this.body,
     this.isVisible,
   });
 

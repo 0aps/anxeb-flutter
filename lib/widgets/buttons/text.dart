@@ -15,28 +15,28 @@ const double _CHIP_SIZE = 14.0;
 const double _MEDIUM_SIZE = 18.0;
 
 class TextButton extends StatefulWidget {
-  final EdgeInsets margin;
-  final EdgeInsets padding;
-  final String caption;
-  final String subtitle;
-  final IconData icon;
-  final bool swapIcon;
-  final List<BoxShadow> shadow;
-  final Color color;
-  final Color iconColor;
-  final Color textColor;
-  final double fontSize;
-  final double radius;
-  final double iconSize;
-  final VoidCallback onPressed;
-  final ButtonType type;
-  final ButtonSize size;
-  final bool enabled;
-  final BorderRadius borderRadius;
-  final bool subtitleUppercase;
-  final double width;
-  final TextStyle textStyle;
-  final bool visible;
+  final EdgeInsets? margin;
+  final EdgeInsets? padding;
+  final String? caption;
+  final String? subtitle;
+  final IconData? icon;
+  final bool? swapIcon;
+  final List<BoxShadow>? shadow;
+  final Color? color;
+  final Color? iconColor;
+  final Color? textColor;
+  final double? fontSize;
+  final double? radius;
+  final double? iconSize;
+  final VoidCallback? onPressed;
+  final ButtonType? type;
+  final ButtonSize? size;
+  final bool? enabled;
+  final BorderRadius? borderRadius;
+  final bool? subtitleUppercase;
+  final double? width;
+  final TextStyle? textStyle;
+  final bool? visible;
 
   const TextButton({
     this.padding,
@@ -66,7 +66,7 @@ class TextButton extends StatefulWidget {
   @override
   _TextButtonState createState() => _TextButtonState();
 
-  static List<Widget> createOptions<V>(BuildContext context, List<DialogButton<V>> options, {V selectedValue, Settings settings}) {
+  static List<Widget> createOptions<V>(BuildContext context, List<DialogButton<V>> options, {V? selectedValue, Settings? settings}) {
     var $settings = settings ?? Settings();
     return options.where(($option) => $option.visible != false).map(($option) {
       return Container(
@@ -75,15 +75,15 @@ class TextButton extends StatefulWidget {
             Expanded(
               child: TextButton(
                 caption: $option.caption,
-                radius: settings.dialogs.buttonRadius,
-                textColor: $option.textColor ?? (selectedValue == $option.value ? $settings.colors.active : null),
-                color: $option.fillColor ?? ($option.value == '*' ? $settings.colors.asterisk : ($option.value == '' ? $settings.colors.danger : (selectedValue == $option.value ? $settings.colors.secudary : $settings.colors.primary))),
+                radius: settings!.dialogs!.buttonRadius,
+                textColor: $option.textColor ?? (selectedValue == $option.value ? $settings.colors!.active : null),
+                color: $option.fillColor ?? ($option.value == '*' ? $settings.colors!.asterisk : ($option.value == '' ? $settings.colors!.danger : (selectedValue == $option.value ? $settings.colors!.secudary : $settings.colors!.primary))),
                 icon: $option.icon,
                 swapIcon: $option.swapIcon,
                 margin: EdgeInsets.symmetric(vertical: 5),
                 onPressed: () {
                   if ($option.onTap != null) {
-                    var tabResult = $option.onTap(context);
+                    var tabResult = $option.onTap!(context);
                     if (tabResult != null) {
                       Navigator.of(context).pop(tabResult);
                     }
@@ -99,35 +99,35 @@ class TextButton extends StatefulWidget {
     }).toList();
   }
 
-  static List<Widget> createMultiOptions<V>(BuildContext context, List<DialogButton<V>> options, {List<V> selectedValues, Function(DialogButton<V>, bool) onChanged}) {
+  static List<Widget> createMultiOptions<V>(BuildContext context, List<DialogButton<V>> options, {List<V>? selectedValues, Function(DialogButton<V>, bool?)? onChanged}) {
     return options.where(($option) => $option.visible != false).map(($option) {
       return CheckboxListTile(
         controlAffinity: ListTileControlAffinity.leading,
         contentPadding: EdgeInsets.only(left: 4, right: 0),
         visualDensity: VisualDensity.standard,
         dense: false,
-        title: Text($option.caption),
+        title: Text($option.caption!),
         value: selectedValues?.contains($option.value) ?? false,
-        onChanged: (newValue) => onChanged($option, newValue),
+        onChanged: (newValue) => onChanged!($option, newValue),
       );
     }).toList();
   }
 
-  static List<Widget> createList(BuildContext context, List<DialogButton> buttons, {Settings settings, double width}) {
+  static List<Widget> createList(BuildContext context, List<DialogButton> buttons, {Settings? settings, double? width}) {
     var $settings = settings ?? Settings();
     return buttons.where(($button) => $button.visible != false).map(($button) {
       var button = TextButton(
         caption: $button.caption,
-        radius: settings.dialogs.buttonRadius,
+        radius: settings!.dialogs!.buttonRadius,
         icon: $button.icon,
         swapIcon: $button.swapIcon,
-        color: $button.fillColor ?? $settings.colors.primary,
+        color: $button.fillColor ?? $settings.colors!.primary,
         textColor: $button.textColor ?? Colors.white,
         width: width,
         margin: EdgeInsets.only(top: 10, left: buttons.first == $button ? 0 : 4, right: buttons.last == $button ? 0 : 4),
         onPressed: () async {
           if ($button.onTap != null) {
-            var tabResult = await $button.onTap(context);
+            var tabResult = await $button.onTap!(context);
             if (tabResult != null) {
               Navigator.of(context).pop(tabResult);
             }
@@ -184,7 +184,7 @@ class _TextButtonState extends State<TextButton> {
       fontSize = widget.fontSize ?? _MEDIUM_SIZE;
     }
 
-    var textStyle = TextStyle(fontSize: fontSize, color: widget.textColor ?? Colors.white, fontWeight: FontWeight.normal);
+    TextStyle? textStyle = TextStyle(fontSize: fontSize, color: widget.textColor ?? Colors.white, fontWeight: FontWeight.normal);
     var subtitleStyle = TextStyle(fontSize: fontSize - 5, color: (widget.textColor ?? Colors.white).withOpacity(0.9), fontWeight: FontWeight.w300);
     var color = widget.color ?? _BASE_COLOR;
     var $shape;
@@ -220,7 +220,7 @@ class _TextButtonState extends State<TextButton> {
                   children: widget.swapIcon == true
                       ? <Widget>[
                           Text(
-                            widget.caption,
+                            widget.caption!,
                             style: textStyle,
                           ),
                           Padding(
@@ -243,13 +243,13 @@ class _TextButtonState extends State<TextButton> {
                           ),
                           Flexible(
                               child: Text(
-                            widget.caption,
+                            widget.caption!,
                             style: textStyle,
                           )),
                         ],
                 )
               : Text(
-                  widget.caption,
+                  widget.caption!,
                   textAlign: TextAlign.center,
                   style: textStyle,
                 ),
@@ -257,7 +257,7 @@ class _TextButtonState extends State<TextButton> {
               ? Container(
                   margin: EdgeInsets.only(top: 2),
                   child: Text(
-                    widget.subtitleUppercase == false ? widget.subtitle : widget.subtitle.toUpperCase(),
+                    widget.subtitleUppercase == false ? widget.subtitle! : widget.subtitle!.toUpperCase(),
                     textAlign: TextAlign.center,
                     style: subtitleStyle,
                   ),

@@ -2,15 +2,15 @@ import 'package:anxeb_flutter/parts/headers/actions.dart';
 import 'package:flutter/material.dart';
 
 class ActionButton with ActionItem {
-  final IconData Function() icon;
-  final String Function() caption;
-  final Color Function() color;
-  final Color Function() fill;
-  final bool Function() isDisabled;
-  final bool Function() isVisible;
-  final VoidCallback onPressed;
-  final Widget Function() child;
-  final BorderRadius Function() borderRadius;
+  final IconData Function()? icon;
+  final String Function()? caption;
+  final Color Function()? color;
+  final Color Function()? fill;
+  final bool Function()? isDisabled;
+  final bool Function()? isVisible;
+  final VoidCallback? onPressed;
+  final Widget Function()? child;
+  final BorderRadius Function()? borderRadius;
 
   ActionButton({
     this.caption,
@@ -32,7 +32,7 @@ class ActionButton with ActionItem {
     return Container(
       child: TextButton(
         style: ButtonStyle(
-          backgroundColor: fill != null ? MaterialStateProperty.all<Color>(fill()) : null,
+          backgroundColor: fill != null ? MaterialStateProperty.all<Color>(fill!()) : null,
           padding: MaterialStateProperty.all<EdgeInsets>(EdgeInsets.symmetric(horizontal: 10)),
           shape: MaterialStateProperty.all<RoundedRectangleBorder>(
             RoundedRectangleBorder(
@@ -46,7 +46,7 @@ class ActionButton with ActionItem {
                 ? Padding(
               padding: const EdgeInsets.only(right: 5.0),
               child: Icon(
-                icon(),
+                icon!(),
                 color: $color,
               ),
             )

@@ -4,17 +4,17 @@ import 'device.dart';
 
 class ScreenFooter {
   final Scope scope;
-  final Widget child;
-  final bool Function() isVisible;
-  final Color color;
-  final double elevation;
-  final double height;
-  final double divisionBorderWidth;
+  final Widget? child;
+  final bool Function()? isVisible;
+  final Color? color;
+  final double? elevation;
+  final double? height;
+  final double? divisionBorderWidth;
   final bool rebuild;
 
 
   ScreenFooter({
-    @required this.scope,
+    required this.scope,
     this.isVisible,
     this.child,
     this.color,
@@ -25,14 +25,14 @@ class ScreenFooter {
   });
 
   @protected
-  Widget content() => child;
+  Widget? content() => child;
 
-  Widget build() {
+  Widget? build() {
     if (this.isVisible?.call() == false) {
       return null;
     }
     return BottomAppBar(
-      color: color ?? scope.application.settings.colors.primary,
+      color: color ?? scope.application!.settings!.colors!.primary,
       notchMargin: 8,
       height: height ?? null,
       elevation: elevation ?? 20,

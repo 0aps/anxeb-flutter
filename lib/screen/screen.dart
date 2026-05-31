@@ -30,10 +30,10 @@ enum ScreenTransitionType {
 
 class ScreenWidget<A extends Application> extends StatefulWidget implements IView {
   final String name;
-  final String title;
-  final A application;
-  final bool root;
-  final Key key;
+  final String? title;
+  final A? application;
+  final bool? root;
+  final Key? key;
 
   ScreenWidget(
     this.name, {
@@ -49,44 +49,44 @@ class ScreenWidget<A extends Application> extends StatefulWidget implements IVie
 }
 
 abstract class ScreenState<T extends ScreenWidget> extends State<T> {
-  String name;
-  ScreenScope scope;
+  String? name;
+  ScreenScope? scope;
 
   Future<bool> dismiss();
 
   Future<bool> submit([value]);
 
-  Future<bool> pop({dynamic result, bool force});
+  Future<bool> pop({dynamic result, bool? force});
 
-  GlobalKey<ScaffoldState> get scaffold;
+  GlobalKey<ScaffoldState>? get scaffold;
 }
 
-class ScreenView<T extends ScreenWidget, A extends Application> extends ScreenState<T> with AfterInitMixin<T> {
-  GlobalKey<ScaffoldState> _scaffold;
-  ScreenActionLocator _locator;
-  ScreenScope _scope;
-  ScreenScope _parent;
-  A _application;
-  ScreenPanel _panel;
-  ScreenRefresher _refresher;
-  ScreenHeader _header;
-  ScreenFooter _footer;
-  ScreenAction _action;
-  ScreenTabs _tabs;
-  _ScreenParts _parts;
-  bool _initialized;
-  bool _initializing;
-  bool _postinitialized;
+class ScreenView<T extends ScreenWidget, A extends Application?> extends ScreenState<T> with AfterInitMixin<T> {
+  GlobalKey<ScaffoldState>? _scaffold;
+  ScreenActionLocator? _locator;
+  ScreenScope? _scope;
+  ScreenScope? _parent;
+  A? _application;
+  ScreenPanel? _panel;
+  ScreenRefresher? _refresher;
+  ScreenHeader? _header;
+  ScreenFooter? _footer;
+  ScreenAction? _action;
+  ScreenTabs? _tabs;
+  _ScreenParts? _parts;
+  bool? _initialized;
+  bool? _initializing;
+  bool? _postinitialized;
   dynamic value;
 
   @protected
-  bool resizeToAvoidBottomInset;
+  bool? resizeToAvoidBottomInset;
 
   ScreenView() {
     _scaffold = GlobalKey<ScaffoldState>();
   }
 
-  void rasterize([VoidCallback fn]) {
+  void rasterize([VoidCallback? fn]) {
     if (!mounted) {
       fn?.call();
     } else {
@@ -108,8 +108,8 @@ class ScreenView<T extends ScreenWidget, A extends Application> extends ScreenSt
   }
 
   Future _init() async {
-    _application = arguments?.application;
-    _parent = arguments?.scope;
+    _application = arguments?.application as A?;
+    _parent = arguments?.scope as ScreenScope?;
     _scope = ScreenScope(context, this);
     _header = header();
     _refresher = refresher();
@@ -117,9 +117,9 @@ class ScreenView<T extends ScreenWidget, A extends Application> extends ScreenSt
     _action = action();
     _tabs = tabs();
     _footer = footer();
-    await _scope.setup();
+    await _scope!.setup();
     setup();
-    _scope.window.overlay.apply();
+    _scope!.window!.overlay!.apply();
   }
 
   @override
@@ -136,7 +136,7 @@ class ScreenView<T extends ScreenWidget, A extends Application> extends ScreenSt
   @override
   Widget build(BuildContext context) {
     _checkParts();
-    _locator = _locator ?? _action?.locator ?? ScreenActionLocator();
+    _locator = _locator ?? _action?.locator as ScreenActionLocator? ?? ScreenActionLocator();
 
     prebuild();
     var $drawer = drawer();
@@ -144,24 +144,24 @@ class ScreenView<T extends ScreenWidget, A extends Application> extends ScreenSt
     var scaffoldContent = Scaffold(
       key: _scaffold,
       appBar: _header?.build(),
-      drawer: $drawer == true ? application.drawer(scope) : ($drawer is Drawer || $drawer is ScreenNavigator ? $drawer : null),
+      drawer: $drawer == true ? application!.drawer(scope) : ($drawer is Drawer || $drawer is ScreenNavigator ? $drawer : null),
       resizeToAvoidBottomInset: resizeToAvoidBottomInset ?? true,
       floatingActionButton: _action?.build(),
       floatingActionButtonLocation: _locator,
       bottomNavigationBar: _footer?.build(),
-      backgroundColor: _scope.window.overlay.background ?? _scope.application.settings.colors.background,
-      extendBody: _scope.window.overlay.extendBody,
-      extendBodyBehindAppBar: _scope.window.overlay.extendBodyBehindAppBar,
+      backgroundColor: _scope!.window!.overlay!.background ?? _scope!.application!.settings!.colors!.background,
+      extendBody: _scope!.window!.overlay!.extendBody,
+      extendBodyBehindAppBar: _scope!.window!.overlay!.extendBodyBehindAppBar,
       body: WillPopScope(
         onWillPop: () async {
-          if (_scope.isBusy) {
+          if (_scope!.isBusy) {
             return false;
           } else {
-            if (_scope.alerts.isAny) {
-              await _scope.alerts.dispose();
+            if (_scope!.alerts!.isAny) {
+              await _scope!.alerts!.dispose();
               return false;
-            } else if (scaffold != null && scaffold.currentState != null && scaffold.currentState.isDrawerOpen) {
-              scaffold.currentState.openEndDrawer();
+            } else if (scaffold != null && scaffold!.currentState != null && scaffold!.currentState!.isDrawerOpen) {
+              scaffold!.currentState!.openEndDrawer();
               return false;
             } else if (_header is SearchHeader && (_header as SearchHeader).isActive) {
               (_header as SearchHeader).end();
@@ -176,11 +176,11 @@ class ScreenView<T extends ScreenWidget, A extends Application> extends ScreenSt
         },
         child: Container(
           child: LayoutBuilder(builder: (BuildContext context, BoxConstraints viewportConstraints) {
-            _scope.window.update(constraints: viewportConstraints);
+            _scope!.window!.update(constraints: viewportConstraints);
             return GestureDetector(
               onTap: () {
-                _scope.unfocus();
-                _scope.alerts.dispose();
+                _scope!.unfocus();
+                _scope!.alerts!.dispose();
               },
               child: _initializeContent(),
             );
@@ -190,7 +190,7 @@ class ScreenView<T extends ScreenWidget, A extends Application> extends ScreenSt
     );
 
     if (_tabs != null) {
-      return _tabs.setup(scaffoldContent);
+      return _tabs!.setup(scaffoldContent);
     } else {
       return scaffoldContent;
     }
@@ -209,26 +209,26 @@ class ScreenView<T extends ScreenWidget, A extends Application> extends ScreenSt
   Widget content() => Container();
 
   @protected
-  ScreenHeader header() => null;
+  ScreenHeader? header() => null;
 
   @protected
-  ScreenRefresher refresher() => null;
+  ScreenRefresher? refresher() => null;
 
   @protected
-  ScreenPanel panel() => null;
+  ScreenPanel? panel() => null;
 
   @protected
-  ScreenTabs tabs() => null;
+  ScreenTabs? tabs() => null;
 
   @protected
-  ScreenAction action() => null;
+  ScreenAction? action() => null;
 
   @protected
-  ScreenFooter footer() => null;
+  ScreenFooter? footer() => null;
 
   @protected
   Future<bool> beforePop() async {
-    if (scope.isBusy) {
+    if (scope!.isBusy) {
       return false;
     } else {
       return true;
@@ -245,9 +245,9 @@ class ScreenView<T extends ScreenWidget, A extends Application> extends ScreenSt
 
   Future<bool> submit([value]) async => await pop(result: value, force: true);
 
-  Future<bool> pop({dynamic result, bool force}) async {
-    scope.idle();
-    await scope.alerts.dispose(quick: true);
+  Future<bool> pop({dynamic result, bool? force}) async {
+    scope!.idle();
+    await scope!.alerts!.dispose(quick: true);
 
     if (force == true) {
       await _beginPop(result);
@@ -264,13 +264,13 @@ class ScreenView<T extends ScreenWidget, A extends Application> extends ScreenSt
     return false;
   }
 
-  Future<T> push<T>(ScreenWidget screen, {ScreenTransitionType transition, int delay, ScreenPushAction action}) async {
-    scope.idle();
-    await scope.alerts.dispose(quick: true);
+  Future<T?> push<T>(ScreenWidget screen, {ScreenTransitionType? transition, int? delay, ScreenPushAction? action}) async {
+    scope!.idle();
+    await scope!.alerts!.dispose(quick: true);
 
     var settings = RouteSettings(
       name: screen.name,
-      arguments: _PushedScreenArguments<A>(
+      arguments: _PushedScreenArguments<A?>(
         application: application,
         scope: _scope,
       ),
@@ -331,19 +331,19 @@ class ScreenView<T extends ScreenWidget, A extends Application> extends ScreenSt
 
     var result;
     if (action == ScreenPushAction.replace) {
-      result = await Navigator.of(_scope.context).pushReplacement($route);
+      result = await Navigator.of(_scope!.context!).pushReplacement($route);
     } else {
-      result = await Navigator.of(_scope.context).push($route);
+      result = await Navigator.of(_scope!.context!).push($route);
     }
 
-    await _scope.setup();
+    await _scope!.setup();
     if (mounted) {
       setup();
-      _scope.window.overlay.apply();
+      _scope!.window!.overlay!.apply();
       Future.delayed(Duration(milliseconds: 150), rasterize);
       Future.delayed(Duration(milliseconds: 250), rasterize);
     }
-    return result as T;
+    return result as T?;
   }
 
   void _checkParts() {
@@ -367,11 +367,11 @@ class ScreenView<T extends ScreenWidget, A extends Application> extends ScreenSt
   Widget _initializeContent() {
     var contentResult;
     if (_tabs != null) {
-      contentResult = _tabs.build(_initialized);
+      contentResult = _tabs!.build(_initialized);
     } else {
       var $content = (_initialized == true ? content() : null) ?? Container();
-      $content = _refresher != null ? _refresher.wrap($content) : $content;
-      $content = _panel != null ? _panel.wrap($content) : $content;
+      $content = _refresher != null ? _refresher!.wrap($content) : $content;
+      $content = _panel != null ? _panel!.wrap($content) : $content;
       contentResult = $content;
     }
 
@@ -394,25 +394,25 @@ class ScreenView<T extends ScreenWidget, A extends Application> extends ScreenSt
   }
 
   Future _beginPop(result) async {
-    if (scaffold != null && scaffold.currentState != null && scaffold.currentState.isDrawerOpen) {
-      scaffold.currentState.openEndDrawer();
+    if (scaffold != null && scaffold!.currentState != null && scaffold!.currentState!.isDrawerOpen) {
+      scaffold!.currentState!.openEndDrawer();
     }
     value = result ?? value;
     await closing();
     if (widget.root != true) {
-      Navigator.of(_scope.context).pop(value);
+      Navigator.of(_scope!.context!).pop(value);
     }
     await closed();
   }
 
-  Future process(Future Function() func, {String busyLabel}) async {
-    await scope.busy(text: busyLabel ?? translate('anxeb.common.loading'));
+  Future process(Future Function() func, {String? busyLabel}) async {
+    await scope!.busy(text: busyLabel ?? translate('anxeb.common.loading'));
     try {
       await func();
     } catch (err) {
-      scope.alerts.error(err).show();
+      scope!.alerts!.error(err).show();
     } finally {
-      await scope.idle();
+      await scope!.idle();
     }
   }
 
@@ -422,38 +422,38 @@ class ScreenView<T extends ScreenWidget, A extends Application> extends ScreenSt
 
   String get name => widget.name;
 
-  ScreenScope get scope => _scope;
+  ScreenScope? get scope => _scope;
 
-  ScreenScope get parent => _parent;
+  ScreenScope? get parent => _parent;
 
-  Window get window => _scope.window;
+  Window? get window => _scope!.window;
 
-  A get application => (_application ?? widget.application) as A;
+  A? get application => (_application ?? widget.application) as A?;
 
-  Settings get settings => application?.settings;
+  Settings? get settings => application?.settings;
 
-  GlobalKey<ScaffoldState> get scaffold => _scaffold;
+  GlobalKey<ScaffoldState>? get scaffold => _scaffold;
 
-  String get title => widget?.title;
+  String? get title => widget?.title;
 
   bool get isFooter => _footer != null;
 
   bool get isHeader => _header != null;
 
-  ScreenActionLocator get locator => _locator;
+  ScreenActionLocator? get locator => _locator;
 
-  _PushedScreenArguments get arguments => ModalRoute.of(context).settings?.arguments;
+  _PushedScreenArguments? get arguments => ModalRoute.of(context)!.settings.arguments as _PushedScreenArguments<Application>?;
 
-  _ScreenParts get parts => _parts;
+  _ScreenParts? get parts => _parts;
 }
 
 class _ScreenParts {
-  final ScreenHeader header;
-  final ScreenRefresher refresher;
-  final ScreenPanel panel;
-  final ScreenAction action;
-  final ScreenFooter footer;
-  final ScreenTabs tabs;
+  final ScreenHeader? header;
+  final ScreenRefresher? refresher;
+  final ScreenPanel? panel;
+  final ScreenAction? action;
+  final ScreenFooter? footer;
+  final ScreenTabs? tabs;
 
   _ScreenParts({
     this.header,
@@ -465,12 +465,12 @@ class _ScreenParts {
   });
 }
 
-class _PushedScreenArguments<A extends Application> {
+class _PushedScreenArguments<A extends Application?> {
   final A application;
-  final Scope scope;
+  final Scope? scope;
 
   _PushedScreenArguments({
-    @required this.application,
-    @required this.scope,
+    required this.application,
+    required this.scope,
   });
 }

@@ -5,7 +5,7 @@ import 'package:flutter/material.dart';
 import 'scope.dart';
 
 class ScopeSheet {
-  final Scope scope;
+  final Scope? scope;
 
   ScopeSheet(this.scope);
 
@@ -16,7 +16,7 @@ class ScopeSheet {
 
   Future show() async {
     return showModalBottomSheet<void>(
-      context: scope.context,
+      context: scope!.context!,
       elevation: elevation,
       barrierColor: barrierColor,
       backgroundColor: Colors.transparent,
@@ -35,17 +35,17 @@ class ScopeSheet {
 }
 
 class ScopeSheets {
-  Scope _scope;
+  Scope? _scope;
 
   ScopeSheets(Scope scope) {
     _scope = scope;
   }
 
-  TipSheet success(String title, {String message, Widget body}) {
+  TipSheet success(String title, {String? message, Widget? body}) {
     return TipSheet(
       _scope,
       title: title,
-      fill: _scope.application.settings.colors.success,
+      fill: _scope!.application!.settings!.colors!.success,
       foreground: Colors.white,
       message: message,
       body: body,
@@ -53,11 +53,11 @@ class ScopeSheets {
     );
   }
 
-  TipSheet information(String title, {String message, Widget body}) {
+  TipSheet information(String title, {String? message, Widget? body}) {
     return TipSheet(
       _scope,
       title: title,
-      fill: _scope.application.settings.colors.info,
+      fill: _scope!.application!.settings!.colors!.info,
       foreground: Colors.white,
       message: message,
       body: body,
@@ -65,22 +65,22 @@ class ScopeSheets {
     );
   }
 
-  TipSheet tip(String title, {String message, Widget body}) {
+  TipSheet tip(String title, {String? message, Widget? body}) {
     return TipSheet(
       _scope,
       title: title,
-      fill: _scope.application.settings.colors.tip,
+      fill: _scope!.application!.settings!.colors!.tip,
       message: message,
       body: body,
       icon: Ionicons.bulb,
     );
   }
 
-  TipSheet warning(String title, {String message, Widget body}) {
+  TipSheet warning(String title, {String? message, Widget? body}) {
     return TipSheet(
       _scope,
       title: title,
-      fill: _scope.application.settings.colors.danger,
+      fill: _scope!.application!.settings!.colors!.danger,
       foreground: Colors.white,
       message: message,
       body: body,
@@ -88,7 +88,7 @@ class ScopeSheets {
     );
   }
 
-  TipSheet neutral(String title, {String message, Widget body}) {
+  TipSheet neutral(String title, {String? message, Widget? body}) {
     return TipSheet(
       _scope,
       title: title,
@@ -99,11 +99,11 @@ class ScopeSheets {
     );
   }
 
-  TipSheet flat(String title, {String message, Widget body, IconData icon}) {
+  TipSheet flat(String title, {String? message, Widget? body, IconData? icon}) {
     return TipSheet(
       _scope,
       title: title,
-      fill: _scope.application.settings.colors.navigation,
+      fill: _scope!.application!.settings!.colors!.navigation,
       message: message,
       body: body,
       flat: true,
@@ -112,7 +112,7 @@ class ScopeSheets {
     );
   }
 
-  NotificationSheet notification({String title, String message, String imageUrl, Widget body, IconData icon, List<NotificationSheetAction> actions, VoidCallback onDelete, DateTime date}) {
+  NotificationSheet notification({required String title, String? message, String? imageUrl, Widget? body, IconData? icon, List<NotificationSheetAction>? actions, VoidCallback? onDelete, DateTime? date}) {
     return NotificationSheet(
       _scope,
       title: title,

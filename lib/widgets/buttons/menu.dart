@@ -5,18 +5,18 @@ import '../blocks/menu.dart';
 
 class MenuButton extends StatelessWidget {
   final PageScope scope;
-  final String caption;
-  final IconData icon;
-  final bool visible;
-  final bool enabled;
-  final Color color;
-  final Color fill;
-  final GestureTapCallback onTap;
-  final EdgeInsets margin;
-  final ContextMenu contextMenu;
+  final String? caption;
+  final IconData? icon;
+  final bool? visible;
+  final bool? enabled;
+  final Color? color;
+  final Color? fill;
+  final GestureTapCallback? onTap;
+  final EdgeInsets? margin;
+  final ContextMenu? contextMenu;
 
   MenuButton({
-    @required this.scope,
+    required this.scope,
     this.caption,
     this.icon,
     this.visible,
@@ -41,16 +41,16 @@ class MenuButton extends StatelessWidget {
           icon != null
               ? Container(
                   margin: EdgeInsets.only(right: 4),
-                  child: Icon(icon, color: color ?? scope.application.settings.colors.primary),
+                  child: Icon(icon, color: color ?? scope.application.settings!.colors!.primary),
                 )
               : Container(),
           Text(
-            caption,
+            caption!,
             style: TextStyle(
               fontSize: 15,
               letterSpacing: 0.15,
               fontWeight: FontWeight.w300,
-              color: color ?? scope.application.settings.colors.primary,
+              color: color ?? scope.application.settings!.colors!.primary,
             ),
           ),
         ],
@@ -68,15 +68,15 @@ class MenuButton extends StatelessWidget {
       return Container(
         margin: margin,
         child: ClipRRect(
-          borderRadius: BorderRadius.all(Radius.circular(scope.application.settings.dialogs.buttonRadius)),
+          borderRadius: BorderRadius.all(Radius.circular(scope.application.settings!.dialogs!.buttonRadius!)),
           child: Material(
             color: fill ?? Colors.transparent,
-            borderRadius: BorderRadius.all(Radius.circular(scope.application.settings.dialogs.buttonRadius)),
+            borderRadius: BorderRadius.all(Radius.circular(scope.application.settings!.dialogs!.buttonRadius!)),
             child: ContextMenuBlock(
               scope: scope,
-              offset: contextMenu.offset,
+              offset: contextMenu!.offset,
               child: button,
-              items: contextMenu.items,
+              items: contextMenu!.items,
             ),
           ),
         ),
@@ -87,11 +87,11 @@ class MenuButton extends StatelessWidget {
       margin: margin,
       child: Material(
         color: fill ?? Colors.transparent,
-        borderRadius: BorderRadius.all(Radius.circular(scope.application.settings.dialogs.buttonRadius)),
+        borderRadius: BorderRadius.all(Radius.circular(scope.application.settings!.dialogs!.buttonRadius!)),
         child: InkWell(
           onTap: enabled == false ? null : onTap,
           enableFeedback: enabled != false,
-          borderRadius: BorderRadius.all(Radius.circular(scope.application.settings.dialogs.buttonRadius)),
+          borderRadius: BorderRadius.all(Radius.circular(scope.application.settings!.dialogs!.buttonRadius!)),
           child: button,
         ),
       ),
@@ -100,23 +100,23 @@ class MenuButton extends StatelessWidget {
 }
 
 class MenuSearchButton extends StatefulWidget {
-  final double width;
-  final Color textColor;
-  final double buttonRadius;
-  final EdgeInsets margin;
-  final String hintText;
-  final Color hintTextColor;
-  final TextStyle inputTextStyle;
+  final double? width;
+  final Color? textColor;
+  final double? buttonRadius;
+  final EdgeInsets? margin;
+  final String? hintText;
+  final Color? hintTextColor;
+  final TextStyle? inputTextStyle;
   final TextInputType textInputType;
-  final List<TextInputFormatter> inputFormatters;
-  final Function onSaved;
-  final Function onChanged;
-  final Function onFieldSubmitted;
-  final Function onEditingComplete;
-  final Function onExpansionComplete;
-  final Function onCollapseComplete;
-  final Function(bool isOpen) onPressButton;
-  final int speed;
+  final List<TextInputFormatter>? inputFormatters;
+  final Function? onSaved;
+  final Function? onChanged;
+  final Function? onFieldSubmitted;
+  final Function? onEditingComplete;
+  final Function? onExpansionComplete;
+  final Function? onCollapseComplete;
+  final Function(bool isOpen)? onPressButton;
+  final int? speed;
 
   const MenuSearchButton({
     this.width,
@@ -136,7 +136,7 @@ class MenuSearchButton extends StatefulWidget {
     this.onCollapseComplete,
     this.onPressButton,
     this.speed,
-    Key key,
+    Key? key,
   }) : super(key: key);
 
   @override
@@ -144,9 +144,9 @@ class MenuSearchButton extends StatefulWidget {
 }
 
 class _MenuSearchButtonState extends State<MenuSearchButton> with SingleTickerProviderStateMixin {
-  TextEditingController _textEditingController;
-  AnimationController _animationController;
-  FocusNode _focusNode;
+  TextEditingController? _textEditingController;
+  late AnimationController _animationController;
+  FocusNode? _focusNode;
   bool _animating = false;
   bool _active = false;
 
@@ -165,9 +165,9 @@ class _MenuSearchButtonState extends State<MenuSearchButton> with SingleTickerPr
   void initState() {
     super.initState();
     _focusNode = FocusNode();
-    _focusNode.addListener(() {
+    _focusNode!.addListener(() {
       if (mounted == true && _active == true) {
-        if (!_focusNode.hasFocus) {
+        if (!_focusNode!.hasFocus) {
           setState(() {
             _toogle(state: false);
           });
@@ -185,7 +185,7 @@ class _MenuSearchButtonState extends State<MenuSearchButton> with SingleTickerPr
   @override
   void dispose() {
     _animationController.dispose();
-    _textEditingController.dispose();
+    _textEditingController!.dispose();
     super.dispose();
   }
 
@@ -204,7 +204,7 @@ class _MenuSearchButtonState extends State<MenuSearchButton> with SingleTickerPr
                 onTap: _active ? null : () => _toogle(state: true),
                 enableFeedback: false,
                 focusColor: Colors.transparent,
-                borderRadius: BorderRadius.all(Radius.circular(widget.buttonRadius)),
+                borderRadius: BorderRadius.all(Radius.circular(widget.buttonRadius!)),
                 child: Container(
                   padding: EdgeInsets.only(left: 6, right: 12, top: 6, bottom: 6),
                   child: Row(
@@ -266,7 +266,7 @@ class _MenuSearchButtonState extends State<MenuSearchButton> with SingleTickerPr
                   child: InkWell(
                     enableFeedback: false,
                     focusColor: Colors.transparent,
-                    borderRadius: BorderRadius.all(Radius.circular(widget.buttonRadius)),
+                    borderRadius: BorderRadius.all(Radius.circular(widget.buttonRadius!)),
                     onTap: () {
                       _toogle(state: false);
                     },
@@ -311,7 +311,7 @@ class _MenuSearchButtonState extends State<MenuSearchButton> with SingleTickerPr
     );
   }
 
-  void _toogle({bool state}) {
+  void _toogle({bool? state}) {
     if (state != null) {
       _active = !state;
     }
@@ -320,7 +320,7 @@ class _MenuSearchButtonState extends State<MenuSearchButton> with SingleTickerPr
     setState(
       () {
         if (!_active) {
-          _textEditingController.clear();
+          _textEditingController!.clear();
           _active = true;
           setState(() {
             FocusScope.of(context).requestFocus(_focusNode);
@@ -360,8 +360,8 @@ class _MenuSearchButtonState extends State<MenuSearchButton> with SingleTickerPr
         });
 
         FocusScope.of(this.context).requestFocus(_focusNode);
-        _textEditingController.selection = TextSelection(baseOffset: 0, extentOffset: _textEditingController.text.length);
-        widget.onFieldSubmitted?.call(_textEditingController.text);
+        _textEditingController!.selection = TextSelection(baseOffset: 0, extentOffset: _textEditingController!.text.length);
+        widget.onFieldSubmitted?.call(_textEditingController!.text);
       },
       onEditingComplete: () {
         _unFocusKeyboard();

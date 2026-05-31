@@ -4,14 +4,14 @@ import 'package:anxeb_flutter/anxeb.dart' as Anxeb;
 import 'package:flutter/material.dart';
 
 class ListStatsBlock extends StatelessWidget {
-  final Anxeb.Scope scope;
-  final String text;
-  final Color color;
-  final IconData icon;
-  final EdgeInsets iconPadding;
-  final bool visible;
-  final double scale;
-  final double fontSize;
+  final Anxeb.Scope? scope;
+  final String? text;
+  final Color? color;
+  final IconData? icon;
+  final EdgeInsets? iconPadding;
+  final bool? visible;
+  final double? scale;
+  final double? fontSize;
 
   ListStatsBlock({
     this.scope,
@@ -43,7 +43,7 @@ class ListStatsBlock extends StatelessWidget {
             ),
           ),
           Text(
-            text,
+            text!,
             style: TextStyle(
               fontSize: fontSize ?? 12,
               color: color,
@@ -54,5 +54,5 @@ class ListStatsBlock extends StatelessWidget {
     );
   }
 
-  Settings get settings => scope.application.settings;
+  Settings? get settings => scope!.application!.settings;
 }

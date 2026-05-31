@@ -14,14 +14,14 @@ import '../middleware/device.dart';
 import 'preview.dart';
 
 class CameraHelper extends ScreenWidget {
-  final String title;
-  final bool allowMainCamera;
-  final Image frameImage;
-  final bool initFaceCamera;
-  final bool fullImage;
-  final bool flash;
-  final ResolutionPreset resolution;
-  final String fileName;
+  final String? title;
+  final bool? allowMainCamera;
+  final Image? frameImage;
+  final bool? initFaceCamera;
+  final bool? fullImage;
+  final bool? flash;
+  final ResolutionPreset? resolution;
+  final String? fileName;
 
   CameraHelper({
     this.title,
@@ -39,10 +39,10 @@ class CameraHelper extends ScreenWidget {
 }
 
 class _CameraHelperState extends ScreenView<CameraHelper, Application> {
-  CameraController _camera;
-  CameraDescription _mainCamera;
-  CameraDescription _faceCamera;
-  Future<void> _initializeControllerFuture;
+  CameraController? _camera;
+  CameraDescription? _mainCamera;
+  CameraDescription? _faceCamera;
+  Future<void>? _initializeControllerFuture;
   bool _diabled = false;
   bool _initilized = false;
 
@@ -63,15 +63,15 @@ class _CameraHelperState extends ScreenView<CameraHelper, Application> {
   @override
   void dispose() {
     _camera?.dispose();
-    window.overlay.extendBodyFullScreen = false;
-    window.overlay.apply();
+    window!.overlay!.extendBodyFullScreen = false;
+    window!.overlay!.apply();
     super.dispose();
   }
 
   @override
   void setup() {
-    window.overlay.brightness = Brightness.dark;
-    window.overlay.extendBodyFullScreen = true;
+    window!.overlay!.brightness = Brightness.dark;
+    window!.overlay!.extendBodyFullScreen = true;
   }
 
   void _submit(File result) {
@@ -82,7 +82,7 @@ class _CameraHelperState extends ScreenView<CameraHelper, Application> {
     //print(text);
   }
 
-  void _takePicture({bool preview, bool canRemove}) async {
+  void _takePicture({bool? preview, bool? canRemove}) async {
     if (_noCamera || _diabled == true) {
       return;
     }
@@ -98,7 +98,7 @@ class _CameraHelperState extends ScreenView<CameraHelper, Application> {
       final path = join((await getTemporaryDirectory()).path, '${widget.fileName ?? DateTime.now()}.jpg');
 
       _debug('TAKING PICTURE...');
-      var xfile = await _camera.takePicture();
+      var xfile = await _camera!.takePicture();
       xfile.saveTo(path);
 
       _debug('NORMALIZING...');
@@ -188,14 +188,14 @@ class _CameraHelperState extends ScreenView<CameraHelper, Application> {
           _submit($finalFile);
         }
       } else {
-        await scope.idle();
+        await scope!.idle();
         setState(() {
           _diabled = false;
         });
         _submit($finalFile);
       }
     } catch (err) {
-      await scope.dialogs.error(err).show();
+      await scope!.dialogs!.error(err).show();
       setState(() {
         _diabled = false;
       });
@@ -204,7 +204,7 @@ class _CameraHelperState extends ScreenView<CameraHelper, Application> {
 
   void _swapCameras() {
     if (_faceCamera != null && !_noCamera) {
-      if (_camera.description == _mainCamera) {
+      if (_camera!.description == _mainCamera) {
         _initCamera(_faceCamera);
       } else {
         _initCamera(_mainCamera);
@@ -212,15 +212,15 @@ class _CameraHelperState extends ScreenView<CameraHelper, Application> {
     }
   }
 
-  void _initCamera(CameraDescription camera) {
+  void _initCamera(CameraDescription? camera) {
     if (camera != null) {
       _camera = CameraController(
         camera,
         widget.resolution ?? ResolutionPreset.high,
         enableAudio: false,
       );
-      _initializeControllerFuture = _camera.initialize();
-      _initializeControllerFuture.then((value) {
+      _initializeControllerFuture = _camera!.initialize();
+      _initializeControllerFuture!.then((value) {
         setState(() {});
       });
     }
@@ -242,7 +242,7 @@ class _CameraHelperState extends ScreenView<CameraHelper, Application> {
       future: _initializeControllerFuture,
       builder: (context, snapshot) {
         if (snapshot.connectionState == ConnectionState.done) {
-          if (!_camera.value.isInitialized) {
+          if (!_camera!.value.isInitialized) {
             return EmptyBlock(
               scope: scope,
               message: translate('anxeb.helpers.camera.empty_block.no_camera'), //TR 'Sin Cámara',
@@ -259,11 +259,11 @@ class _CameraHelperState extends ScreenView<CameraHelper, Application> {
 
           if (widget.fullImage == true) {
             return Container(
-              color: scope.application.settings.colors.navigation,
+              color: scope!.application!.settings!.colors!.navigation,
               child: Center(
                 child: AspectRatio(
-                  aspectRatio: 1 / _camera.value.aspectRatio,
-                  child: CameraPreview(_camera),
+                  aspectRatio: 1 / _camera!.value.aspectRatio,
+                  child: CameraPreview(_camera!),
                 ),
               ),
             );
@@ -271,7 +271,7 @@ class _CameraHelperState extends ScreenView<CameraHelper, Application> {
           return Stack(
             children: <Widget>[
               Container(
-                width: window.size.width,
+                width: window!.size.width,
                 child: ClipRect(
                   child: OverflowBox(
                     alignment: Alignment.topCenter,
@@ -279,10 +279,10 @@ class _CameraHelperState extends ScreenView<CameraHelper, Application> {
                       alignment: Alignment.topCenter,
                       fit: BoxFit.fitWidth,
                       child: Container(
-                        width: window.size.width,
-                        height: window.size.width * _camera.value.aspectRatio,
+                        width: window!.size.width,
+                        height: window!.size.width * _camera!.value.aspectRatio,
                         child: CameraPreview(
-                          _camera,
+                          _camera!,
                         ),
                       ),
                     ),
@@ -290,7 +290,7 @@ class _CameraHelperState extends ScreenView<CameraHelper, Application> {
                 ),
               ),
               Container(
-                width: window.size.width,
+                width: window!.size.width,
                 padding: EdgeInsets.only(top: 0),
                 child: widget.frameImage ??
                     Image.asset(
@@ -313,7 +313,7 @@ class _CameraHelperState extends ScreenView<CameraHelper, Application> {
     return ScreenAction(
       scope: scope,
       icon: () => Icons.camera_alt,
-      color: () => scope.application.settings.colors.secudary,
+      color: () => scope!.application!.settings!.colors!.secudary,
       onPressed: () => {
         _takePicture(
           preview: widget.fullImage == true,
@@ -322,19 +322,19 @@ class _CameraHelperState extends ScreenView<CameraHelper, Application> {
       },
       alternates: [
         AltAction(
-          color: () => scope.application.settings.colors.secudary,
+          color: () => scope!.application!.settings!.colors!.secudary,
           icon: () => (Device.isAndroid ? Icons.arrow_back : Icons.chevron_left),
           onPressed: () => dismiss(),
         ),
         AltAction(
-          color: () => scope.application.settings.colors.secudary,
+          color: () => scope!.application!.settings!.colors!.secudary,
           icon: () => _mainCameraActive ? Icons.camera_rear : Icons.camera_front,
           onPressed: _swapCameras,
           isDisabled: () => _noCamera,
           isVisible: () => _mainCameraAvailable == true,
         ),
         AltAction(
-          color: () => scope.application.settings.colors.secudary,
+          color: () => scope!.application!.settings!.colors!.secudary,
           icon: () => Icons.image,
           onPressed: () => _takePicture(preview: true),
           isVisible: () => widget.fullImage != true,
@@ -345,7 +345,7 @@ class _CameraHelperState extends ScreenView<CameraHelper, Application> {
     );
   }
 
-  bool get _noCamera => _camera == null || _camera.value == null || _camera.value.isInitialized != true;
+  bool get _noCamera => _camera == null || _camera!.value == null || _camera!.value.isInitialized != true;
 
   bool get _mainCameraAvailable => _mainCamera != null && widget.allowMainCamera == true;
 

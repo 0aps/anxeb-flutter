@@ -4,35 +4,35 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
 class DateInputField extends FieldWidget<DateTime> {
-  final String displayFormat;
-  final String Function(DateTime value) displayText;
-  final dynamic Function(DateTime value) dataValue;
-  final String locale;
-  final bool pickTime;
+  final String? displayFormat;
+  final String Function(DateTime? value)? displayText;
+  final dynamic Function(DateTime? value)? dataValue;
+  final String? locale;
+  final bool? pickTime;
 
   DateInputField({
-    @required Scope scope,
-    Key key,
-    @required String name,
-    String group,
-    String label,
-    IconData icon,
-    EdgeInsets margin,
-    EdgeInsets padding,
-    bool readonly,
-    bool visible,
-    ValueChanged<DateTime> onSubmitted,
-    ValueChanged<DateTime> onApplied,
-    ValueChanged<DateTime> onChanged,
-    GestureTapCallback onTab,
-    GestureTapCallback onBlur,
-    GestureTapCallback onFocus,
-    FormFieldValidator<DateTime> validator,
-    DateTime Function(dynamic value) parser,
-    FieldFocusType focusType,
-    Future<DateTime> Function() fetcher,
-    Function(DateTime value) applier,
-    FieldWidgetTheme theme,
+    required Scope scope,
+    Key? key,
+    required String name,
+    String? group,
+    String? label,
+    IconData? icon,
+    EdgeInsets? margin,
+    EdgeInsets? padding,
+    bool? readonly,
+    bool? visible,
+    ValueChanged<DateTime>? onSubmitted,
+    ValueChanged<DateTime>? onApplied,
+    ValueChanged<DateTime>? onChanged,
+    GestureTapCallback? onTab,
+    GestureTapCallback? onBlur,
+    GestureTapCallback? onFocus,
+    FormFieldValidator<DateTime>? validator,
+    DateTime Function(dynamic value)? parser,
+    FieldFocusType? focusType,
+    Future<DateTime> Function()? fetcher,
+    Function(DateTime value)? applier,
+    FieldWidgetTheme? theme,
     this.displayFormat,
     this.displayText,
     this.dataValue,
@@ -70,7 +70,7 @@ class DateInputField extends FieldWidget<DateTime> {
 }
 
 class _DateInputFieldState extends Field<DateTime, DateInputField> {
-  DateFormat _dateFormat;
+  DateFormat? _dateFormat;
 
   @override
   void init() {
@@ -78,11 +78,11 @@ class _DateInputFieldState extends Field<DateTime, DateInputField> {
   }
 
   @override
-  Widget display([String text]) => super.display(value != null && _dateFormat != null ? _dateFormat.format(value) : (widget?.displayText?.call(value) ?? value?.toString()));
+  Widget display([String? text]) => super.display(value != null && _dateFormat != null ? _dateFormat!.format(value!) : (widget?.displayText?.call(value) ?? value?.toString()));
 
   @override
   dynamic data() => widget.dataValue?.call(value) ?? value;
 
   @override
-  Future<DateTime> lookup() async => await widget.scope.dialogs.dateTime(value: value, pickTime: widget.pickTime).show();
+  Future<DateTime> lookup() async => await (widget.scope!.dialogs!.dateTime(value: value, pickTime: widget.pickTime).show() as FutureOr<DateTime>);
 }

@@ -2,7 +2,7 @@ import 'package:anxeb_flutter/anxeb.dart';
 import 'package:flutter_facebook_auth/flutter_facebook_auth.dart' as FB;
 
 class FacebookAuth extends AuthProvider {
-  FB.FacebookAuth _facebook;
+  late FB.FacebookAuth _facebook;
 
   FacebookAuth(Application application) : super(application) {
     _facebook = FB.FacebookAuth.instance;
@@ -14,9 +14,9 @@ class FacebookAuth extends AuthProvider {
   }
 
   @override
-  Future<AuthResultModel> login({bool silent}) async {
+  Future<AuthResultModel?> login({bool? silent}) async {
     try {
-      FB.AccessToken session;
+      FB.AccessToken? session;
 
       if (silent != false && await _facebook.accessToken != null) {
         session = await _facebook.accessToken;

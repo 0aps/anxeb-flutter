@@ -6,7 +6,7 @@ class PropertyBlock extends StatefulWidget {
     this.margin,
     this.padding,
     this.iconMargin,
-    @required this.label,
+    required this.label,
     this.valueScale,
     this.labelScale,
     this.value,
@@ -24,24 +24,24 @@ class PropertyBlock extends StatefulWidget {
     this.cache = true,
   });
 
-  final EdgeInsets margin;
-  final EdgeInsets padding;
-  final EdgeInsets iconMargin;
+  final EdgeInsets? margin;
+  final EdgeInsets? padding;
+  final EdgeInsets? iconMargin;
   final String label;
-  final double valueScale;
-  final double labelScale;
-  final String value;
-  final IconData icon;
-  final bool visible;
-  final double iconScale;
-  final Color iconColor;
-  final Color labelColor;
-  final Color valueColor;
-  final bool showOnNull;
-  final bool isPhone;
-  final bool isEmail;
-  final double iconSize;
-  final GestureTapCallback onTap;
+  final double? valueScale;
+  final double? labelScale;
+  final String? value;
+  final IconData? icon;
+  final bool? visible;
+  final double? iconScale;
+  final Color? iconColor;
+  final Color? labelColor;
+  final Color? valueColor;
+  final bool? showOnNull;
+  final bool? isPhone;
+  final bool? isEmail;
+  final double? iconSize;
+  final GestureTapCallback? onTap;
   final bool cache;
 
   @override
@@ -49,11 +49,11 @@ class PropertyBlock extends StatefulWidget {
 }
 
 class _PropertyBlockState extends State<PropertyBlock> {
-  Widget _valueWidget;
+  Widget? _valueWidget;
 
   @override
   Widget build(BuildContext context) {
-    if (widget.visible == false || ((widget.value == null || widget.value.length == 0) && widget.showOnNull != true)) {
+    if (widget.visible == false || ((widget.value == null || widget.value!.length == 0) && widget.showOnNull != true)) {
       return Container();
     }
 
@@ -104,7 +104,7 @@ class _PropertyBlockState extends State<PropertyBlock> {
                     padding: EdgeInsets.only(top: 3),
                     child: Row(
                       children: <Widget>[
-                        Expanded(child: _valueWidget),
+                        Expanded(child: _valueWidget!),
                       ],
                     ),
                   ),
@@ -124,7 +124,7 @@ class _PropertyBlockState extends State<PropertyBlock> {
 
   Widget _getValueWidget() {
     if (widget.isPhone == true) {
-      var phones = widget.value.replaceAll(' ', '').split(',');
+      var phones = widget.value!.replaceAll(' ', '').split(',');
       if (phones.length > 1) {
         return Column(
           mainAxisSize: MainAxisSize.min,
@@ -153,7 +153,7 @@ class _PropertyBlockState extends State<PropertyBlock> {
         highlightColor: Colors.transparent,
         splashColor: Colors.black12,
         borderRadius: BorderRadius.circular(20),
-        child: _getValueTextWidget(widget.value),
+        child: _getValueTextWidget(widget.value!),
       ),
     );
   }
@@ -173,7 +173,7 @@ class _PropertyBlockState extends State<PropertyBlock> {
     );
   }
 
-  void _launchValueLink(String value) {
+  void _launchValueLink(String? value) {
     if (widget.isPhone == true) {
       Launcher.canLaunchUrl(Uri(scheme: 'tel', path: value)).then((canLaunch) {
         if (canLaunch == true) {
@@ -187,7 +187,7 @@ class _PropertyBlockState extends State<PropertyBlock> {
         }
       });
     } else if (widget.onTap != null) {
-      widget.onTap();
+      widget.onTap!();
     }
   }
 }

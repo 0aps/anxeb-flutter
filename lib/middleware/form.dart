@@ -10,11 +10,11 @@ import 'utils.dart';
 import 'dart:io' as io;
 
 class FieldsForm {
-  Map<String, FieldState> fields;
-  Map<String, GlobalKey<FieldState>> _keys;
+  late Map<String?, FieldState> fields;
+  late Map<String?, GlobalKey<FieldState>> _keys;
   dynamic _initialValues;
-  bool validated;
-  ValueChanged<bool> onValidationChanged;
+  bool? validated;
+  ValueChanged<bool?>? onValidationChanged;
 
   FieldsForm([dynamic initialValues]) {
     fields = Map();
@@ -23,7 +23,7 @@ class FieldsForm {
     _initialValues = initialValues ?? {};
   }
 
-  GlobalKey<FieldState> key(String name) {
+  GlobalKey<FieldState> key(String? name) {
     var $key = _keys[name];
     if ($key == null) {
       $key = GlobalKey<FieldState>();
@@ -34,11 +34,11 @@ class FieldsForm {
 
   void set(String fieldName, dynamic value) {
     if (fields[fieldName] != null) {
-      fields[fieldName].value = value;
+      fields[fieldName]!.value = value;
     }
   }
 
-  dynamic get(String fieldName, {bool raw}) {
+  dynamic get(String fieldName, {bool? raw}) {
     if (raw == true) {
       return fields[fieldName]?.value;
     } else {
@@ -94,7 +94,7 @@ class FieldsForm {
     fields.remove(name);
   }
 
-  void clear([String fieldName]) {
+  void clear([String? fieldName]) {
     if (fieldName != null) {
       var field = fields[fieldName];
       field?.reset();
@@ -105,9 +105,9 @@ class FieldsForm {
     }
   }
 
-  bool focusFrom(int index, {bool onlyEmpty}) {
+  bool focusFrom(int? index, {bool? onlyEmpty}) {
     for (var field in fields.values) {
-      if (field.index == index + 1) {
+      if (field.index == index! + 1) {
         if (onlyEmpty != true || field.isEmpty) {
           field.focus();
           return true;
@@ -118,7 +118,7 @@ class FieldsForm {
     return false;
   }
 
-  bool focus(String name, {bool force, String warning}) {
+  bool focus(String name, {bool? force, String? warning}) {
     var field = fields[name];
 
     if (field != null) {
@@ -156,7 +156,7 @@ class FieldsForm {
     fields[current.widget.name] = current;
   }
 
-  bool validate({bool showMessage, bool autoFocus}) {
+  bool validate({bool? showMessage, bool? autoFocus}) {
     var result = true;
     for (var field in fields.values) {
       if (field.mounted && field.context != null) {
@@ -172,19 +172,19 @@ class FieldsForm {
     if (validated != result) {
       validated = result;
       if (onValidationChanged != null) {
-        onValidationChanged(validated);
+        onValidationChanged!(validated);
       }
     }
     return result;
   }
 
-  bool valid({bool autoFocus, bool showMessage}) {
+  bool valid({bool? autoFocus, bool? showMessage}) {
     return validate(autoFocus: autoFocus, showMessage: showMessage);
   }
 
-  Map<String, dynamic> data({bool images, bool files}) {
+  Map<String?, dynamic>? data({bool? images, bool? files}) {
     if (validate()) {
-      var data = Map<String, dynamic>();
+      var data = Map<String?, dynamic>();
 
       for (var field in fields.values) {
         var isImage = field.widget is ImageInputField;
@@ -207,12 +207,12 @@ class FieldsForm {
     }
   }
 
-  Map<String, FileInputValue> files() {
-    var result = Map<String, FileInputValue>();
+  Map<String?, FileInputValue?> files() {
+    var result = Map<String?, FileInputValue?>();
 
-    var payload = data(files: true);
+    var payload = data(files: true)!;
     payload.forEach((key, value) {
-      final FileInputValue fileValue = value;
+      final FileInputValue? fileValue = value;
       if (fileValue?.title?.isNotEmpty == true) {
         result[key] = value;
       }
@@ -220,22 +220,22 @@ class FieldsForm {
     return result;
   }
 
-  Future<Map<String, dynamic>> multipart() async {
-    Map<String, FileInputValue> files = this.files();
-    final Map<String, dynamic> multiPayload = {};
+  Future<Map<String?, dynamic>> multipart() async {
+    Map<String?, FileInputValue?> files = this.files();
+    final Map<String?, dynamic> multiPayload = {};
 
     final entries = files.entries;
     for (final entry in entries) {
-      if (entry.value.path != null && await io.File(entry.value.path).exists()) {
-        multiPayload[entry.key] = await Utils.convert.fromPathToMultipartFile(entry.value.path);
+      if (entry.value!.path != null && await io.File(entry.value!.path!).exists()) {
+        multiPayload[entry.key] = await Utils.convert.fromPathToMultipartFile(entry.value!.path);
       }
     }
     return multiPayload;
   }
 
-  Map<String, dynamic> value() {
+  Map<String?, dynamic>? value() {
     if (validate()) {
-      var result = Map<String, dynamic>();
+      var result = Map<String?, dynamic>();
 
       for (var field in fields.values) {
         if (field.widget.visible != false) {
@@ -249,7 +249,7 @@ class FieldsForm {
   }
 
   bool noneFocused() {
-    for (MapEntry<String, FieldState> item in fields.entries) {
+    for (MapEntry<String?, FieldState> item in fields.entries) {
       if (item.value.focused == true) {
         return false;
       }
@@ -259,19 +259,19 @@ class FieldsForm {
 }
 
 class ScopeForms {
-  Scope _scope;
-  Map<String, FieldsForm> _forms;
+  late Scope _scope;
+  late Map<String?, FieldsForm> _forms;
 
   ScopeForms(Scope scope) {
     _scope = scope;
-    _forms = Map<String, FieldsForm>();
+    _forms = Map<String?, FieldsForm>();
   }
 
   bool validate(String name) {
     return _retrieve(name).validate();
   }
 
-  bool valid({bool autoFocus}) {
+  bool valid({bool? autoFocus}) {
     for (var $form in _forms.values) {
       if ($form.valid(autoFocus: autoFocus) == false) {
         return false;
@@ -295,7 +295,7 @@ class ScopeForms {
     return true;
   }
 
-  Data data({bool separateByGroup}) {
+  Data data({bool? separateByGroup}) {
     var result = Data();
     if (separateByGroup == true) {
       for (var $item in _forms.entries) {
@@ -316,7 +316,7 @@ class ScopeForms {
     return result;
   }
 
-  Data values({bool separateByGroup}) {
+  Data values({bool? separateByGroup}) {
     var result = Data();
     if (separateByGroup == true) {
       for (var $item in _forms.entries) {
@@ -337,7 +337,7 @@ class ScopeForms {
     return result;
   }
 
-  FieldsForm _retrieve(String name) {
+  FieldsForm _retrieve(String? name) {
     var $form = _forms[name ?? _scope.key];
     if ($form == null) {
       $form = FieldsForm();
@@ -350,7 +350,7 @@ class ScopeForms {
 
   FieldsForm operator [](name) => _retrieve(name);
 
-  key(String name, String field) {
+  key(String? name, String? field) {
     var $form = _retrieve(name);
     return $form.key(field);
   }

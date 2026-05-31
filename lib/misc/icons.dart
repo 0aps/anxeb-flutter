@@ -23,25 +23,25 @@ export 'package:community_material_icon/community_material_icon.dart';
 export 'package:ionicons/ionicons.dart';
 
 class GlobalIcons {
-  IconData getFileColor(String extension) {
+  IconData? getFileColor(String extension) {
     final obj = _mimeTypes[extension];
     if (obj != null) {
-      return obj['color'];
+      return obj['color'] as IconData?;
     }
     return FontAwesome5.file_alt;
   }
 
-  IconFileMeta getFileMeta(String extension) {
+  IconFileMeta? getFileMeta(String? extension) {
     if (extension == null){
       return null;
     }
     final obj = _mimeTypes[extension];
     if (obj != null) {
       return IconFileMeta(
-        icon: obj['icon'],
-        caption: obj['caption'],
-        color: obj['color'],
-        image: obj['image'],
+        icon: obj['icon'] as IconData?,
+        caption: obj['caption'] as String?,
+        color: obj['color'] as Color?,
+        image: obj['image'] as bool?,
       );
     }
     return IconFileMeta(
@@ -206,10 +206,10 @@ class GlobalIcons {
 }
 
 class IconFileMeta {
-  final IconData icon;
-  final String caption;
-  final Color color;
-  final bool image;
+  final IconData? icon;
+  final String? caption;
+  final Color? color;
+  final bool? image;
 
   IconFileMeta({this.icon, this.caption, this.color, this.image = false});
 }

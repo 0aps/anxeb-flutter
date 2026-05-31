@@ -5,37 +5,37 @@ import 'package:flutter/material.dart';
 
 class ValueBlock extends StatefulWidget {
   final Scope scope;
-  final EdgeInsets margin;
-  final EdgeInsets padding;
-  final bool highlight;
-  final GestureTapCallback onTap;
-  final GestureTapCallback onPrefixTap;
-  final ValueChanged<dynamic> onNewValue;
-  final String title;
-  final String units;
-  final String caption;
-  final bool visible;
-  final String prefix;
-  final double value;
-  final bool discrete;
-  final MessageDialog dialog;
-  final Color valueColor;
-  final Color titleColor;
-  final Color borderColor;
-  final Color backgroundColor;
-  final Color separatorColor;
-  final double decimalSize;
-  final double integerSize;
-  final String symbol;
-  final double symbolOffset;
-  final List<Widget> buttons;
-  final double scale;
-  final double titleSize;
-  final Widget icon;
-  final BorderRadius borderRadius;
+  final EdgeInsets? margin;
+  final EdgeInsets? padding;
+  final bool? highlight;
+  final GestureTapCallback? onTap;
+  final GestureTapCallback? onPrefixTap;
+  final ValueChanged<dynamic>? onNewValue;
+  final String? title;
+  final String? units;
+  final String? caption;
+  final bool? visible;
+  final String? prefix;
+  final double? value;
+  final bool? discrete;
+  final MessageDialog? dialog;
+  final Color? valueColor;
+  final Color? titleColor;
+  final Color? borderColor;
+  final Color? backgroundColor;
+  final Color? separatorColor;
+  final double? decimalSize;
+  final double? integerSize;
+  final String? symbol;
+  final double? symbolOffset;
+  final List<Widget>? buttons;
+  final double? scale;
+  final double? titleSize;
+  final Widget? icon;
+  final BorderRadius? borderRadius;
 
   ValueBlock({
-    @required this.scope,
+    required this.scope,
     this.margin,
     this.padding,
     this.highlight,
@@ -76,12 +76,12 @@ class _ValueBlockState extends State<ValueBlock> {
     super.initState();
   }
 
-  String get _value {
+  String? get _value {
     return Utils.convert.fromAnyToNumber(widget.value, decimals: widget.discrete == true ? 0 : 2);
   }
 
   String get _integers {
-    var value = _value;
+    var value = _value!;
     var dotIndex = value.indexOf('.');
     if (dotIndex > -1) {
       return value.substring(0, dotIndex);
@@ -90,7 +90,7 @@ class _ValueBlockState extends State<ValueBlock> {
   }
 
   String get _decimals {
-    var value = _value;
+    var value = _value!;
     var dotIndex = value.indexOf('.');
     if (dotIndex > -1) {
       return value.substring(dotIndex + 1);
@@ -114,16 +114,16 @@ class _ValueBlockState extends State<ValueBlock> {
                         alignment: Alignment.centerRight,
                         padding: EdgeInsets.only(bottom: 2, right: widget.buttons != null ? 4 : 3),
                         decoration: BoxDecoration(
-                          border: Border(bottom: BorderSide(width: 0.7, color: widget.separatorColor ?? widget.scope.application.settings.colors.separator)),
+                          border: Border(bottom: BorderSide(width: 0.7, color: widget.separatorColor ?? widget.scope.application!.settings!.colors!.separator)),
                         ),
                         child: Text(
-                          widget.prefix.toUpperCase(),
+                          widget.prefix!.toUpperCase(),
                           textAlign: TextAlign.left,
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
                             fontSize: widget.titleSize ?? 14,
                             fontWeight: FontWeight.w400,
-                            color: widget.titleColor ?? widget.scope.application.settings.colors.primary,
+                            color: widget.titleColor ?? widget.scope.application!.settings!.colors!.primary,
                           ),
                         ),
                       ),
@@ -134,16 +134,16 @@ class _ValueBlockState extends State<ValueBlock> {
                   alignment: Alignment.centerRight,
                   padding: EdgeInsets.only(bottom: 2, right: widget.buttons != null ? 4 : 3),
                   decoration: BoxDecoration(
-                    border: Border(bottom: BorderSide(width: 0.7, color: widget.separatorColor ?? widget.scope.application.settings.colors.separator)),
+                    border: Border(bottom: BorderSide(width: 0.7, color: widget.separatorColor ?? widget.scope.application!.settings!.colors!.separator)),
                   ),
                   child: Text(
-                    widget.title.toUpperCase(),
+                    widget.title!.toUpperCase(),
                     textAlign: TextAlign.right,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
                       fontSize: widget.titleSize ?? 14,
                       fontWeight: FontWeight.w400,
-                      color: widget.titleColor ?? widget.scope.application.settings.colors.primary,
+                      color: widget.titleColor ?? widget.scope.application!.settings!.colors!.primary,
                     ),
                   ),
                 ),
@@ -157,7 +157,7 @@ class _ValueBlockState extends State<ValueBlock> {
             child: widget.buttons != null
                 ? Container(
                     child: Row(
-                      children: widget.buttons,
+                      children: widget.buttons!,
                     ),
                   )
                 : Container()),
@@ -167,12 +167,12 @@ class _ValueBlockState extends State<ValueBlock> {
                 height: (widget.integerSize ?? 37) * (widget.scale ?? 1),
                 padding: EdgeInsets.only(right: 3, left: widget.buttons != null ? 2 : 0, top: widget.symbolOffset ?? 2),
                 child: Text(
-                  widget.symbol,
+                  widget.symbol!,
                   style: TextStyle(
                     fontSize: (widget.decimalSize ?? 20) * (widget.scale ?? 1),
                     letterSpacing: -0.9,
                     fontWeight: FontWeight.w400,
-                    color: widget.valueColor ?? widget.scope.application.settings.colors.primary,
+                    color: widget.valueColor ?? widget.scope.application!.settings!.colors!.primary,
                   ),
                 ),
               )
@@ -183,7 +183,7 @@ class _ValueBlockState extends State<ValueBlock> {
             fontSize: (widget.integerSize ?? 39) * (widget.scale ?? 1),
             letterSpacing: -0.9,
             fontWeight: FontWeight.w300,
-            color: widget.valueColor ?? widget.scope.application.settings.colors.primary,
+            color: widget.valueColor ?? widget.scope.application!.settings!.colors!.primary,
           ),
         ),
         Container(
@@ -196,7 +196,7 @@ class _ValueBlockState extends State<ValueBlock> {
               fontSize: (widget.decimalSize ?? 24) * (widget.scale ?? 1),
               letterSpacing: -0.9,
               fontWeight: FontWeight.w400,
-              color: widget.valueColor ?? widget.scope.application.settings.colors.primary,
+              color: widget.valueColor ?? widget.scope.application!.settings!.colors!.primary,
             ),
           ),
         ),
@@ -229,7 +229,7 @@ class _ValueBlockState extends State<ValueBlock> {
                 stops: [0.0, 1.0],
               )
             : null,
-        border: Border.all(color: widget.borderColor ?? widget.scope.application.settings.colors.separator),
+        border: Border.all(color: widget.borderColor ?? widget.scope.application!.settings!.colors!.separator),
         borderRadius: borderRadius,
       ),
       child: widget.icon != null

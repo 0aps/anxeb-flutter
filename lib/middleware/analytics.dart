@@ -5,33 +5,33 @@ import 'device.dart';
 import 'scope.dart';
 
 class Analytics {
-  Scope _scope;
-  String _token;
-  FirebaseAnalytics _analytics;
-  FirebaseMessaging _messaging;
-  FirebaseAnalyticsObserver _observer;
-  Function(String token) _onToken;
-  Function(RemoteMessage message, MessageEventType event) _onMessage;
-  Function(RemoteMessage message, MessageEventType event) _onMessageGlobal;
-  List<dynamic> notifications;
+  Scope? _scope;
+  String? _token;
+  FirebaseAnalytics? _analytics;
+  FirebaseMessaging? _messaging;
+  FirebaseAnalyticsObserver? _observer;
+  Function(String? token)? _onToken;
+  Function(RemoteMessage message, MessageEventType event)? _onMessage;
+  Function(RemoteMessage message, MessageEventType event)? _onMessageGlobal;
+  late List<dynamic> notifications;
 
   Analytics() {
     notifications = [];
   }
 
-  Future init({Function(RemoteMessage message, MessageEventType event) onMessage}) async {
+  Future init({Function(RemoteMessage message, MessageEventType event)? onMessage}) async {
     _onMessageGlobal = onMessage;
     try {
       await Firebase.initializeApp();
       _analytics = FirebaseAnalytics.instance;
-      _observer = FirebaseAnalyticsObserver(analytics: _analytics);
+      _observer = FirebaseAnalyticsObserver(analytics: _analytics!);
       _messaging = FirebaseMessaging.instance;
       reset();
-      _token = await _messaging.getToken();
+      _token = await _messaging!.getToken();
       if (Device.isIOS) {
-        _messaging.requestPermission();
+        _messaging!.requestPermission();
       }
-      _messaging.onTokenRefresh.listen((token) {
+      _messaging!.onTokenRefresh.listen((token) {
         _token = token;
         _onToken?.call(_token);
       });
@@ -53,38 +53,38 @@ class Analytics {
     _onMessage = null;
   }
 
-  void setup({Scope scope}) {
+  void setup({Scope? scope}) {
     _scope = scope;
     if (_scope?.key != null) {
-      firebase.logEvent(name: 'view_navigation', parameters: {'name': _scope.key});
+      firebase!.logEvent(name: 'view_navigation', parameters: {'name': _scope!.key});
     }
   }
 
-  Future<void> log(String name, {Map<String, dynamic> params}) {
-    return firebase.logEvent(name: name, parameters: params);
+  Future<void> log(String name, {Map<String, dynamic>? params}) {
+    return firebase!.logEvent(name: name, parameters: params);
   }
 
   Future<void> property(String name, String value) {
-    return firebase.setUserProperty(name: name, value: value);
+    return firebase!.setUserProperty(name: name, value: value);
   }
 
   Future<void> setUserId(String id) {
-    return firebase.setUserId(id: id);
+    return firebase!.setUserId(id: id);
   }
 
   Future<void> login() {
-    return firebase.logEvent(name: 'login');
+    return firebase!.logEvent(name: 'login');
   }
 
   Future<void> logout() {
-    return firebase.logEvent(name: 'logout');
+    return firebase!.logEvent(name: 'logout');
   }
 
   Future<void> signUp() {
-    return firebase.logEvent(name: 'sign_up');
+    return firebase!.logEvent(name: 'sign_up');
   }
 
-  void configure({Function(String token) onToken, Function(RemoteMessage message, MessageEventType event) onMessage}) {
+  void configure({Function(String? token)? onToken, Function(RemoteMessage message, MessageEventType event)? onMessage}) {
     if (onToken != null) {
       _onToken = onToken;
     }
@@ -94,7 +94,7 @@ class Analytics {
   }
 
   void _handleMessage(RemoteMessage message, MessageEventType event) {
-    RemoteNotification notification = message?.notification;
+    RemoteNotification? notification = message?.notification;
 
     var $title;
     var $body;
@@ -105,21 +105,21 @@ class Analytics {
       notifications.add(message);
     }
 
-    if (_scope != null && _scope.mounted == true && $title != null && $body != null) {
-      _scope.alerts.notification($title, message: $body).show();
+    if (_scope != null && _scope!.mounted == true && $title != null && $body != null) {
+      _scope!.alerts!.notification($title, message: $body).show();
     }
 
     _onMessageGlobal?.call(message, event);
     _onMessage?.call(message, event);
   }
 
-  String get token => _token;
+  String? get token => _token;
 
-  FirebaseAnalytics get firebase => _analytics;
+  FirebaseAnalytics? get firebase => _analytics;
 
-  FirebaseMessaging get messaging => _messaging;
+  FirebaseMessaging? get messaging => _messaging;
 
-  FirebaseAnalyticsObserver get observer => _observer;
+  FirebaseAnalyticsObserver? get observer => _observer;
 }
 
 enum MessageEventType { none, resume }

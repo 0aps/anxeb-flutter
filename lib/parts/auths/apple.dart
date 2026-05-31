@@ -1,21 +1,21 @@
 import 'package:anxeb_flutter/anxeb.dart';
 
 class AppleAuth extends AuthProvider {
-  String _fetchCallbackRoute;
-  String Function() _nonce;
-  Api _api;
+  String? _fetchCallbackRoute;
+  String Function()? _nonce;
+  Api? _api;
 
   AppleAuth(Application application) : super(application) {
-    _fetchCallbackRoute = application.settings.auths.apple.fetchCallbackRoute;
-    _nonce = application.settings.auths.apple.nonce;
-    _api = application.settings.auths.apple.api ?? application.api;
+    _fetchCallbackRoute = application.settings!.auths!.apple!.fetchCallbackRoute;
+    _nonce = application.settings!.auths!.apple!.nonce;
+    _api = application.settings!.auths!.apple!.api ?? application.api;
   }
 
   @override
   Future logout() async {}
 
   @override
-  Future<AuthResultModel> login({bool silent}) async {
+  Future<AuthResultModel?> login({bool? silent}) async {
     try {
       final session = await SignInWithApple.getAppleIDCredential(
         nonce: _nonce?.call(),
@@ -26,7 +26,7 @@ class AppleAuth extends AuthProvider {
       );
 
       if (session != null) {
-        var res = await _api.post(_fetchCallbackRoute, {
+        var res = await _api!.post(_fetchCallbackRoute, {
           'identifier': session.userIdentifier,
           'first_name': session.givenName,
           'last_name': session.familyName,

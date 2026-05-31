@@ -8,24 +8,24 @@ import '../../middleware/application.dart';
 
 class ThumbnailButton extends StatefulWidget {
   final Anxeb.Scope scope;
-  final GestureTapCallback onTap;
-  final GestureTapCallback onDeleteTap;
-  final Uint8List bytes;
-  final String previewUrl;
-  final String title;
-  final String subtitle;
-  final String extension;
-  final DateTime modifiedDate;
-  final BorderRadius borderRadius;
-  final double width;
-  final double height;
-  final EdgeInsets margin;
-  final EdgeInsets padding;
-  final String toolTipTag;
+  final GestureTapCallback? onTap;
+  final GestureTapCallback? onDeleteTap;
+  final Uint8List? bytes;
+  final String? previewUrl;
+  final String? title;
+  final String? subtitle;
+  final String? extension;
+  final DateTime? modifiedDate;
+  final BorderRadius? borderRadius;
+  final double? width;
+  final double? height;
+  final EdgeInsets? margin;
+  final EdgeInsets? padding;
+  final String? toolTipTag;
 
   const ThumbnailButton({
-    Key key,
-    @required this.scope,
+    Key? key,
+    required this.scope,
     this.onTap,
     this.onDeleteTap,
     this.bytes,
@@ -47,8 +47,8 @@ class ThumbnailButton extends StatefulWidget {
 }
 
 class _ThumbnailButtonState extends State<ThumbnailButton> {
-  ImageProvider _netImage;
-  bool _imageLoaded;
+  ImageProvider? _netImage;
+  bool? _imageLoaded;
   final GlobalIcons _icons = GlobalIcons();
 
   @override
@@ -64,12 +64,12 @@ class _ThumbnailButtonState extends State<ThumbnailButton> {
 
     const $icon = Icons.image;
 
-    Widget defailtIcon;
+    Widget? defailtIcon;
 
     if (meta?.image == false) {
       defailtIcon = Icon(
-        meta.icon,
-        color: meta.color ?? widget.scope.application.settings.colors.primary,
+        meta!.icon,
+        color: meta!.color ?? widget.scope.application!.settings!.colors!.primary,
         size: 28,
       );
     } else if (_imageLoaded == null && _netImage != null) {
@@ -78,13 +78,13 @@ class _ThumbnailButtonState extends State<ThumbnailButton> {
         height: 26,
         child: CircularProgressIndicator(
           strokeWidth: 3,
-          valueColor: AlwaysStoppedAnimation<Color>(widget.scope.application.settings.colors.primary),
+          valueColor: AlwaysStoppedAnimation<Color>(widget.scope.application!.settings!.colors!.primary),
         ),
       );
     } else if (_netImage == null) {
       defailtIcon = Icon(
         $icon,
-        color: widget.scope.application.settings.colors.primary,
+        color: widget.scope.application!.settings!.colors!.primary,
         size: 28,
       );
     }
@@ -103,7 +103,7 @@ class _ThumbnailButtonState extends State<ThumbnailButton> {
                   ? DecorationImage(
                       fit: BoxFit.cover,
                       alignment: Alignment.center,
-                      image: _netImage,
+                      image: _netImage!,
                     )
                   : null,
             ),
@@ -112,7 +112,7 @@ class _ThumbnailButtonState extends State<ThumbnailButton> {
         Container(
           decoration: _netImage == null
               ? BoxDecoration(
-                  color: meta?.color?.withOpacity(0.1) ?? widget.scope.application.settings.colors.primary.withOpacity(0.1),
+                  color: meta?.color?.withOpacity(0.1) ?? widget.scope.application!.settings!.colors!.primary.withOpacity(0.1),
                   borderRadius: borderRadius,
                 )
               : BoxDecoration(
@@ -148,7 +148,7 @@ class _ThumbnailButtonState extends State<ThumbnailButton> {
         ),
         Material(
           key: GlobalKey(),
-          color: settings.colors.navigation.withOpacity(0.1),
+          color: settings!.colors!.navigation.withOpacity(0.1),
           borderRadius: borderRadius,
           child: InkWell(
             onTap: widget.onTap,
@@ -179,7 +179,7 @@ class _ThumbnailButtonState extends State<ThumbnailButton> {
                                     mainAxisSize: MainAxisSize.min,
                                     crossAxisAlignment: CrossAxisAlignment.start,
                                     children: [
-                                      Text(widget.title, style: TextStyle(color: Colors.white, fontWeight: FontWeight.w600)),
+                                      Text(widget.title!, style: TextStyle(color: Colors.white, fontWeight: FontWeight.w600)),
                                       widget.toolTipTag == null
                                           ? Container()
                                           : Row(
@@ -188,7 +188,7 @@ class _ThumbnailButtonState extends State<ThumbnailButton> {
                                                 Icon(Anxeb.CommunityMaterialIcons.tag, size: 9, color: Colors.white),
                                                 SizedBox(width: 4),
                                                 Text(
-                                                  widget.toolTipTag,
+                                                  widget.toolTipTag!,
                                                   style: TextStyle(fontSize: 10, fontWeight: FontWeight.w400, color: Colors.white),
                                                 ),
                                               ],
@@ -201,7 +201,7 @@ class _ThumbnailButtonState extends State<ThumbnailButton> {
                                                 Icon(Anxeb.CommunityMaterialIcons.database, size: 9, color: Colors.white),
                                                 SizedBox(width: 4),
                                                 Text(
-                                                  widget.subtitle,
+                                                  widget.subtitle!,
                                                   style: TextStyle(fontSize: 10, fontWeight: FontWeight.w400, color: Colors.white),
                                                 ),
                                               ],
@@ -213,7 +213,7 @@ class _ThumbnailButtonState extends State<ThumbnailButton> {
                                             Icon(Icons.access_time_filled_outlined, size: 9, color: Colors.white),
                                             SizedBox(width: 4),
                                             Text(
-                                              Anxeb.Utils.convert.fromDateToHumanString(widget.modifiedDate, complete: true),
+                                              Anxeb.Utils.convert.fromDateToHumanString(widget.modifiedDate, complete: true)!,
                                               style: TextStyle(fontSize: 10, fontWeight: FontWeight.w400, color: Colors.white),
                                             ),
                                           ],
@@ -227,7 +227,7 @@ class _ThumbnailButtonState extends State<ThumbnailButton> {
                             elevation: 4.0,
                             tailBaseWidth: 12,
                             tailLength: 8,
-                            backgroundColor: widget.scope.application.settings.colors.primary,
+                            backgroundColor: widget.scope.application!.settings!.colors!.primary,
                             borderRadius: BorderRadius.circular(6),
                             offset: 12,
                             hoverShowDuration: Duration.zero,
@@ -242,18 +242,18 @@ class _ThumbnailButtonState extends State<ThumbnailButton> {
                                   style: TextStyle(
                                     fontSize: 9,
                                     fontWeight: FontWeight.w600,
-                                    color: meta?.image == true && _imageLoaded == true ? Colors.white : widget.scope.application.settings.colors.primary,
+                                    color: meta?.image == true && _imageLoaded == true ? Colors.white : widget.scope.application!.settings!.colors!.primary,
                                   ),
                                 ),
                                 widget.subtitle == null
                                     ? Container()
                                     : Text(
-                                        widget.subtitle,
+                                        widget.subtitle!,
                                         style: TextStyle(
                                           fontSize: 9,
                                           fontWeight: FontWeight.w400,
                                           height: 1.15,
-                                          color: meta?.image == true && _imageLoaded == true ? Colors.white : widget.scope.application.settings.colors.primary,
+                                          color: meta?.image == true && _imageLoaded == true ? Colors.white : widget.scope.application!.settings!.colors!.primary,
                                         ),
                                       ),
                               ],
@@ -265,13 +265,13 @@ class _ThumbnailButtonState extends State<ThumbnailButton> {
                             : Anxeb.IconButton(
                                 icon: Icons.delete,
                                 iconSize: 18,
-                                innerColor: application.settings.colors.danger,
+                                innerColor: application!.settings!.colors!.danger,
                                 fillColor: Colors.transparent,
                                 borderWidth: 0,
                                 borderPadding: 0,
                                 size: 20,
                                 action: () async {
-                                  widget.onDeleteTap();
+                                  widget.onDeleteTap!();
                                 },
                               ),
                       ],
@@ -296,28 +296,28 @@ class _ThumbnailButtonState extends State<ThumbnailButton> {
 
   void _setupImage() async {
     if (widget.bytes != null) {
-      _netImage = meta.image == true ? Image.memory(widget.bytes).image : null;
+      _netImage = meta!.image == true ? Image.memory(widget.bytes!).image : null;
       _imageLoaded = _netImage != null;
       return;
     }
 
     if (widget.previewUrl != null && meta?.image == true) {
       _netImage = Anxeb.SecuredImage(
-        application.api.getUri(widget.previewUrl),
-        headers: application?.api?.token != null ? {'Authorization': 'Bearer ${application.api.token}'} : null,
+        application!.api!.getUri(widget.previewUrl!),
+        headers: application?.api?.token != null ? {'Authorization': 'Bearer ${application!.api!.token}'} : null,
         scale: 1,
       );
 
       _imageLoaded = null;
 
-      _netImage.resolve(const ImageConfiguration()).addListener(
+      _netImage!.resolve(const ImageConfiguration()).addListener(
             ImageStreamListener((ImageInfo image, bool synchronousCall) {
               if (mounted) {
                 setState(() {
                   _imageLoaded = true;
                 });
               }
-            }, onError: (exception, StackTrace stackTrace) {
+            }, onError: (exception, StackTrace? stackTrace) {
               _imageLoaded = false;
               if (mounted) {
                 setState(() {});
@@ -330,9 +330,9 @@ class _ThumbnailButtonState extends State<ThumbnailButton> {
     }
   }
 
-  IconFileMeta get meta => _icons.getFileMeta(widget.extension);
+  IconFileMeta? get meta => _icons.getFileMeta(widget.extension);
 
-  Settings get settings => widget.scope.application.settings;
+  Settings? get settings => widget.scope.application!.settings;
 
-  Application get application => widget.scope.application;
+  Application? get application => widget.scope.application;
 }

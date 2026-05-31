@@ -9,28 +9,28 @@ typedef VisibleStateCallback = bool Function();
 typedef ErrorStateCallback = String Function();
 
 class MenuItem {
-  final String key;
-  final Future<IView> Function(Key key) view;
-  final Function(dynamic data) result;
-  final double iconScale;
-  final double iconVOffset;
-  final double iconHOffset;
-  final MenuCallback onTab;
-  final ActiveStateCallback isActive;
-  final EnabledStateCallback isEnabled;
-  final DisabledStateCallback isDisabled;
-  final VisibleStateCallback isVisible;
-  final ErrorStateCallback isError;
-  final List<String> roles;
-  final bool home;
-  String Function() caption;
-  String hint;
-  IconData icon;
-  bool active;
-  String error;
-  bool enabled;
-  bool visible;
-  bool divider;
+  final String? key;
+  final Future<IView> Function(Key? key)? view;
+  final Function(dynamic data)? result;
+  final double? iconScale;
+  final double? iconVOffset;
+  final double? iconHOffset;
+  final MenuCallback? onTab;
+  final ActiveStateCallback? isActive;
+  final EnabledStateCallback? isEnabled;
+  final DisabledStateCallback? isDisabled;
+  final VisibleStateCallback? isVisible;
+  final ErrorStateCallback? isError;
+  final List<String>? roles;
+  final bool? home;
+  String Function()? caption;
+  String? hint;
+  IconData? icon;
+  bool? active;
+  String? error;
+  bool? enabled;
+  bool? visible;
+  bool? divider;
 
   MenuItem({
     this.caption,
@@ -62,28 +62,28 @@ class MenuGroup extends MenuItem {
   List<MenuItem> items = <MenuItem>[];
 
   MenuGroup({
-    @required String Function() caption,
-    @required String key,
-    @required IconData icon,
-    String hint,
-    Future<IView> Function(Key key) view,
-    Function(dynamic data) result,
-    double iconScale,
-    double iconVOffset,
-    double iconHOffset,
-    bool active,
-    ActiveStateCallback isActive,
-    String error,
-    ErrorStateCallback isError,
-    bool enabled,
-    EnabledStateCallback isEnabled,
-    DisabledStateCallback isDisabled,
-    bool visible,
-    VisibleStateCallback isVisible,
-    bool divider,
-    MenuCallback onTab,
-    List<String> roles,
-    bool home,
+    required String Function() caption,
+    required String key,
+    required IconData icon,
+    String? hint,
+    Future<IView> Function(Key key)? view,
+    Function(dynamic data)? result,
+    double? iconScale,
+    double? iconVOffset,
+    double? iconHOffset,
+    bool? active,
+    ActiveStateCallback? isActive,
+    String? error,
+    ErrorStateCallback? isError,
+    bool? enabled,
+    EnabledStateCallback? isEnabled,
+    DisabledStateCallback? isDisabled,
+    bool? visible,
+    VisibleStateCallback? isVisible,
+    bool? divider,
+    MenuCallback? onTab,
+    List<String>? roles,
+    bool? home,
     this.items = const <MenuItem>[],
   }) : super(
           caption: caption,

@@ -6,9 +6,9 @@ import 'package:community_material_icon/community_material_icon.dart';
 import 'package:ionicons/ionicons.dart';
 
 class Dialogs {
-  Future<bool> shouldUseCamera(Scope scope, {bool useDocumentLabel}) async {
+  Future<bool?> shouldUseCamera(Scope scope, {bool? useDocumentLabel}) async {
     var option;
-    await scope.dialogs.panel(
+    await scope.dialogs!.panel(
       items: [
         PanelMenuItem(
           actions: [
@@ -17,7 +17,7 @@ class Dialogs {
               //TR 'Buscar\nImagen',
               textScale: 0.9,
               icon: () => useDocumentLabel == true ? CommunityMaterialIcons.file : Icons.image,
-              fillColor: () => scope.application.settings.colors.secudary,
+              fillColor: () => scope.application!.settings!.colors!.secudary,
               onPressed: () {
                 option = 'browse';
               },
@@ -27,7 +27,7 @@ class Dialogs {
               //TR 'Usar\nCámara',
               textScale: 0.9,
               icon: () => Ionicons.camera,
-              fillColor: () => scope.application.settings.colors.secudary,
+              fillColor: () => scope.application!.settings!.colors!.secudary,
               onPressed: () {
                 option = 'camera';
               },

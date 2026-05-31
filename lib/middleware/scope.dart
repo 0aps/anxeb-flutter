@@ -17,17 +17,17 @@ import 'window.dart';
 typedef void RefreshCallback(VoidCallback fn);
 
 abstract class IScope {
-  Application get application;
+  Application? get application;
 
-  String get key;
+  String? get key;
 
-  String get title;
+  String? get title;
 
-  bool get mounted;
+  bool? get mounted;
 
   int get tick;
 
-  void rasterize([VoidCallback fn]);
+  void rasterize([VoidCallback? fn]);
 
   void retick();
 
@@ -35,17 +35,17 @@ abstract class IScope {
 }
 
 class Scope {
-  BuildContext _context;
-  Window _window;
-  BuildContext _busyContext;
-  ScopeDialogs _dialogs;
-  ScopeAlerts _alerts;
-  ScopeSheets _sheets;
-  ScopeForms _forms;
-  bool _idling;
-  bool _busying;
-  int _busyCountDown;
-  int tick;
+  BuildContext? _context;
+  Window? _window;
+  BuildContext? _busyContext;
+  ScopeDialogs? _dialogs;
+  ScopeAlerts? _alerts;
+  ScopeSheets? _sheets;
+  ScopeForms? _forms;
+  bool? _idling;
+  bool? _busying;
+  int? _busyCountDown;
+  int? tick;
 
   dynamic box;
 
@@ -62,17 +62,17 @@ class Scope {
     tick = DateTime.now().toUtc().millisecondsSinceEpoch;
   }
 
-  bool get mounted => null;
+  bool? get mounted => null;
 
-  void rasterize([VoidCallback fn]) {}
+  void rasterize([VoidCallback? fn]) {}
 
-  Future<bool> dismiss() => null;
+  Future<bool>? dismiss() => null;
 
   Future _checkBusyCountDown() async {
     if (_busyCountDown == 1) {
       await idle();
-      alerts.exception(translate('anxeb.middleware.scope.busy_timeout'), title: translate('anxeb.middleware.scope.process_error')).show();
-    } else if (_busyCountDown > 1) {
+      alerts!.exception(translate('anxeb.middleware.scope.busy_timeout'), title: translate('anxeb.middleware.scope.process_error')).show();
+    } else if (_busyCountDown! > 1) {
       Future.delayed(Duration(milliseconds: 1000), () {
         _busyCountDown--;
         _checkBusyCountDown();
@@ -85,29 +85,29 @@ class Scope {
   }
 
   Future setup() async {
-    if (application.settings.analytics.available == true) {
-      application.analytics.setup(scope: this);
+    if (application!.settings!.analytics!.available == true) {
+      application!.analytics!.setup(scope: this);
     }
     application?.onEvent?.call(ApplicationEventType.view, reference: key);
   }
 
   void dispose() {
-    if (application.settings.analytics.available == true) {
-      application.analytics.reset();
+    if (application!.settings!.analytics!.available == true) {
+      application!.analytics!.reset();
     }
   }
 
-  Future busy({int timeout, String text, bool dismissable = true}) {
+  Future busy({int? timeout, String? text, bool dismissable = true}) {
     var busyPromise = Completer();
     var textedDialog = text != null;
-    alerts.dispose().then((value) {
+    alerts!.dispose().then((value) {
       if (_busying == true || _busyContext != null) {
         busyPromise.complete();
       } else {
         _busying = true;
 
         showGeneralDialog(
-          context: context,
+          context: context!,
           pageBuilder: (BuildContext buildContext, Animation<double> animation, Animation<double> secondaryAnimation) {
             return WillPopScope(
               onWillPop: () async {
@@ -115,7 +115,7 @@ class Scope {
               },
               child: SafeArea(
                 child: Builder(builder: (BuildContext $context) {
-                  var length = window.horizontal(0.16);
+                  var length = window!.horizontal(0.16);
                   if (length > 60) {
                     length = 60;
                   }
@@ -138,7 +138,7 @@ class Scope {
                             padding: EdgeInsets.only(left: 30, right: 30, top: 20, bottom: 15),
                             margin: EdgeInsets.only(bottom: 20),
                             decoration: BoxDecoration(
-                              color: application.settings.colors.busybox ?? Color(0xd9666666),
+                              color: application!.settings!.colors!.busybox ?? Color(0xd9666666),
                               boxShadow: [
                                 BoxShadow(
                                   offset: Offset(0, 8),
@@ -159,7 +159,7 @@ class Scope {
                                 SizedBox(
                                   child: CircularProgressIndicator(
                                     strokeWidth: 3,
-                                    valueColor: AlwaysStoppedAnimation<Color>(application.settings.colors.foreground ?? Color(0xffefefef)),
+                                    valueColor: AlwaysStoppedAnimation<Color>(application!.settings!.colors!.foreground ?? Color(0xffefefef)),
                                   ),
                                   height: 32,
                                   width: 32,
@@ -171,7 +171,7 @@ class Scope {
                                       style: TextStyle(
                                         fontSize: 16,
                                         fontWeight: FontWeight.w200,
-                                        color: application.settings.colors.foreground ?? Colors.white,
+                                        color: application!.settings!.colors!.foreground ?? Colors.white,
                                         decoration: TextDecoration.none,
                                       )),
                                 )
@@ -197,14 +197,14 @@ class Scope {
             );
           },
           barrierDismissible: false,
-          barrierLabel: MaterialLocalizations.of(context).modalBarrierDismissLabel,
-          barrierColor: textedDialog ? Colors.transparent : (application.settings.colors.backdrop ?? Colors.black54),
+          barrierLabel: MaterialLocalizations.of(context!).modalBarrierDismissLabel,
+          barrierColor: textedDialog ? Colors.transparent : (application!.settings!.colors!.backdrop ?? Colors.black54),
           transitionDuration: const Duration(milliseconds: 150),
         ).then((idlePromise) {
           Future.delayed(Duration(milliseconds: 100), () {
             _busyContext = null;
             _idling = false;
-            (idlePromise as Completer)?.complete?.call();
+            (idlePromise as Completer?)?.complete.call();
             rasterize();
           });
         });
@@ -226,9 +226,9 @@ class Scope {
     } else {
       _idling = true;
       if (this is ScreenScope) {
-        Navigator.of(_busyContext).pop(idlePromise);
+        Navigator.of(_busyContext!).pop(idlePromise);
       } else {
-        GoRouter.of(_busyContext).pop(idlePromise);
+        GoRouter.of(_busyContext!).pop(idlePromise);
       }
     }
     rasterize();
@@ -239,41 +239,41 @@ class Scope {
 
   void unfocus() {
     if (mounted == true && _focusNode.hasFocus != true) {
-      FocusScope.of(context).requestFocus(_focusNode);
+      FocusScope.of(context!).requestFocus(_focusNode);
     }
   }
 
-  void focus(FocusNode node) {
-    if (mounted == true && node?.context != null && node.hasFocus != true) {
-      FocusScope.of(context).requestFocus(node);
+  void focus(FocusNode? node) {
+    if (mounted == true && node?.context != null && node!.hasFocus != true) {
+      FocusScope.of(context!).requestFocus(node);
     }
   }
 
-  BuildContext get context => _context;
+  BuildContext? get context => _context;
 
-  Window get window => _window;
+  Window? get window => _window;
 
-  Analytics get analytics => application.analytics;
+  Analytics? get analytics => application!.analytics;
 
-  Api get api => application.api;
+  Api? get api => application!.api;
 
-  Disk get disk => application.disk;
+  Disk? get disk => application!.disk;
 
-  ScopeDialogs get dialogs => _dialogs;
+  ScopeDialogs? get dialogs => _dialogs;
 
-  ScopeAlerts get alerts => _alerts;
+  ScopeAlerts? get alerts => _alerts;
 
-  ScopeSheets get sheets => _sheets;
+  ScopeSheets? get sheets => _sheets;
 
-  ScopeForms get forms => _forms;
+  ScopeForms? get forms => _forms;
 
-  Application get application => null;
+  Application? get application => null;
 
-  String get key => null;
+  String? get key => null;
 
-  String get title => null;
+  String? get title => null;
 
-  AuthProviders get auths => application.auths;
+  AuthProviders? get auths => application!.auths;
 
   bool get isBusy => _busyContext != null;
 

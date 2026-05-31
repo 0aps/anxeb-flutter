@@ -5,7 +5,7 @@ version: 2.4.0
 homepage: https://github.com/nodrix/anxeb-flutter
 
 environment:
-  sdk: ">=2.7.0 <3.1.0"
+  sdk: '>=3.0.0 <4.0.0'
 
 dependencies:
   flutter:
@@ -66,6 +66,7 @@ dependencies:
   just_the_tooltip: ^0.0.12
   pointer_interceptor: ^0.9.3+4
   flutter_colorpicker: ^1.0.3
+  collection: ^1.15.0-nullsafety.4
 
 flutter:
   uses-material-design: true

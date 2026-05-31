@@ -2,27 +2,27 @@ import 'package:flutter/material.dart';
 import 'package:anxeb_flutter/middleware/field.dart';
 import 'package:anxeb_flutter/middleware/scope.dart';
 
-class CheckBoxField extends FieldWidget<bool> {
-  final ListTileControlAffinity controlAffinity;
-  final Function() body;
+class CheckBoxField extends FieldWidget<bool?> {
+  final ListTileControlAffinity? controlAffinity;
+  final Function()? body;
 
   CheckBoxField({
-    @required Scope scope,
-    @required String name,
-    Key key,
-    String group,
-    String label,
-    EdgeInsets margin,
-    EdgeInsets padding,
-    ValueChanged<bool> onChanged,
-    GestureTapCallback onTab,
-    GestureTapCallback onFocus,
-    FormFieldValidator<bool> validator,
-    FieldFocusType focusType,
-    bool readonly,
-    Future<bool> Function() fetcher,
-    Function(bool value) applier,
-    FieldWidgetTheme theme,
+    required Scope scope,
+    required String name,
+    Key? key,
+    String? group,
+    String? label,
+    EdgeInsets? margin,
+    EdgeInsets? padding,
+    ValueChanged<bool?>? onChanged,
+    GestureTapCallback? onTab,
+    GestureTapCallback? onFocus,
+    FormFieldValidator<bool>? validator,
+    FieldFocusType? focusType,
+    bool? readonly,
+    Future<bool> Function()? fetcher,
+    Function(bool? value)? applier,
+    FieldWidgetTheme? theme,
     this.body,
     this.controlAffinity,
   })  : assert(name != null),
@@ -57,22 +57,22 @@ class _CheckBoxFieldState extends Field<bool, CheckBoxField> {
           contentPadding: EdgeInsets.only(left: 4, right: 0),
           visualDensity: VisualDensity.standard,
           dense: false,
-          activeColor: widget.scope.application.settings.colors.primary,
-          tileColor: widget.scope.application.settings.colors.primary,
+          activeColor: widget.scope!.application!.settings!.colors!.primary,
+          tileColor: widget.scope!.application!.settings!.colors!.primary,
           title: widget.body?.call() ?? Text(
             widget.label ?? '',
             style: TextStyle(
               fontWeight: FontWeight.w500,
-              color: warning != null ? widget.scope.application.settings.colors.danger : widget.scope.application.settings.colors.primary,
+              color: warning != null ? widget.scope!.application!.settings!.colors!.danger : widget.scope!.application!.settings!.colors!.primary,
               letterSpacing: 0.2,
               fontSize: 15,
             ),
           ),
           subtitle: warning != null
               ? Text(
-                  warning,
+                  warning!,
                   style: TextStyle(
-                    color: widget.scope.application.settings.colors.danger,
+                    color: widget.scope!.application!.settings!.colors!.danger,
                   ),
                 )
               : null,
@@ -82,7 +82,7 @@ class _CheckBoxFieldState extends Field<bool, CheckBoxField> {
               : (newValue) {
                   value = newValue;
                   validate();
-                  if (widget.onChanged != null) widget.onChanged(newValue);
+                  if (widget.onChanged != null) widget.onChanged!(newValue);
                 },
           controlAffinity: widget.controlAffinity ?? ListTileControlAffinity.leading,
         );

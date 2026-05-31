@@ -4,27 +4,27 @@ import '../screen/scope.dart';
 class ScreenTabs {
   final ScreenScope scope;
   final List<TabItem> items;
-  final int initial;
+  final int? initial;
   final rebuild;
-  final Function(TabItem item) onChange;
-  final Function(TabItem item) onTap;
-  BuildContext _context;
-  TabController _controller;
-  int _currentIndex;
+  final Function(TabItem? item)? onChange;
+  final Function(TabItem? item)? onTap;
+  late BuildContext _context;
+  TabController? _controller;
+  int? _currentIndex;
 
   @protected
-  ScreenTabs tabs() => null;
+  ScreenTabs? tabs() => null;
 
-  ScreenTabs({@required this.scope, @required this.items, this.initial, this.onChange, this.onTap, this.rebuild = false});
+  ScreenTabs({required this.scope, required this.items, this.initial, this.onChange, this.onTap, this.rebuild = false});
 
   void select(int index) {
-    _controller.animateTo(index, duration: Duration(milliseconds: 100), curve: Curves.decelerate);
+    _controller!.animateTo(index, duration: Duration(milliseconds: 100), curve: Curves.decelerate);
   }
 
-  PreferredSize header({Widget bottomBody, double Function() height}) {
+  PreferredSize header({Widget? bottomBody, double Function()? height}) {
     var tabs = _filteredItems.map((item) => item.build()).toList();
     return PreferredSize(
-      preferredSize: new Size(0.0, height ?? 30.0),
+      preferredSize: new Size(0.0, height as double? ?? 30.0),
       child: Column(
         children: <Widget>[
           bottomBody ?? Container(),
@@ -32,7 +32,7 @@ class ScreenTabs {
             isScrollable: true,
             unselectedLabelColor: Colors.white,
             indicatorColor: Colors.white,
-            labelColor: scope.application.settings.colors.active,
+            labelColor: scope.application!.settings!.colors!.active,
             tabs: tabs,
             labelStyle: TextStyle(fontSize: 18),
           ),
@@ -41,12 +41,12 @@ class ScreenTabs {
     );
   }
 
-  Widget build(bool initialized) {
+  Widget build(bool? initialized) {
     return TabBarView(
       children: _filteredItems.map((item) {
-        var $content = initialized == true ? item.body() : Container();
-        $content = scope.view.parts.refresher != null ? scope.view.parts.refresher.wrap($content) : $content;
-        $content = scope.view.parts.panel != null ? scope.view.parts.panel.wrap($content) : $content;
+        var $content = initialized == true ? item.body!() : Container();
+        $content = scope.view.parts!.refresher != null ? scope.view.parts!.refresher!.wrap($content) : $content;
+        $content = scope.view.parts!.panel != null ? scope.view.parts!.panel!.wrap($content) : $content;
         return $content;
       }).toList(),
       physics: NeverScrollableScrollPhysics(),
@@ -61,15 +61,15 @@ class ScreenTabs {
         _context = context;
         _controller?.removeListener(_controllerListener);
         _controller = DefaultTabController.of(_context);
-        _controller.addListener(_controllerListener);
+        _controller!.addListener(_controllerListener);
         return scaffold;
       }),
     );
   }
 
   void _controllerListener() {
-    if (_controller.index != _currentIndex) {
-      _currentIndex = _controller.index;
+    if (_controller!.index != _currentIndex) {
+      _currentIndex = _controller!.index;
       onTap?.call(current);
       Future.delayed(Duration(milliseconds: 150), () {
         onChange?.call(current);
@@ -82,19 +82,19 @@ class ScreenTabs {
 
   List<TabItem> get _filteredItems => items != null ? items.where(($tab) => $tab.isVisible?.call() != false).toList() : null;
 
-  TabItem get current => currentIndex != null && _filteredItems != null ? _filteredItems[currentIndex] : null;
+  TabItem? get current => currentIndex != null && _filteredItems != null ? _filteredItems[currentIndex!] : null;
 
-  int get currentIndex => _controller?.index;
+  int? get currentIndex => _controller?.index;
 }
 
 class TabItem {
   final dynamic data;
-  final String name;
-  final String Function() caption;
-  final IconData Function() icon;
-  final bool Function() isVisible;
-  final VoidCallback onPressed;
-  final Widget Function() body;
+  final String? name;
+  final String Function()? caption;
+  final IconData Function()? icon;
+  final bool Function()? isVisible;
+  final VoidCallback? onPressed;
+  final Widget Function()? body;
 
   TabItem({
     this.caption,
@@ -115,13 +115,13 @@ class TabItem {
               ? Padding(
                   padding: const EdgeInsets.only(right: 3.0),
                   child: Icon(
-                    icon(),
+                    icon!(),
                     size: 16,
                   ),
                 )
               : Container(),
           Text(
-            caption().toUpperCase(),
+            caption!().toUpperCase(),
             style: TextStyle(
               fontWeight: FontWeight.w500,
               fontSize: 15,

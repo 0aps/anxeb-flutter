@@ -1,7 +1,7 @@
 import 'package:anxeb_flutter/anxeb.dart';
 
 class Validators {
-  String firstNames(String value) {
+  String? firstNames(String value) {
     var err = translate('anxeb.utils.validators.first_names.default_error'); // TR Ingrese uno o dos nombres válidos;
     var validCharacters = RegExp(r'^[^0-9_!¡?÷?¿/\\+=@#$%ˆ&*(){}|~<>;:[\]]{2,}$');
     var spaces = RegExp(r'\s\s');
@@ -25,7 +25,7 @@ class Validators {
     return null;
   }
 
-  String lastNames(String value) {
+  String? lastNames(String value) {
     if (firstNames(value) != null) {
       return translate('anxeb.utils.validators.last_names.default_error'); // TR 'Ingrese uno o dos apellidos válidos';
     } else {
@@ -33,7 +33,7 @@ class Validators {
     }
   }
 
-  String creditCard(String value) {
+  String? creditCard(String value) {
     final validator = CreditCardValidator();
     final validationResult = validator.validateCCNum(value);
 
@@ -43,7 +43,7 @@ class Validators {
     return translate('anxeb.utils.validators.credit_card.default_error'); // TR 'Ingrese un número de tarjeta válido';
   }
 
-  String creditCardCCV(String value) {
+  String? creditCardCCV(String value) {
     if (value != null && value.length > 1 && value.length <= 4) {
       var ccv = int.tryParse(value);
 
@@ -54,14 +54,14 @@ class Validators {
     return translate('anxeb.utils.validators.credit_card.ccv_nnnn_error'); // TR 'Ingrese un código válido';
   }
 
-  String fourDigitsPin(String value) {
+  String? fourDigitsPin(String value) {
     if (value != null && value.length == 4) {
       return null;
     }
     return translate('anxeb.utils.validators.pin.default_error'); // TR 'Debe ingresar 4 dígitos';
   }
 
-  String creditCardCCV3Fix(String value) {
+  String? creditCardCCV3Fix(String value) {
     if (value != null && value.length == 3) {
       var ccv = int.tryParse(value);
       if (ccv != null && ccv >= 0 && ccv <= 999) {
@@ -71,7 +71,7 @@ class Validators {
     return translate('anxeb.utils.validators.credit_card.ccv_nnn_error'); // TR 'Ingrese un código válido';
   }
 
-  String creditCardDateMMSYYYY(String value) {
+  String? creditCardDateMMSYYYY(String value) {
     if (value != null && value.length == 7 && value.contains('/')) {
       var mm = value.substring(0, 2);
       var yyyy = value.substring(3, 7);
@@ -95,7 +95,7 @@ class Validators {
     return translate('anxeb.utils.validators.credit_card.mmsyyyy_date_error'); // TR 'Usar formato válido MM/YYYY';
   }
 
-  String creditCardDateMMSYY(String value) {
+  String? creditCardDateMMSYY(String value) {
     if (value != null && value.length == 5 && value.contains('/')) {
       var mm = value.substring(0, 2);
       var yy = value.substring(3, 5);
@@ -119,7 +119,7 @@ class Validators {
     return translate('anxeb.utils.validators.credit_card.mmsyy_date_error'); // TR 'Usar formato válido MM/YY';
   }
 
-  String creditCardDateMMYY(String value) {
+  String? creditCardDateMMYY(String value) {
     if (value != null && value.length == 4) {
       var mm = value.substring(0, 2);
       var yy = value.substring(2, 4);
@@ -143,7 +143,7 @@ class Validators {
     return translate('anxeb.utils.validators.credit_card.mmyy_date_error'); // TR 'Usar formato válido MMYY';
   }
 
-  String required(value) {
+  String? required(value) {
     if (value == null || value.toString().length == 0) {
       return translate('anxeb.utils.validators.required.default_error'); // TR 'Campo requirido';
     } else {
@@ -151,7 +151,7 @@ class Validators {
     }
   }
 
-  String somePercentRequired(String value) {
+  String? somePercentRequired(String value) {
     var numb = Utils.convert.fromStringToDouble(value);
 
     if (numb == null || numb <= 0 || numb > 100.0) {
@@ -161,7 +161,7 @@ class Validators {
     }
   }
 
-  String greaterZero(String value) {
+  String? greaterZero(String value) {
     var numb = Utils.convert.fromStringToDouble(value);
 
     if (numb == null || numb <= 0) {
@@ -171,7 +171,7 @@ class Validators {
     }
   }
 
-  String greaterZeroOrNothing(String value) {
+  String? greaterZeroOrNothing(String value) {
     if (value == null || value.isEmpty) {
       return null;
     }
@@ -183,7 +183,7 @@ class Validators {
     }
   }
 
-  String barcode(String value) {
+  String? barcode(String value) {
     if (value != null && value.isNotEmpty) {
       if (value.length > 1) {
         try {
@@ -209,9 +209,9 @@ class Validators {
     }
   }
 
-  String phone(String value) {
+  String? phone(String value) {
     Pattern pattern = r'^[0-9]*$';
-    RegExp regex = new RegExp(pattern);
+    RegExp regex = new RegExp(pattern as String);
     if (value != null && regex.hasMatch(value)) {
       var phone = value.replaceAll('-', '');
       var number = 0;
@@ -226,12 +226,12 @@ class Validators {
     return translate('anxeb.utils.validators.phone.default_error'); // TR 'Ingrese un número telefónico válido (solo números)';
   }
 
-  String email(String value) {
+  String? email(String value) {
     if (value == null || value.isEmpty) {
       return translate('anxeb.utils.validators.email.default_error'); // TR 'Correo requerido';
     } else {
       Pattern pattern = r'^(([^<>()[\]\\.,;:\s@\"]+(\.[^<>()[\]\\.,;:\s@\"]+)*)|(\".+\"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$';
-      RegExp regex = new RegExp(pattern);
+      RegExp regex = new RegExp(pattern as String);
       if (!regex.hasMatch(value)) {
         return translate('anxeb.utils.validators.email.invalid_error'); // TR 'Ingrese un correo válido';
       } else {
@@ -240,7 +240,7 @@ class Validators {
     }
   }
 
-  String emailOrEmpty(String value) {
+  String? emailOrEmpty(String value) {
     if (value == null || value.isEmpty) {
       return null;
     } else {
@@ -248,7 +248,7 @@ class Validators {
     }
   }
 
-  String password(String value) {
+  String? password(String value) {
     if (value == null || value.isEmpty) {
       return translate('anxeb.utils.validators.password.default_error'); // TR 'Contraseña requerida';
     } else {
@@ -262,7 +262,7 @@ class Validators {
     return null;
   }
 
-  String foreign(String value) {
+  String? foreign(String value) {
     var msg = translate('anxeb.utils.validators.foreign.default_error'); // TR 'Ingrese una cédula extranjera (solo números)';
     if (value != null) {
       var ced = value.replaceAll(r'-', '').replaceAll(r' ', '').replaceAll(r'.', '').replaceAll(r'/', '');
@@ -273,10 +273,10 @@ class Validators {
     return msg;
   }
 
-  String cedula(String value) {
+  String? cedula(String value) {
     var msg = translate('anxeb.utils.validators.cedula.default_error'); // TR 'Ingrese una cédula válida (solo números)';
     Pattern pattern = r'^[0-9]*$';
-    RegExp regex = new RegExp(pattern);
+    RegExp regex = new RegExp(pattern as String);
     if (value != null && regex.hasMatch(value)) {
       if (value.length < 11) {
         return msg;
@@ -312,7 +312,7 @@ class Validators {
     return msg;
   }
 
-  String passport(String value) {
+  String? passport(String value) {
     var regex = new RegExp(r'^(?!^0+$)[a-zA-Z0-9]{6,9}$');
     if (value == null || !regex.hasMatch(value.trim())) {
       return translate('anxeb.utils.validators.passport.default_error'); // TR 'Ingrese un pasaporte válido';
@@ -321,7 +321,7 @@ class Validators {
     }
   }
 
-  String posCode(String value) {
+  String? posCode(String value) {
     var initial = ['A', 'B', 'C', 'D'];
 
     if (value == null || value.length < 2) {
@@ -333,7 +333,7 @@ class Validators {
     }
   }
 
-  String identity(String value) {
+  String? identity(String value) {
     if (this.cedula(value) == null || this.passport(value) == null) {
       return null;
     } else {

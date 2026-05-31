@@ -9,25 +9,25 @@ import '../../middleware/device.dart';
 
 class NotificationSheet extends ScopeSheet {
   final String title;
-  final String message;
-  final String imageUrl;
-  final DateTime date;
-  final IconData icon;
-  final Widget body;
-  final VoidCallback onDelete;
-  final List<NotificationSheetAction> actions;
+  final String? message;
+  final String? imageUrl;
+  final DateTime? date;
+  final IconData? icon;
+  final Widget? body;
+  final VoidCallback? onDelete;
+  final List<NotificationSheetAction>? actions;
 
-  NotificationSheet(Scope scope, {this.title, this.message, this.imageUrl, this.icon, this.body, this.actions, this.onDelete, this.date})
+  NotificationSheet(Scope? scope, {required this.title, this.message, this.imageUrl, this.icon, this.body, this.actions, this.onDelete, this.date})
       : assert(title != null),
         super(scope);
 
   @override
   Widget build(BuildContext context) {
-    Color foreground = scope.application.settings.colors.text;
+    Color foreground = scope!.application!.settings!.colors!.text;
 
     return ConstrainedBox(
       constraints: BoxConstraints(
-        maxHeight: scope.window.available.height,
+        maxHeight: scope!.window!.available!.height,
         minHeight: 0,
       ),
       child: Container(
@@ -36,7 +36,7 @@ class NotificationSheet extends ScopeSheet {
           top: false,
           bottom: true,
           child: Padding(
-            padding: scope.window.overlay.extendBodyFullScreen && Device.isAndroid
+            padding: scope!.window!.overlay!.extendBodyFullScreen && Device.isAndroid
                 ? EdgeInsets.only(
                     top: 25,
                     left: 25,
@@ -83,7 +83,7 @@ class NotificationSheet extends ScopeSheet {
                       ? Container(
                           child: Row(
                             children: [
-                              Text(Anxeb.Utils.convert.fromDateToHumanString(date, withTime: true, complete: true)),
+                              Text(Anxeb.Utils.convert.fromDateToHumanString(date, withTime: true, complete: true)!),
                             ],
                           ),
                         )
@@ -105,7 +105,7 @@ class NotificationSheet extends ScopeSheet {
                             children: [
                               Expanded(
                                 child: Text(
-                                  message,
+                                  message!,
                                   style: TextStyle(
                                     fontSize: 21.5,
                                     height: 1.3,
@@ -119,16 +119,16 @@ class NotificationSheet extends ScopeSheet {
                         )
                       : Container(),
                   body ?? Container(),
-                  actions != null && actions.isNotEmpty
+                  actions != null && actions!.isNotEmpty
                       ? Container(
                           child: Column(
-                            children: actions.where((element) => element.isVisible != false).map(($action) {
+                            children: actions!.where((element) => element.isVisible != false).map(($action) {
                               return Anxeb.TextButton(
                                 caption: $action.caption,
                                 icon: $action.icon,
-                                color: $action.color ?? scope.application.settings.colors.secudary,
+                                color: $action.color ?? scope!.application!.settings!.colors!.secudary,
                                 margin: EdgeInsets.only(top: 12),
-                                radius: scope.application.settings.dialogs.buttonRadius,
+                                radius: scope!.application!.settings!.dialogs!.buttonRadius,
                                 onPressed: () {
                                   Navigator.pop(context);
                                   $action.onPressed?.call();
@@ -150,8 +150,8 @@ class NotificationSheet extends ScopeSheet {
                                   caption: translate('anxeb.common.delete'),
                                   //TR 'Eliminar',
                                   margin: EdgeInsets.only(right: 6),
-                                  color: scope.application.settings.colors.danger,
-                                  radius: scope.application.settings.dialogs.buttonRadius,
+                                  color: scope!.application!.settings!.colors!.danger,
+                                  radius: scope!.application!.settings!.dialogs!.buttonRadius,
                                   onPressed: () {
                                     Navigator.pop(context);
                                     onDelete?.call();
@@ -165,8 +165,8 @@ class NotificationSheet extends ScopeSheet {
                                   caption: translate('anxeb.common.close'),
                                   //TR 'Cerrar',
                                   margin: EdgeInsets.only(left: 6),
-                                  color: scope.application.settings.colors.secudary,
-                                  radius: scope.application.settings.dialogs.buttonRadius,
+                                  color: scope!.application!.settings!.colors!.secudary,
+                                  radius: scope!.application!.settings!.dialogs!.buttonRadius,
                                   onPressed: () {
                                     Navigator.pop(context);
                                   },
@@ -195,12 +195,12 @@ class NotificationSheet extends ScopeSheet {
 }
 
 class NotificationSheetAction {
-  final String caption;
-  final IconData icon;
-  final VoidCallback onPressed;
-  final Color color;
-  final bool isDisabled;
-  final bool isVisible;
+  final String? caption;
+  final IconData? icon;
+  final VoidCallback? onPressed;
+  final Color? color;
+  final bool? isDisabled;
+  final bool? isVisible;
 
   NotificationSheetAction({
     this.caption,

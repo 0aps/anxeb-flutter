@@ -27,30 +27,30 @@ class StatusBlock extends StatefulWidget {
     this.controller,
   });
 
-  final EdgeInsets margin;
-  final EdgeInsets padding;
-  final String title;
-  final String caption;
-  final String subcaption;
-  final Future Function() action;
-  final Future Function() cancel;
-  final Function() captionAction;
-  final bool busy;
-  final bool enabled;
-  final IconData icon;
-  final double iconScale;
-  final double circleScale;
-  final Color iconColor;
-  final Color titleColor;
-  final Color captionColor;
-  final Color subcaptionColor;
-  final double titleSize;
-  final double captionSize;
-  final double subcaptionSize;
-  final double iconBorderWidth;
-  final double iconBorderPadding;
+  final EdgeInsets? margin;
+  final EdgeInsets? padding;
+  final String? title;
+  final String? caption;
+  final String? subcaption;
+  final Future Function()? action;
+  final Future Function()? cancel;
+  final Function()? captionAction;
+  final bool? busy;
+  final bool? enabled;
+  final IconData? icon;
+  final double? iconScale;
+  final double? circleScale;
+  final Color? iconColor;
+  final Color? titleColor;
+  final Color? captionColor;
+  final Color? subcaptionColor;
+  final double? titleSize;
+  final double? captionSize;
+  final double? subcaptionSize;
+  final double? iconBorderWidth;
+  final double? iconBorderPadding;
 
-  final StatusBlockController controller;
+  final StatusBlockController? controller;
 
   @override
   _StatusBlockState createState() => _StatusBlockState();
@@ -69,10 +69,10 @@ class _StatusBlockState extends State<StatusBlock> {
         children: <Widget>[
           Container(
             padding: EdgeInsets.all(widget.iconBorderPadding ?? 0),
-            decoration: widget.iconBorderWidth != null && widget.iconBorderWidth > 0
+            decoration: widget.iconBorderWidth != null && widget.iconBorderWidth! > 0
                 ? BoxDecoration(
                     borderRadius: BorderRadius.all(Radius.circular(45)),
-                    border: Border.all(width: widget.iconBorderWidth, color: widget.iconColor.withOpacity(0.7)),
+                    border: Border.all(width: widget.iconBorderWidth!, color: widget.iconColor!.withOpacity(0.7)),
                   )
                 : null,
             child: ClipOval(
@@ -93,7 +93,7 @@ class _StatusBlockState extends State<StatusBlock> {
                             _enableAction = false;
                           }
                           try {
-                            await widget.action();
+                            await widget.action!();
                           } finally {
                             if (mounted) {
                               setState(() {
@@ -117,7 +117,7 @@ class _StatusBlockState extends State<StatusBlock> {
                         }
                       : () async {
                           if (widget.cancel != null) {
-                            await widget.cancel();
+                            await widget.cancel!();
                           }
                         },
                   child: SizedBox(
@@ -150,7 +150,7 @@ class _StatusBlockState extends State<StatusBlock> {
               ? Container(
                   padding: EdgeInsets.only(left: 10, right: 10),
                   child: Text(
-                    widget.title,
+                    widget.title!,
                     style: TextStyle(
                       fontSize: widget.titleSize ?? 18,
                       fontWeight: FontWeight.w300,
@@ -205,14 +205,14 @@ class _StatusBlockState extends State<StatusBlock> {
 }
 
 class _StatusCaption extends StatefulWidget {
-  final StatusBlockController controller;
+  final StatusBlockController? controller;
 
-  final String caption;
-  final double captionSize;
-  final String subcaption;
-  final double subcaptionSize;
-  final Color captionColor;
-  final Color subcaptionColor;
+  final String? caption;
+  final double? captionSize;
+  final String? subcaption;
+  final double? subcaptionSize;
+  final Color? captionColor;
+  final Color? subcaptionColor;
 
   _StatusCaption({this.caption, this.captionSize, this.subcaption, this.subcaptionSize, this.captionColor, this.subcaptionColor, this.controller});
 
@@ -236,7 +236,7 @@ class _StatusCaptionState extends State<_StatusCaption> {
       crossAxisAlignment: CrossAxisAlignment.end,
       children: <Widget>[
         Text(
-          widget?.controller?.caption ?? widget.caption,
+          widget?.controller?.caption ?? widget.caption!,
           style: TextStyle(
             fontSize: widget.captionSize ?? 18,
             fontWeight: FontWeight.w400,
@@ -246,7 +246,7 @@ class _StatusCaptionState extends State<_StatusCaption> {
         ),
         (widget?.controller?.subcaption ?? widget.subcaption) != null
             ? Text(
-                widget?.controller?.subcaption ?? widget.subcaption,
+                widget?.controller?.subcaption ?? widget.subcaption!,
                 style: TextStyle(
                   fontSize: widget.subcaptionSize ?? 13,
                   fontWeight: FontWeight.w400,
@@ -261,9 +261,9 @@ class _StatusCaptionState extends State<_StatusCaption> {
 }
 
 class StatusBlockController {
-  Function() _callback;
-  String _caption;
-  String _subcaption;
+  Function()? _callback;
+  String? _caption;
+  String? _subcaption;
 
   void _onUpdate(Function() callback) {
     _callback = callback;
@@ -279,7 +279,7 @@ class StatusBlockController {
     _callback?.call();
   }
 
-  String get subcaption => _subcaption;
+  String? get subcaption => _subcaption;
 
-  String get caption => _caption;
+  String? get caption => _caption;
 }

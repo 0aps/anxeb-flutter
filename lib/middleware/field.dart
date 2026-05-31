@@ -5,47 +5,47 @@ import 'form.dart';
 import 'scope.dart';
 
 class FieldWidgetTheme {
-  final bool isDense;
-  final Color fillColor;
-  final Color focusColor;
-  final InputBorder border;
-  final Color prefixIconColor;
-  final Color iconColor;
-  final bool minimal;
-  final double prefixIconSize;
-  final Color hoverColor;
-  final TextStyle hintStyle;
-  final TextStyle displayStyle;
-  final TextStyle errorStyle;
-  final TextStyle inputStyle;
-  final TextStyle suffixStyle;
-  final TextStyle prefixStyle;
-  final Color suffixIconColor;
-  final EdgeInsets contentPaddingWithIcon;
-  final EdgeInsets contentPaddingNoIcon;
-  final BorderRadius disabledBorder;
-  final BorderRadius enabledBorder;
-  final BorderRadius focusedBorder;
-  final BorderRadius errorBorder;
-  final BorderRadius focusedErrorBorder;
-  final FontWeight labelFontWeight;
-  final Color dangerColor;
-  final Color labelColor;
-  final double labelLetterSpacing;
-  final double labelFontSize;
-  final String labelFontFamily;
-  final TextStyle labelStyle;
-  final Color suffixIconReadonlyColor;
-  final double suffixIconSize;
-  final Color suffixIconDangerColor;
-  final Color suffixIconSuccessColor;
-  final Color suffixIconFocusedColor;
-  final double iconSize;
-  final double fontSize;
-  final double labelSize;
-  final bool borderless;
-  final bool fixedLabel;
-  final BorderRadius borderRadius;
+  final bool? isDense;
+  final Color? fillColor;
+  final Color? focusColor;
+  final InputBorder? border;
+  final Color? prefixIconColor;
+  final Color? iconColor;
+  final bool? minimal;
+  final double? prefixIconSize;
+  final Color? hoverColor;
+  final TextStyle? hintStyle;
+  final TextStyle? displayStyle;
+  final TextStyle? errorStyle;
+  final TextStyle? inputStyle;
+  final TextStyle? suffixStyle;
+  final TextStyle? prefixStyle;
+  final Color? suffixIconColor;
+  final EdgeInsets? contentPaddingWithIcon;
+  final EdgeInsets? contentPaddingNoIcon;
+  final BorderRadius? disabledBorder;
+  final BorderRadius? enabledBorder;
+  final BorderRadius? focusedBorder;
+  final BorderRadius? errorBorder;
+  final BorderRadius? focusedErrorBorder;
+  final FontWeight? labelFontWeight;
+  final Color? dangerColor;
+  final Color? labelColor;
+  final double? labelLetterSpacing;
+  final double? labelFontSize;
+  final String? labelFontFamily;
+  final TextStyle? labelStyle;
+  final Color? suffixIconReadonlyColor;
+  final double? suffixIconSize;
+  final Color? suffixIconDangerColor;
+  final Color? suffixIconSuccessColor;
+  final Color? suffixIconFocusedColor;
+  final double? iconSize;
+  final double? fontSize;
+  final double? labelSize;
+  final bool? borderless;
+  final bool? fixedLabel;
+  final BorderRadius? borderRadius;
 
   FieldWidgetTheme({
     this.isDense,
@@ -93,33 +93,33 @@ class FieldWidgetTheme {
 }
 
 class FieldWidget<V> extends StatefulWidget {
-  final Scope scope;
-  final Key key;
-  final String name;
-  final String group;
-  final String label;
-  final IconData icon;
-  final IconData sufixIcon;
-  final EdgeInsets margin;
-  final EdgeInsets padding;
-  final bool readonly;
-  final bool visible;
-  final ValueChanged<V> onSubmitted;
-  final ValueChanged<V> onApplied;
-  final ValueChanged<V> onChanged;
-  final GestureTapCallback onTab;
-  final GestureTapCallback onBlur;
-  final GestureTapCallback onFocus;
-  final FormFieldValidator<V> validator;
-  final V Function(dynamic value) parser;
-  final FieldFocusType focusType;
-  final Future<V> Function() fetcher;
-  final Function(V value) applier;
-  final bool initialSelected;
-  final FieldWidgetTheme theme;
+  final Scope? scope;
+  final Key? key;
+  final String? name;
+  final String? group;
+  final String? label;
+  final IconData? icon;
+  final IconData? sufixIcon;
+  final EdgeInsets? margin;
+  final EdgeInsets? padding;
+  final bool? readonly;
+  final bool? visible;
+  final ValueChanged<V>? onSubmitted;
+  final ValueChanged<V>? onApplied;
+  final ValueChanged<V>? onChanged;
+  final GestureTapCallback? onTab;
+  final GestureTapCallback? onBlur;
+  final GestureTapCallback? onFocus;
+  final FormFieldValidator<V>? validator;
+  final V Function(dynamic value)? parser;
+  final FieldFocusType? focusType;
+  final Future<V> Function()? fetcher;
+  final Function(V value)? applier;
+  final bool? initialSelected;
+  final FieldWidgetTheme? theme;
 
   FieldWidget({
-    @required this.scope,
+    required this.scope,
     this.key,
     this.name,
     this.group,
@@ -138,30 +138,30 @@ class FieldWidget<V> extends StatefulWidget {
     this.validator,
     this.parser,
     this.focusType,
-    @required this.fetcher,
-    @required this.applier,
+    required this.fetcher,
+    required this.applier,
     this.initialSelected,
     this.theme,
     this.sufixIcon,
   })  : assert(scope != null && name != null),
-        super(key: key ?? scope.forms.key(group ?? scope.key, name));
+        super(key: key ?? scope!.forms!.key(group ?? scope.key, name));
 
   @override
   Field createState() => Field();
 }
 
-abstract class FieldState<V, F extends FieldWidget<V>> extends State<F> {
-  int index;
-  V value;
-  bool focused;
-  bool isEmpty;
-  bool busy;
+abstract class FieldState<V, F extends FieldWidget<V?>> extends State<F> {
+  int? index;
+  V? value;
+  bool? focused;
+  late bool isEmpty;
+  bool? busy;
 
-  void focus({String warning});
+  void focus({String? warning});
 
   void select();
 
-  String validate({bool showMessage});
+  String? validate({bool? showMessage});
 
   bool valid();
 
@@ -174,15 +174,15 @@ abstract class FieldState<V, F extends FieldWidget<V>> extends State<F> {
   void apply();
 }
 
-class Field<V, F extends FieldWidget<V>> extends FieldState<V, F> with AfterInitMixin<F> {
-  V _value;
+class Field<V, F extends FieldWidget<V?>> extends FieldState<V, F> with AfterInitMixin<F> {
+  V? _value;
   bool _focused = false;
-  int index = 0;
-  String _warning;
+  int? index = 0;
+  String? _warning;
   bool _initialized = false;
 
   @protected
-  FocusNode focusNode;
+  FocusNode? focusNode;
 
   @protected
   dynamic data() {
@@ -193,10 +193,10 @@ class Field<V, F extends FieldWidget<V>> extends FieldState<V, F> with AfterInit
   void present() {}
 
   @protected
-  Future<V> lookup() => null;
+  Future<V>? lookup() => null;
 
   @protected
-  String label() => null;
+  String? label() => null;
 
   @protected
   bool get hasValue => value != null;
@@ -205,21 +205,21 @@ class Field<V, F extends FieldWidget<V>> extends FieldState<V, F> with AfterInit
   bool get canClear => false;
 
   @protected
-  Widget display([String text]) {
+  Widget display([String? text]) {
     return Padding(
       padding: !hasValue ? EdgeInsets.only(top: 5) : EdgeInsets.zero,
       child: Text(
-        text ?? value?.toString() ?? widget.label,
+        text ?? value?.toString() ?? widget.label!,
         style: widget?.theme?.displayStyle ??
             TextStyle(
-              fontSize: widget.theme?.fontSize != null ? (widget.theme.fontSize * 0.9) : 16,
-              color: hasValue ? widget.scope.application.settings.colors.text : Color(0x88000000),
+              fontSize: widget.theme?.fontSize != null ? (widget.theme!.fontSize! * 0.9) : 16,
+              color: hasValue ? widget.scope!.application!.settings!.colors!.text : Color(0x88000000),
             ),
       ),
     );
   }
 
-  void rasterize([VoidCallback fn]) {
+  void rasterize([VoidCallback? fn]) {
     if (!mounted) {
       fn?.call();
     } else {
@@ -241,7 +241,7 @@ class Field<V, F extends FieldWidget<V>> extends FieldState<V, F> with AfterInit
     if (_initialized != true) {
       _initialized = true;
       if (widget.fetcher != null) {
-        widget.fetcher().then((fvalue) {
+        widget.fetcher!().then((fvalue) {
           this.value = fvalue;
           if (widget.initialSelected == true) {
             select();
@@ -252,11 +252,11 @@ class Field<V, F extends FieldWidget<V>> extends FieldState<V, F> with AfterInit
   }
 
   @protected
-  void focus({String warning}) {
+  void focus({String? warning}) {
     if (warning != null) {
       this.warning = warning;
     }
-    if (mounted == true && focusNode?.context != null && focusNode.hasFocus == false) {
+    if (mounted == true && focusNode?.context != null && focusNode!.hasFocus == false) {
       FocusScope.of(this.context).requestFocus(focusNode);
     }
   }
@@ -265,7 +265,7 @@ class Field<V, F extends FieldWidget<V>> extends FieldState<V, F> with AfterInit
   void select() {}
 
   void unfocus() {
-    widget.scope.unfocus();
+    widget.scope!.unfocus();
   }
 
   void reset() {
@@ -280,12 +280,12 @@ class Field<V, F extends FieldWidget<V>> extends FieldState<V, F> with AfterInit
     }
   }
 
-  Future<V> fetch([bool apply = true]) async {
+  Future<V?> fetch([bool apply = true]) async {
     if (widget.fetcher != null) {
       if (apply == true) {
-        value = await widget.fetcher();
+        value = await widget.fetcher!();
       } else {
-        return await widget.fetcher();
+        return await widget.fetcher!();
       }
     }
     return value;
@@ -293,20 +293,20 @@ class Field<V, F extends FieldWidget<V>> extends FieldState<V, F> with AfterInit
 
   void apply() {
     if (widget.applier != null) {
-      widget.applier(value);
+      widget.applier!(value);
     }
 
     if (widget.onApplied != null) {
       Future.delayed(new Duration(milliseconds: 150), () {
-        widget.onApplied(value);
-        widget.scope.rasterize();
+        widget.onApplied!(value);
+        widget.scope!.rasterize();
       });
     } else {
-      widget.scope.rasterize();
+      widget.scope!.rasterize();
     }
   }
 
-  String validate({bool showMessage, bool apply = true}) {
+  String? validate({bool? showMessage, bool apply = true}) {
     var validation = _getValidation(value);
     if (validation != null && showMessage != false) {
       warning = validation;
@@ -333,13 +333,13 @@ class Field<V, F extends FieldWidget<V>> extends FieldState<V, F> with AfterInit
     if ($warning == null) {
       if (this.value != $value && widget.onChanged != null) {
         this.value = $value;
-        widget.onChanged($value);
+        widget.onChanged!($value);
       } else {
         this.value = $value;
       }
 
       warning = null;
-      if (focusNode.hasFocus == true) {
+      if (focusNode!.hasFocus == true) {
         if (widget.focusType == FieldFocusType.refocus) {
           focus();
         } else if (widget.focusType == FieldFocusType.next) {
@@ -360,7 +360,7 @@ class Field<V, F extends FieldWidget<V>> extends FieldState<V, F> with AfterInit
       focus(warning: $warning);
     }
     if (widget.onSubmitted != null) {
-      widget.onSubmitted(value);
+      widget.onSubmitted!(value);
     }
   }
 
@@ -368,12 +368,12 @@ class Field<V, F extends FieldWidget<V>> extends FieldState<V, F> with AfterInit
   initState() {
     super.initState();
     focusNode = FocusNode();
-    focusNode.addListener(() {
+    focusNode!.addListener(() {
       if (widget.readonly == true) {
         return;
       }
       if (mounted == true) {
-        if (!focusNode.hasFocus) {
+        if (!focusNode!.hasFocus) {
           if (isEmpty) {
             warning = null;
           }
@@ -382,7 +382,7 @@ class Field<V, F extends FieldWidget<V>> extends FieldState<V, F> with AfterInit
           });
           onBlur();
           if (widget.onBlur != null) {
-            widget.onBlur();
+            widget.onBlur!();
           }
         } else {
           setState(() {
@@ -390,7 +390,7 @@ class Field<V, F extends FieldWidget<V>> extends FieldState<V, F> with AfterInit
           });
           onFocus();
           if (widget.onFocus != null) {
-            widget.onFocus();
+            widget.onFocus!();
           }
         }
       }
@@ -426,7 +426,7 @@ class Field<V, F extends FieldWidget<V>> extends FieldState<V, F> with AfterInit
     Future.delayed(Duration(milliseconds: 0), () {
       this.reset();
       if (widget.onChanged != null) {
-        widget.onChanged(null);
+        widget.onChanged!(null);
       }
       apply();
     });
@@ -442,9 +442,9 @@ class Field<V, F extends FieldWidget<V>> extends FieldState<V, F> with AfterInit
   void onBlur() {}
 
   @protected
-  String hint() => null;
+  String? hint() => null;
 
-  bool _hovering;
+  bool? _hovering;
 
   @protected
   Widget field() {
@@ -474,17 +474,17 @@ class Field<V, F extends FieldWidget<V>> extends FieldState<V, F> with AfterInit
               isFocused: focused,
               decoration: InputDecoration(
                 filled: true,
-                contentPadding: (widget.icon != null ? (widget.theme?.contentPaddingWithIcon ?? widget.scope.application.settings.fields.contentPaddingWithIcon) : (widget.theme?.contentPaddingNoIcon ?? widget.scope.application.settings.fields.contentPaddingNoIcon)) ?? EdgeInsets.only(left: widget.icon == null ? 10 : 0, top: widget.label == null ? 12 : 7, bottom: 7, right: 0),
+                contentPadding: (widget.icon != null ? (widget.theme?.contentPaddingWithIcon ?? widget.scope!.application!.settings!.fields!.contentPaddingWithIcon) : (widget.theme?.contentPaddingNoIcon ?? widget.scope!.application!.settings!.fields!.contentPaddingNoIcon)) ?? EdgeInsets.only(left: widget.icon == null ? 10 : 0, top: widget.label == null ? 12 : 7, bottom: 7, right: 0),
                 prefixIcon: widget.theme?.minimal == true
                     ? null
                     : (widget.icon != null
                         ? Icon(
                             widget.icon,
                             size: widget.theme?.prefixIconSize,
-                            color: widget.theme?.prefixIconColor ?? widget.scope.application.settings.colors.primary,
+                            color: widget.theme?.prefixIconColor ?? widget.scope!.application!.settings!.colors!.primary,
                           )
                         : null),
-                labelText: label?.call() ?? (hasValue ? (widget.theme?.fixedLabel == true ? widget.label.toUpperCase() : widget.label) : null),
+                labelText: label?.call() ?? (hasValue ? (widget.theme?.fixedLabel == true ? widget.label!.toUpperCase() : widget.label) : null),
                 labelStyle: widget.theme?.labelSize != null
                     ? TextStyle(
                         fontWeight: widget.theme?.labelFontWeight,
@@ -495,22 +495,22 @@ class Field<V, F extends FieldWidget<V>> extends FieldState<V, F> with AfterInit
                     : widget.theme?.labelStyle,
                 floatingLabelBehavior: widget.theme?.fixedLabel == true ? FloatingLabelBehavior.always : null,
                 hintText: hint(),
-                hintStyle: widget.theme?.hintStyle ?? widget.scope.application.settings.fields.hintStyle,
-                iconColor: widget.theme?.iconColor ?? widget.scope.application.settings.fields.iconColor,
-                suffixIconColor: widget.theme?.suffixIconColor ?? widget.scope.application.settings.fields.suffixIconColor,
-                prefixStyle: widget.theme?.prefixStyle ?? TextStyle(color: widget.scope.application.settings.colors.text, fontSize: 16),
-                suffixStyle: widget.theme?.suffixStyle ?? TextStyle(color: widget.scope.application.settings.colors.text, fontSize: 16),
+                hintStyle: widget.theme?.hintStyle ?? widget.scope!.application!.settings!.fields!.hintStyle,
+                iconColor: widget.theme?.iconColor ?? widget.scope!.application!.settings!.fields!.iconColor,
+                suffixIconColor: widget.theme?.suffixIconColor ?? widget.scope!.application!.settings!.fields!.suffixIconColor,
+                prefixStyle: widget.theme?.prefixStyle ?? TextStyle(color: widget.scope!.application!.settings!.colors!.text, fontSize: 16),
+                suffixStyle: widget.theme?.suffixStyle ?? TextStyle(color: widget.scope!.application!.settings!.colors!.text, fontSize: 16),
                 errorText: warning,
-                border: widget.theme?.borderRadius != null ? UnderlineInputBorder(borderSide: BorderSide.none, borderRadius: widget.theme?.borderRadius) : (widget.theme?.border ?? widget.scope.application.settings.fields.border ?? UnderlineInputBorder(borderSide: BorderSide.none, borderRadius: BorderRadius.all(Radius.circular(8)))),
-                disabledBorder: widget.theme?.borderless == true ? null : (widget.theme?.disabledBorder ?? widget.scope.application.settings.fields.disabledBorder),
-                enabledBorder: widget.theme?.borderless == true ? null : (widget.theme?.enabledBorder ?? widget.scope.application.settings.fields.enabledBorder),
-                focusedBorder: widget.theme?.borderless == true ? null : (widget.theme?.focusedBorder ?? widget.scope.application.settings.fields.focusedBorder),
-                errorBorder: widget.theme?.borderless == true ? null : (widget.theme?.errorBorder ?? widget.scope.application.settings.fields.errorBorder),
-                focusedErrorBorder: widget.theme?.borderless == true ? null : (widget.theme?.focusedErrorBorder ?? widget.scope.application.settings.fields.focusedErrorBorder),
-                fillColor: _hovering == true ? (widget.theme?.hoverColor ?? widget.scope.application.settings.fields.hoverColor) : (focused ? (widget.theme?.focusColor ?? widget.scope.application.settings.fields.focusColor ?? widget.scope.application.settings.colors.focus) : (widget.theme?.fillColor ?? widget.scope.application.settings.fields.fillColor ?? widget.scope.application.settings.colors.input)),
-                hoverColor: widget.theme?.hoverColor ?? widget.scope.application.settings.fields.hoverColor,
-                errorStyle: widget.theme?.errorStyle ?? widget.scope.application.settings.fields.errorStyle,
-                isDense: widget.theme?.isDense != null ? widget.theme?.isDense : (widget.scope.application.settings.fields.isDense != null ? widget.scope.application.settings.fields.isDense : false),
+                border: widget.theme?.borderRadius != null ? UnderlineInputBorder(borderSide: BorderSide.none, borderRadius: widget.theme?.borderRadius!) : (widget.theme?.border ?? widget.scope!.application!.settings!.fields!.border ?? UnderlineInputBorder(borderSide: BorderSide.none, borderRadius: BorderRadius.all(Radius.circular(8)))),
+                disabledBorder: widget.theme?.borderless == true ? null : (widget.theme?.disabledBorder as InputBorder? ?? widget.scope!.application!.settings!.fields!.disabledBorder),
+                enabledBorder: widget.theme?.borderless == true ? null : (widget.theme?.enabledBorder as InputBorder? ?? widget.scope!.application!.settings!.fields!.enabledBorder),
+                focusedBorder: widget.theme?.borderless == true ? null : (widget.theme?.focusedBorder as InputBorder? ?? widget.scope!.application!.settings!.fields!.focusedBorder),
+                errorBorder: widget.theme?.borderless == true ? null : (widget.theme?.errorBorder as InputBorder? ?? widget.scope!.application!.settings!.fields!.errorBorder),
+                focusedErrorBorder: widget.theme?.borderless == true ? null : (widget.theme?.focusedErrorBorder as InputBorder? ?? widget.scope!.application!.settings!.fields!.focusedErrorBorder),
+                fillColor: _hovering == true ? (widget.theme?.hoverColor ?? widget.scope!.application!.settings!.fields!.hoverColor) : (focused ? (widget.theme?.focusColor ?? widget.scope!.application!.settings!.fields!.focusColor ?? widget.scope!.application!.settings!.colors!.focus) : (widget.theme?.fillColor ?? widget.scope!.application!.settings!.fields!.fillColor ?? widget.scope!.application!.settings!.colors!.input)),
+                hoverColor: widget.theme?.hoverColor ?? widget.scope!.application!.settings!.fields!.hoverColor,
+                errorStyle: widget.theme?.errorStyle ?? widget.scope!.application!.settings!.fields!.errorStyle,
+                isDense: widget.theme?.isDense != null ? widget.theme?.isDense : (widget.scope!.application!.settings!.fields!.isDense != null ? widget.scope!.application!.settings!.fields!.isDense : false),
                 suffixIcon: widget.theme?.minimal == true
                     ? null
                     : MouseRegion(
@@ -541,7 +541,7 @@ class Field<V, F extends FieldWidget<V>> extends FieldState<V, F> with AfterInit
   }
 
   void _beginLookup() async {
-    final value$ = await lookup?.call();
+    final V value$ = (await lookup?.call())!;
     if (value$ != null) {
       submit(value$);
     }
@@ -560,7 +560,7 @@ class Field<V, F extends FieldWidget<V>> extends FieldState<V, F> with AfterInit
               height: 20,
               child: CircularProgressIndicator(
                 strokeWidth: 3,
-                valueColor: AlwaysStoppedAnimation<Color>(widget.scope.application.settings.colors.primary),
+                valueColor: AlwaysStoppedAnimation<Color>(widget.scope!.application!.settings!.colors!.primary),
               ),
             ),
           ),
@@ -569,13 +569,13 @@ class Field<V, F extends FieldWidget<V>> extends FieldState<V, F> with AfterInit
     }
 
     if (widget.readonly == true) {
-      return Icon(Icons.lock_outline, color: widget.scope.application.settings.colors.primary);
+      return Icon(Icons.lock_outline, color: widget.scope!.application!.settings!.colors!.primary);
     }
 
     if (hasValue || canClear) {
-      return Icon(Icons.clear, color: widget.scope.application.settings.colors.primary);
+      return Icon(Icons.clear, color: widget.scope!.application!.settings!.colors!.primary);
     } else {
-      return Icon(widget.sufixIcon ?? Icons.search, color: warning != null ? widget.scope.application.settings.colors.danger : widget.scope.application.settings.colors.primary);
+      return Icon(widget.sufixIcon ?? Icons.search, color: warning != null ? widget.scope!.application!.settings!.colors!.danger : widget.scope!.application!.settings!.colors!.primary);
     }
   }
 
@@ -584,7 +584,7 @@ class Field<V, F extends FieldWidget<V>> extends FieldState<V, F> with AfterInit
     if (value == null) {
       _value = null;
     } else if (widget.parser != null) {
-      _value = widget.parser(value);
+      _value = widget.parser!(value);
     } else if (value is V) {
       _value = value;
     } else {
@@ -592,10 +592,10 @@ class Field<V, F extends FieldWidget<V>> extends FieldState<V, F> with AfterInit
     }
   }
 
-  String _getValidation(V value) => widget.visible != false && widget.validator != null ? widget.validator(value) : null;
+  String? _getValidation(V? value) => widget.visible != false && widget.validator != null ? widget.validator!(value) : null;
 
   @protected
-  String get warning => _warning;
+  String? get warning => _warning;
 
   @protected
   set warning(value) {
@@ -604,13 +604,13 @@ class Field<V, F extends FieldWidget<V>> extends FieldState<V, F> with AfterInit
     });
   }
 
-  V get value => _value;
+  V? get value => _value;
 
   set value(dynamic value) {
     if (value == null) {
       _value = null;
     } else if (widget.parser != null) {
-      _value = widget.parser(value);
+      _value = widget.parser!(value);
     } else if (value is V) {
       _value = value;
     } else {
@@ -622,10 +622,10 @@ class Field<V, F extends FieldWidget<V>> extends FieldState<V, F> with AfterInit
 
   bool get focused => _focused;
 
-  FieldsForm get form => widget.scope.forms[widget.group ?? widget.scope.key];
+  FieldsForm get form => widget.scope!.forms![widget.group ?? widget.scope!.key];
 
   bool get isEmpty {
-    return value?.toString()?.isNotEmpty != true;
+    return value?.toString().isNotEmpty != true;
   }
 }
 

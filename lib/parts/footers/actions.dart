@@ -3,20 +3,20 @@ import 'package:flutter/material.dart';
 
 class ActionsFooter extends ScreenFooter {
   @protected
-  List<ActionIcon> actions;
-  List<ActionButton> buttons;
+  List<ActionIcon>? actions;
+  List<ActionButton>? buttons;
 
   ActionsFooter({
-    @required Scope scope,
-    bool Function() isVisible,
+    required Scope scope,
+    bool Function()? isVisible,
     this.actions,
     this.buttons,
   }) : super(scope: scope, isVisible: isVisible);
 
   @override
   Widget content() {
-    var $actions = actions != null ? actions.where(($action) => $action.isVisible?.call() != false).map(($action) => $action.build()).toList() : null;
-    var $buttons = buttons != null ? buttons.where(($button) => $button.isVisible?.call() != false).map(($button) => $button.build()).toList() : null;
+    var $actions = actions != null ? actions!.where(($action) => $action.isVisible?.call() != false).map(($action) => $action.build()).toList() : null;
+    var $buttons = buttons != null ? buttons!.where(($button) => $button.isVisible?.call() != false).map(($button) => $button.build()).toList() : null;
 
     return Row(
       children: <Widget>[

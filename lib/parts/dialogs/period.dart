@@ -8,26 +8,26 @@ import 'package:flutter_translate/flutter_translate.dart';
 
 class PeriodDialog extends ScopeDialog {
   final String title;
-  final IconData icon;
-  final PeriodValue selectedValue;
-  final bool allowAllMonths;
+  final IconData? icon;
+  final PeriodValue? selectedValue;
+  final bool? allowAllMonths;
 
-  PeriodDialog(Scope scope, {this.title, this.icon, this.selectedValue, this.allowAllMonths})
+  PeriodDialog(Scope scope, {required this.title, this.icon, this.selectedValue, this.allowAllMonths})
       : assert(title != null),
         super(scope) {
     super.dismissible = true;
   }
 
   bool notEqual(PeriodValue value) {
-    return value == null || selectedValue == null || value.year != selectedValue.year || value.month != selectedValue.month;
+    return value == null || selectedValue == null || value.year != selectedValue!.year || value.month != selectedValue!.month;
   }
 
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(scope.application.settings.dialogs.dialogRadius ?? 20.0))),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(scope.application!.settings!.dialogs!.dialogRadius ?? 20.0))),
       contentPadding: EdgeInsets.only(bottom: 20, left: 24, right: 24, top: 5),
-      contentTextStyle: TextStyle(fontSize: title != null ? 16.4 : 20, color: scope.application.settings.colors.text, fontWeight: FontWeight.w400),
+      contentTextStyle: TextStyle(fontSize: title != null ? 16.4 : 20, color: scope.application!.settings!.colors!.text, fontWeight: FontWeight.w400),
       title: icon != null
           ? Padding(
               padding: const EdgeInsets.only(bottom: 10),
@@ -52,7 +52,7 @@ class PeriodDialog extends ScopeDialog {
           : Container(
               padding: EdgeInsets.only(bottom: 10),
               child: new Text(
-                title ?? scope.title,
+                title ?? scope.title!,
                 textAlign: TextAlign.center,
               ),
             ),
@@ -72,11 +72,11 @@ class PeriodDialog extends ScopeDialog {
 
 class PeriodSelector extends StatefulWidget {
   final Scope scope;
-  final PeriodValue selected;
-  final Function(PeriodValue value) onTap;
-  final bool allowAllMonths;
+  final PeriodValue? selected;
+  final Function(PeriodValue value)? onTap;
+  final bool? allowAllMonths;
 
-  PeriodSelector({@required this.scope, this.selected, this.onTap, this.allowAllMonths});
+  PeriodSelector({required this.scope, this.selected, this.onTap, this.allowAllMonths});
 
   @override
   _PeriodSelectorState createState() => _PeriodSelectorState();
@@ -86,8 +86,8 @@ class _PeriodSelectorState extends State<PeriodSelector> {
   final List<int> _verticals = [1, 2, 3, 4, 5, 6, 0];
   final List<int> _horizontals = [1, 2];
   List<int> _years = [];
-  int _selectedYear;
-  int _selectedMonth;
+  int? _selectedYear;
+  int? _selectedMonth;
 
   @override
   void setState(fn) {
@@ -118,9 +118,9 @@ class _PeriodSelectorState extends State<PeriodSelector> {
             children: _years.map(($year) {
               return TextButton(
                 caption: $year.toString(),
-                radius: settings.dialogs.buttonRadius,
-                textColor: _selectedYear == $year ? settings.colors.active : null,
-                color: _selectedYear == $year ? settings.colors.primary : settings.colors.secudary,
+                radius: settings!.dialogs!.buttonRadius,
+                textColor: _selectedYear == $year ? settings!.colors!.active : null,
+                color: _selectedYear == $year ? settings!.colors!.primary : settings!.colors!.secudary,
                 margin: EdgeInsets.symmetric(vertical: 5),
                 onPressed: () {
                   setState(() {
@@ -137,7 +137,7 @@ class _PeriodSelectorState extends State<PeriodSelector> {
           padding: EdgeInsets.only(top: 16),
           decoration: BoxDecoration(
             border: Border(
-              top: BorderSide(width: 1.0, color: settings.colors.separator),
+              top: BorderSide(width: 1.0, color: settings!.colors!.separator),
             ),
           ),
           child: Column(
@@ -154,9 +154,9 @@ class _PeriodSelectorState extends State<PeriodSelector> {
                       child: TextButton(
                         caption: translate('anxeb.parts.dialogs.period.all_month'),
                         //TR 'Todos los Meses',
-                        radius: settings.dialogs.buttonRadius,
-                        textColor: activeMonth && _selectedMonth == null ? settings.colors.active : null,
-                        color: activeMonth && _selectedMonth == null ? settings.colors.primary : settings.colors.secudary,
+                        radius: settings!.dialogs!.buttonRadius,
+                        textColor: activeMonth && _selectedMonth == null ? settings!.colors!.active : null,
+                        color: activeMonth && _selectedMonth == null ? settings!.colors!.primary : settings!.colors!.secudary,
                         margin: EdgeInsets.symmetric(vertical: 5),
                         onPressed: () {
                           setState(() {
@@ -184,9 +184,9 @@ class _PeriodSelectorState extends State<PeriodSelector> {
                       margin: EdgeInsets.only(right: h == 1 ? 5 : 0, left: h > 1 ? 5 : 0),
                       child: TextButton(
                         caption: Utils.convert.fromIndexToMonth($month),
-                        radius: settings.dialogs.buttonRadius,
-                        textColor: activeMonth && _selectedMonth == $month ? settings.colors.active : null,
-                        color: activeMonth && _selectedMonth == $month ? settings.colors.primary : settings.colors.secudary,
+                        radius: settings!.dialogs!.buttonRadius,
+                        textColor: activeMonth && _selectedMonth == $month ? settings!.colors!.active : null,
+                        color: activeMonth && _selectedMonth == $month ? settings!.colors!.primary : settings!.colors!.secudary,
                         margin: EdgeInsets.symmetric(vertical: 5),
                         onPressed: () {
                           setState(() {
@@ -211,7 +211,7 @@ class _PeriodSelectorState extends State<PeriodSelector> {
     );
   }
 
-  Settings get settings => widget.scope.application.settings;
+  Settings? get settings => widget.scope.application!.settings;
 
   int get currentYear => DateTime.now().year;
 
@@ -219,15 +219,15 @@ class _PeriodSelectorState extends State<PeriodSelector> {
 }
 
 class PeriodValue {
-  int _year;
-  int _month;
+  int? _year;
+  int? _month;
 
-  PeriodValue({int year, int month}) {
+  PeriodValue({int? year, int? month}) {
     _year = year;
     _month = month;
   }
 
-  PeriodValue.now({bool allMonths}) {
+  PeriodValue.now({bool? allMonths}) {
     _year = DateTime.now().year;
     _month = allMonths == true ? null : DateTime.now().month;
   }
@@ -240,7 +240,7 @@ class PeriodValue {
   }
 
   @override
-  String toString({bool light}) {
+  String toString({bool? light}) {
     if (_year != null) {
       if (_month != null) {
         return (light != true ? '${translate('anxeb.parts.dialogs.period.to_string_prefix')} ' : '') + '${Utils.convert.fromIndexToMonth(_month)} $_year'; //TR Período
@@ -254,7 +254,7 @@ class PeriodValue {
     _month = DateTime.now().month;
   }
 
-  int get year => _year;
+  int? get year => _year;
 
-  int get month => _month;
+  int? get month => _month;
 }

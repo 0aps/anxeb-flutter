@@ -1,18 +1,18 @@
 import 'package:flutter/material.dart';
 
 class StateButton extends StatelessWidget {
-  final GestureTapCallback onTap;
-  final IconData icon;
-  final EdgeInsets iconPadding;
-  final EdgeInsets padding;
-  final double size;
-  final Color color;
-  final String tooltip;
-  final bool active;
-  final bool visible;
+  final GestureTapCallback? onTap;
+  final IconData? icon;
+  final EdgeInsets? iconPadding;
+  final EdgeInsets? padding;
+  final double? size;
+  final Color? color;
+  final String? tooltip;
+  final bool? active;
+  final bool? visible;
 
   StateButton({
-    Key key,
+    Key? key,
     this.onTap,
     this.icon,
     this.iconPadding,

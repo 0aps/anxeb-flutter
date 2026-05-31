@@ -5,22 +5,22 @@ import '../screen/scope.dart';
 import 'device.dart';
 
 class ScreenAction {
-  final ScreenScope scope;
-  final IconData Function() icon;
-  final VoidCallback onPressed;
-  final Color Function() color;
-  final bool Function() isDisabled;
-  final bool Function() isVisible;
-  final FloatingActionButtonLocation locator;
-  final List<AltAction> alternates;
-  final double separation;
-  final double offset;
-  final double bottomOffset;
-  final bool mini;
-  bool _hidden;
+  final ScreenScope? scope;
+  final IconData? Function()? icon;
+  final VoidCallback? onPressed;
+  final Color Function()? color;
+  final bool Function()? isDisabled;
+  final bool Function()? isVisible;
+  final FloatingActionButtonLocation? locator;
+  final List<AltAction>? alternates;
+  final double? separation;
+  final double? offset;
+  final double? bottomOffset;
+  final bool? mini;
+  bool? _hidden;
 
   ScreenAction({
-    @required this.scope,
+    required this.scope,
     this.icon,
     this.onPressed,
     this.color,
@@ -35,15 +35,15 @@ class ScreenAction {
   });
 
   ScreenAction.back({
-    @required this.scope,
+    required this.scope,
     this.isDisabled,
     this.isVisible,
     this.offset,
     this.bottomOffset,
   })
       : mini = true,
-        color = (() => scope.application.settings.colors.primary),
-        onPressed = (() => scope.view.dismiss()),
+        color = (() => scope!.application!.settings!.colors!.primary),
+        onPressed = (() => scope!.view.dismiss()),
         alternates = null,
         separation = null,
         locator = ScreenActionLocator(alignment: Alignment.bottomLeft),
@@ -51,22 +51,22 @@ class ScreenAction {
 
   void show() {
     _hidden = false;
-    scope.rasterize();
+    scope!.rasterize();
   }
 
   void hide() {
     _hidden = true;
-    scope.rasterize();
+    scope!.rasterize();
   }
 
-  Widget build() {
+  Widget? build() {
     if (_hidden == true || isVisible?.call() == false) {
       return null;
     }
     return FloatAction(
       scope: scope,
       onPressed: onPressed,
-      color: color?.call() ?? scope.application.settings.colors.success,
+      color: color?.call() ?? scope!.application!.settings!.colors!.success,
       icon: icon?.call() ?? Icons.check,
       disabled: isDisabled?.call(),
       alternates: alternates,
@@ -74,7 +74,7 @@ class ScreenAction {
       topOffset: offset,
       mini: mini,
       bottomOffset: bottomOffset ??
-          (Device.isAndroid && scope.window.overlay.extendBodyFullScreen == true ? 60.0 : 0.0),
+          (Device.isAndroid && scope!.window!.overlay!.extendBodyFullScreen == true ? 60.0 : 0.0),
     );
   }
 
