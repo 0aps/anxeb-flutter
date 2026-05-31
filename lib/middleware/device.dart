@@ -302,45 +302,45 @@ class DevicePermissions {
 }
 
 class DeviceSettings {
-  Future wifi() => AppSettings.openWIFISettings();
+  Future wifi() => AppSettings.openAppSettings(type: AppSettingsType.wifi);
 
-  Future wireless() => AppSettings.openWirelessSettings();
+  Future wireless() => AppSettings.openAppSettings(type: AppSettingsType.wireless);
 
-  Future location() => AppSettings.openLocationSettings();
+  Future location() => AppSettings.openAppSettings(type: AppSettingsType.location);
 
-  Future security() => AppSettings.openSecuritySettings();
+  Future security() => AppSettings.openAppSettings(type: AppSettingsType.security);
 
-  Future lock() => AppSettings.openLockAndPasswordSettings();
+  Future lock() => AppSettings.openAppSettings(type: AppSettingsType.lockAndPassword);
 
-  Future bluetooth() => AppSettings.openBluetoothSettings();
+  Future bluetooth() => AppSettings.openAppSettings(type: AppSettingsType.bluetooth);
 
-  Future roaming() => AppSettings.openDataRoamingSettings();
+  Future roaming() => AppSettings.openAppSettings(type: AppSettingsType.dataRoaming);
 
-  Future date() => AppSettings.openDateSettings();
+  Future date() => AppSettings.openAppSettings(type: AppSettingsType.date);
 
-  Future display() => AppSettings.openDisplaySettings();
+  Future display() => AppSettings.openAppSettings(type: AppSettingsType.display);
 
-  Future notification() => AppSettings.openNotificationSettings();
+  Future notification() => AppSettings.openAppSettings(type: AppSettingsType.notification);
 
-  Future sound() => AppSettings.openSoundSettings();
+  Future sound() => AppSettings.openAppSettings(type: AppSettingsType.sound);
 
-  Future storage() => AppSettings.openInternalStorageSettings();
+  Future storage() => AppSettings.openAppSettings(type: AppSettingsType.internalStorage);
 
-  Future battery() => AppSettings.openBatteryOptimizationSettings();
+  Future battery() => AppSettings.openAppSettings(type: AppSettingsType.batteryOptimization);
 
   Future app() => AppSettings.openAppSettings();
 
-  Future nfc() => AppSettings.openNFCSettings();
+  Future nfc() => AppSettings.openAppSettings(type: AppSettingsType.nfc);
 
-  Future device() => AppSettings.openDeviceSettings();
+  Future device() => AppSettings.openAppSettings(type: AppSettingsType.device);
 
-  Future vpn() => AppSettings.openVPNSettings();
+  Future vpn() => AppSettings.openAppSettings(type: AppSettingsType.vpn);
 
-  Future accessibility() => AppSettings.openAccessibilitySettings();
+  Future accessibility() => AppSettings.openAppSettings(type: AppSettingsType.accessibility);
 
-  Future development() => AppSettings.openDevelopmentSettings();
+  Future development() => AppSettings.openAppSettings(type: AppSettingsType.developer);
 
-  Future hotspot() => AppSettings.openHotspotSettings();
+  Future hotspot() => AppSettings.openAppSettings(type: AppSettingsType.hotspot);
 }
 
 class DeviceInfo {

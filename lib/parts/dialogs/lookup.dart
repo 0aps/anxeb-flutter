@@ -12,7 +12,7 @@ import '../../widgets/fields/text.dart';
 class LookupDialog<V> extends ScopeDialog {
   final String title;
   final IconData? icon;
-  final Future<List<V>> Function(String text)? list;
+  final Future<List<V>> Function(String? text)? list;
   final String Function(V value)? displayText;
   final String? label;
   final FieldWidgetTheme? theme;

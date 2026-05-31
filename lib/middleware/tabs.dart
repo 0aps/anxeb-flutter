@@ -80,9 +80,9 @@ class ScreenTabs {
 
   get currentData => current?.data;
 
-  List<TabItem> get _filteredItems => items != null ? items.where(($tab) => $tab.isVisible?.call() != false).toList() : null;
+  List<TabItem> get _filteredItems => items != null ? items.where(($tab) => $tab.isVisible?.call() != false).toList() : <TabItem>[];
 
-  TabItem? get current => currentIndex != null && _filteredItems != null ? _filteredItems[currentIndex!] : null;
+  TabItem? get current => currentIndex != null && _filteredItems.isNotEmpty ? _filteredItems[currentIndex!] : null;
 
   int? get currentIndex => _controller?.index;
 }

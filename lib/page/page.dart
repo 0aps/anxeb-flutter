@@ -56,7 +56,7 @@ class PageWidget<A extends Application, M extends PageInfo?> extends StatefulWid
     middleware!.info = _inmeta.info as M?;
 
     if (state.extra != null && (state.extra as dynamic)['preload'] != null) {
-      if (state.matchedLocation == state.location) {
+      if (state.matchedLocation == state.uri.toString()) {
         var obj = (state.extra as dynamic);
         if (obj['preload'] is Function) {
           obj['preload'](_inmeta.info);
@@ -180,7 +180,7 @@ class PageView<T extends PageWidget, A extends Application, M extends PageInfo?>
     if (_initialized != true && _initializing != true) {
       _initializing = true;
       await init();
-      if (info!.state!.matchedLocation == info!.state!.location) {
+      if (info!.state!.matchedLocation == info!.state!.uri.toString()) {
         setup()!.then((value) {
           rasterize();
         });

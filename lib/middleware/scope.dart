@@ -45,7 +45,7 @@ class Scope {
   bool? _idling;
   bool? _busying;
   int? _busyCountDown;
-  int? tick;
+  late int tick;
 
   dynamic box;
 
@@ -66,7 +66,7 @@ class Scope {
 
   void rasterize([VoidCallback? fn]) {}
 
-  Future<bool>? dismiss() => null;
+  Future<bool> dismiss() async => false;
 
   Future _checkBusyCountDown() async {
     if (_busyCountDown == 1) {
@@ -74,7 +74,7 @@ class Scope {
       alerts!.exception(translate('anxeb.middleware.scope.busy_timeout'), title: translate('anxeb.middleware.scope.process_error')).show();
     } else if (_busyCountDown! > 1) {
       Future.delayed(Duration(milliseconds: 1000), () {
-        _busyCountDown--;
+        _busyCountDown = _busyCountDown! - 1;
         _checkBusyCountDown();
       });
     }

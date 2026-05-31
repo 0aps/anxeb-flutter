@@ -56,11 +56,11 @@ class Analytics {
   void setup({Scope? scope}) {
     _scope = scope;
     if (_scope?.key != null) {
-      firebase!.logEvent(name: 'view_navigation', parameters: {'name': _scope!.key});
+      firebase!.logEvent(name: 'view_navigation', parameters: {'name': _scope!.key!});
     }
   }
 
-  Future<void> log(String name, {Map<String, dynamic>? params}) {
+  Future<void> log(String name, {Map<String, Object>? params}) {
     return firebase!.logEvent(name: name, parameters: params);
   }
 

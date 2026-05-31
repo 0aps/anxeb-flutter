@@ -501,7 +501,7 @@ class Field<V, F extends FieldWidget<V?>> extends FieldState<V, F> with AfterIni
                 prefixStyle: widget.theme?.prefixStyle ?? TextStyle(color: widget.scope!.application!.settings!.colors!.text, fontSize: 16),
                 suffixStyle: widget.theme?.suffixStyle ?? TextStyle(color: widget.scope!.application!.settings!.colors!.text, fontSize: 16),
                 errorText: warning,
-                border: widget.theme?.borderRadius != null ? UnderlineInputBorder(borderSide: BorderSide.none, borderRadius: widget.theme?.borderRadius!) : (widget.theme?.border ?? widget.scope!.application!.settings!.fields!.border ?? UnderlineInputBorder(borderSide: BorderSide.none, borderRadius: BorderRadius.all(Radius.circular(8)))),
+                border: widget.theme?.borderRadius != null ? UnderlineInputBorder(borderSide: BorderSide.none, borderRadius: widget.theme!.borderRadius!) : (widget.theme?.border ?? widget.scope!.application!.settings!.fields!.border ?? UnderlineInputBorder(borderSide: BorderSide.none, borderRadius: BorderRadius.all(Radius.circular(8)))),
                 disabledBorder: widget.theme?.borderless == true ? null : (widget.theme?.disabledBorder as InputBorder? ?? widget.scope!.application!.settings!.fields!.disabledBorder),
                 enabledBorder: widget.theme?.borderless == true ? null : (widget.theme?.enabledBorder as InputBorder? ?? widget.scope!.application!.settings!.fields!.enabledBorder),
                 focusedBorder: widget.theme?.borderless == true ? null : (widget.theme?.focusedBorder as InputBorder? ?? widget.scope!.application!.settings!.fields!.focusedBorder),

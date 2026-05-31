@@ -66,7 +66,7 @@ class MenuGroup extends MenuItem {
     required String key,
     required IconData icon,
     String? hint,
-    Future<IView> Function(Key key)? view,
+    Future<IView> Function(Key? key)? view,
     Function(dynamic data)? result,
     double? iconScale,
     double? iconVOffset,

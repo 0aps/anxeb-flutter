@@ -90,7 +90,6 @@ class _AuthsGoogle {
 
   String? clientId;
   String? hostedDomain;
-  SignInOption signInOption = SignInOption.standard;
   List<String> scopes = <String>[];
 }
 

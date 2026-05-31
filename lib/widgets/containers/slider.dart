@@ -197,7 +197,7 @@ class _SlideState extends State<_Slide> with TickerProviderStateMixin {
           child: FadeTransition(
             opacity: _opacityAnimation,
             child: Image(
-              image: this.widget.definition?.image!,
+              image: this.widget.definition!.image!,
             ),
           ),
         ),

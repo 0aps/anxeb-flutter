@@ -32,7 +32,7 @@ class Converters {
     final validator = CreditCardValidator();
     final valres = value != null ? validator.validateCCNum(value.toString()) : null;
     if (valres?.isValid == true) {
-      switch (valres.ccType.type) {
+      switch (valres!.ccType.type) {
         case CCTypes.TYPE_VISA:
           return CreditCardType.visa;
         case CCTypes.TYPE_AMEX:
@@ -95,7 +95,7 @@ class Converters {
     }
   }
 
-  Color fromHexToColor(String hexString) {
+  Color? fromHexToColor(String hexString) {
     if (hexString == null) {
       return null;
     }
@@ -138,7 +138,7 @@ class Converters {
     return result;
   }
 
-  String fromPathToFilename(String value) {
+  String? fromPathToFilename(String value) {
     if (value == null) {
       return null;
     }
@@ -160,11 +160,11 @@ class Converters {
     return value.toUpperCase().trim();
   }
 
-  String fromStringToTrimedString(String value) {
+  String? fromStringToTrimedString(String value) {
     return value != null ? value.trim() : null;
   }
 
-  String fromDurationToDetail(Duration duration, {bool showDays = true, bool showHours = true, bool showMinutes = true, bool showSeconds = true, bool showZeros = false}) {
+  String? fromDurationToDetail(Duration duration, {bool showDays = true, bool showHours = true, bool showMinutes = true, bool showSeconds = true, bool showZeros = false}) {
     if (duration == null) {
       return null;
     }
@@ -175,7 +175,7 @@ class Converters {
     return '${showDays && (showZeros || days > 0) ? '${days}d ' : ''}${showHours && (showZeros || hours > 0) ? '${hours}h ' : ''}${showMinutes && (showZeros || minutes > 0) ? '${minutes}m ' : ''}${showSeconds && (showZeros || seconds > 0) ? '${seconds}s' : ''}';
   }
 
-  String fromSecondsToDurationCaption(int seconds) {
+  String? fromSecondsToDurationCaption(int seconds) {
     if (seconds == null) {
       return null;
     }
@@ -221,7 +221,7 @@ class Converters {
     }
   }
 
-  String fromDateToDurationCaption(DateTime date) {
+  String? fromDateToDurationCaption(DateTime date) {
     if (date == null) {
       return null;
     }
@@ -229,7 +229,7 @@ class Converters {
     return fromDurationToHumanCaption(duration);
   }
 
-  String fromDurationToHumanCaption(Duration duration) {
+  String? fromDurationToHumanCaption(Duration duration) {
     if (duration == null) {
       return null;
     }
@@ -274,7 +274,7 @@ class Converters {
     }
   }
 
-  String fromMetersToDistanceCaption(double meters) {
+  String? fromMetersToDistanceCaption(double meters) {
     if (meters == null) {
       return null;
     }
@@ -303,7 +303,7 @@ class Converters {
     return (prefix ?? '') + result + (sufix ?? '');
   }
 
-  String fromDateToFullDateString(DateTime date, {bool? seconds, bool? time}) {
+  String? fromDateToFullDateString(DateTime date, {bool? seconds, bool? time}) {
     if (date == null) {
       return null;
     }
@@ -317,7 +317,7 @@ class Converters {
     }
   }
 
-  String fromCmToHeightMetric(double cm) {
+  String? fromCmToHeightMetric(double cm) {
     if (cm == null) {
       return null;
     }
@@ -329,7 +329,7 @@ class Converters {
     return '$feets\' $inches\'\'';
   }
 
-  String fromDateToLocalizedDate(DateTime date, {bool? withTime}) {
+  String? fromDateToLocalizedDate(DateTime date, {bool? withTime}) {
     if (date == null) return null;
 
     if (withTime == true) {
@@ -339,7 +339,7 @@ class Converters {
     }
   }
 
-  String fromDateToLocalizedTime(DateTime date, {bool? duration}) {
+  String? fromDateToLocalizedTime(DateTime date, {bool? duration}) {
     if (date == null) return null;
     final prefix = DateFormat.jms(translate('anxeb.formats.date_locale')).format(date.toLocal()).replaceAll('.', '').replaceAll(' ', '').toUpperCase();
 
@@ -398,7 +398,7 @@ class Converters {
     return '$caption $sufix';
   }
 
-  String fromDateToFileDateString(DateTime date) {
+  String? fromDateToFileDateString(DateTime date) {
     if (date == null) {
       return null;
     }
@@ -406,11 +406,7 @@ class Converters {
   }
 
   DateTime fromTickToDate(int timestamp) {
-    if (timestamp != null) {
-      return DateTime.fromMillisecondsSinceEpoch(timestamp * 1000, isUtc: true);
-    } else {
-      return null;
-    }
+    return DateTime.fromMillisecondsSinceEpoch(timestamp * 1000, isUtc: true);
   }
 
   double? fromAnyToDouble(value, {int? decimals}) {
@@ -444,7 +440,7 @@ class Converters {
     return TimeOfDay(hour: date.toLocal().hour, minute: date.toLocal().minute);
   }
 
-  int fromDateToTick(DateTime date) {
+  int? fromDateToTick(DateTime date) {
     return date != null ? (date.toUtc().millisecondsSinceEpoch ~/ 1000) : null;
   }
 
@@ -459,7 +455,7 @@ class Converters {
     }
   }
 
-  String fromStringToNameCase(String value) {
+  String? fromStringToNameCase(String value) {
     if (value == null) {
       return null;
     }
@@ -553,7 +549,7 @@ class Converters {
     return null;
   }
 
-  int fromDurationToTicks(Duration propertyValue) {
+  int? fromDurationToTicks(Duration propertyValue) {
     return propertyValue != null ? propertyValue.inMilliseconds : null;
   }
 }

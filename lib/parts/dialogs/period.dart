@@ -247,7 +247,7 @@ class PeriodValue {
       }
       return '${translate('anxeb.parts.dialogs.period.year_prefix')} $_year';
     }
-    return null;
+    return '';
   }
 
   void setCurrentMonth() {

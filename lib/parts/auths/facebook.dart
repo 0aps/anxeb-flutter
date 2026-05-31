@@ -36,22 +36,30 @@ class FacebookAuth extends AuthProvider {
 
       if (session != null) {
         var api = Api('https://graph.facebook.com/v12.0/');
-        var profileData = await api.get('me?fields=name,first_name,last_name,email&access_token=${session.token}');
+        var profileData = await api.get('me?fields=name,first_name,last_name,email&access_token=${session.tokenString}');
 
         AuthResultModel result = AuthResultModel();
         result.id = profileData['id'];
         result.firstNames = profileData['first_name'];
         result.lastNames = profileData['last_name'];
         result.email = profileData['email'];
-        result.photo = 'https://graph.facebook.com/v12.0/me/picture?height=320&access_token=${session.token}';
-        result.token = session.token;
+        result.photo = 'https://graph.facebook.com/v12.0/me/picture?height=320&access_token=${session.tokenString}';
+        result.token = session.tokenString;
         result.provider = 'facebook';
-        result.meta = {
-          'userId': session.userId,
-          'expires': session.expires.toIso8601String(),
-          'permissions': session.grantedPermissions,
-          'declinedPermissions': session.declinedPermissions,
-        };
+
+        // flutter_facebook_auth 7.x exposes AccessToken as either a ClassicToken
+        // (classic login) or a LimitedToken (iOS limited login); only the
+        // classic token carries expiry/permission metadata.
+        var meta = <String, dynamic>{};
+        if (session is FB.ClassicToken) {
+          meta['userId'] = session.userId;
+          meta['expires'] = session.expires.toIso8601String();
+          meta['permissions'] = session.grantedPermissions;
+          meta['declinedPermissions'] = session.declinedPermissions;
+        } else if (session is FB.LimitedToken) {
+          meta['userId'] = session.userId;
+        }
+        result.meta = meta;
         return result;
       }
     } catch (err) {

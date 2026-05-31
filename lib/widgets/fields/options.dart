@@ -183,12 +183,10 @@ class _OptionsInputFieldState<V> extends Field<V?, OptionsInputField<V?>> {
       element.visitChildElements((element) {
         if (element.widget != null && element.widget is GestureDetector) {
           detector = element.widget as GestureDetector?;
-          return false;
+          return;
         } else {
           searchForGestureDetector(element);
         }
-
-        return true;
       });
     }
 

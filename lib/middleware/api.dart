@@ -176,7 +176,7 @@ class ApiException implements Exception {
     return ApiException(data['message'], data['code'], data);
   }
 
-  factory ApiException.fromErr(err) {
+  static ApiException? fromErr(err) {
     if (err is DioException) {
       if (err.type == DioExceptionType.connectionTimeout) {
         return ApiException(translate('anxeb.middleware.api.exception.connect_timeout'), 0, err); //TR Error de comunicación, favor revisar su conexión a la red

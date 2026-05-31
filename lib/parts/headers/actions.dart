@@ -1,6 +1,7 @@
 import 'package:anxeb_flutter/middleware/header.dart';
 import 'package:anxeb_flutter/middleware/scope.dart';
 import 'package:anxeb_flutter/misc/action_icon.dart';
+import 'package:anxeb_flutter/screen/scope.dart';
 import 'package:flutter/material.dart';
 
 class ActionsHeader extends ScreenHeader {
@@ -49,7 +50,7 @@ class ActionsHeader extends ScreenHeader {
   }
 }
 
-abstract class ActionItem {
+abstract mixin class ActionItem {
   bool Function()? isDisabled;
   bool Function()? isVisible;
   VoidCallback? onPressed;

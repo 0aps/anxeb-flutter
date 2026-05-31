@@ -270,11 +270,18 @@ class ScopeDialogs {
             Container(
               width: $size,
               height: $size,
-              child: QrImage(
+              child: QrImageView(
                 data: value,
                 version: QrVersions.auto,
-                foregroundColor: _scope!.application!.settings!.colors!.text,
                 size: $size,
+                eyeStyle: QrEyeStyle(
+                  eyeShape: QrEyeShape.square,
+                  color: _scope!.application!.settings!.colors!.text,
+                ),
+                dataModuleStyle: QrDataModuleStyle(
+                  dataModuleShape: QrDataModuleShape.square,
+                  color: _scope!.application!.settings!.colors!.text,
+                ),
               ),
             ),
             tip != null
@@ -615,7 +622,7 @@ class ScopeDialogs {
     ]);
   }
 
-  LookupDialog lookup<V>({required String title, IconData? icon, String? listing, Future<List<V>> Function(String text)? list, String Function(V value)? displayText, String Function(V value)? subtitleText, String? label, FieldWidgetTheme? theme, String? initialLookup}) {
+  LookupDialog lookup<V>({required String title, IconData? icon, String? listing, Future<List<V>> Function(String? text)? list, String Function(V value)? displayText, String Function(V value)? subtitleText, String? label, FieldWidgetTheme? theme, String? initialLookup}) {
     return LookupDialog<V>(
       _scope!,
       title: title,

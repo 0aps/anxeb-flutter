@@ -15,7 +15,7 @@ class PlaceholderBlock extends StatelessWidget implements PreferredSizeWidget {
   @override
   Widget build(BuildContext context) {
     if (isVisible?.call() == false) {
-      return null;
+      return const SizedBox.shrink();
     }
     return body();
   }
