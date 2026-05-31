@@ -17,7 +17,7 @@ import 'utils.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:open_store/open_store.dart';
 import 'package:app_settings/app_settings.dart';
-import 'package:scan/scan.dart';
+import 'package:mobile_scanner/mobile_scanner.dart';
 import 'package:flutter/foundation.dart' show kIsWeb;
 
 class Device {
@@ -133,7 +133,10 @@ class Device {
         allowMultiple: false,
         callback: (files) async {
           try {
-            final barcodeValue = await Scan.parse(files.first.path!);
+            final controller = MobileScannerController();
+            final capture = await controller.analyzeImage(files.first.path!);
+            await controller.dispose();
+            final barcodeValue = (capture != null && capture.barcodes.isNotEmpty) ? capture.barcodes.first.rawValue : null;
             if (barcodeValue?.isNotEmpty == true) {
               return barcodeValue;
             } else {

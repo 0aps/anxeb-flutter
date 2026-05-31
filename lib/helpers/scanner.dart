@@ -4,10 +4,8 @@ import 'package:anxeb_flutter/screen/screen.dart';
 import 'package:anxeb_flutter/parts/headers/actions.dart';
 import 'package:anxeb_flutter/widgets/actions/float.dart';
 import 'package:flutter/material.dart';
-import 'package:ai_barcode/ai_barcode.dart';
+import 'package:mobile_scanner/mobile_scanner.dart';
 import 'package:flutter_translate/flutter_translate.dart';
-
-import '../middleware/device.dart';
 
 class ScannerHelper extends ScreenWidget {
   final String? title;
@@ -23,62 +21,36 @@ class ScannerHelper extends ScreenWidget {
 }
 
 class _ScannerHelperState extends ScreenView<ScannerHelper, Application> {
-  late ScannerController _scannerController;
+  MobileScannerController? _scannerController;
   bool? _flashOn;
+  bool _handled = false;
 
   @override
   Future init() async {
     _flashOn = widget.autoflash == true;
-
-    _scannerController = ScannerController(scannerResult: (result) {
-      pop(result: result, force: true);
-    }, scannerViewCreated: () async {
-      if (Device.isIOS) {
-        await Future.delayed(Duration(milliseconds: 700), () {
-          _scannerController.startCamera();
-          _scannerController.startCameraPreview();
-        });
-      } else {
-        await Future.delayed(Duration(milliseconds: 0), () {
-          _scannerController.startCamera();
-          _scannerController.startCameraPreview();
-        });
-      }
-
-      if (_flashOn == true) {
-        _onFlash();
-      } else {
-        _offFlash();
-      }
-    });
+    _scannerController = MobileScannerController(
+      torchEnabled: _flashOn == true,
+    );
   }
 
-  void _offFlash() {
-    _scannerController.stopCameraPreview();
-    _scannerController.closeFlash();
-    _scannerController.startCameraPreview();
+  void _toggleFlash() {
+    _scannerController?.toggleTorch();
   }
 
-  void _onFlash() {
-    _scannerController.stopCameraPreview();
-    _scannerController.openFlash();
-    _scannerController.startCameraPreview();
-  }
-
-  void _flush() {
-    try {
-      _scannerController.stopCameraPreview();
-    } catch (x) {}
-    try {
-      _scannerController.stopCamera();
-    } catch (x) {}
-
-    _offFlash();
+  void _onDetect(BarcodeCapture capture) {
+    if (_handled) {
+      return;
+    }
+    final code = capture.barcodes.isNotEmpty ? capture.barcodes.first.rawValue : null;
+    if (code != null) {
+      _handled = true;
+      pop(result: code, force: true);
+    }
   }
 
   @override
   void dispose() {
-    _flush();
+    _scannerController?.dispose();
     super.dispose();
   }
 
@@ -104,8 +76,9 @@ class _ScannerHelperState extends ScreenView<ScannerHelper, Application> {
     return Container(
       color: scope!.application!.settings!.colors!.navigation,
       child: Center(
-        child: PlatformAiBarcodeScannerWidget(
-          platformScannerController: _scannerController,
+        child: MobileScanner(
+          controller: _scannerController,
+          onDetect: _onDetect,
         ),
       ),
     );
@@ -121,11 +94,7 @@ class _ScannerHelperState extends ScreenView<ScannerHelper, Application> {
         rasterize(() {
           _flashOn = _flashOn != true;
         });
-        if (_flashOn == true) {
-          _onFlash();
-        } else {
-          _offFlash();
-        }
+        _toggleFlash();
       },
       alternates: [
         AltAction(
