@@ -55,7 +55,7 @@ class BoardPanel extends ScreenPanel {
           BoxDecoration(
             boxShadow: [shadow],
             shape: BoxShape.rectangle,
-            borderRadius: radius != null ? BorderRadius.only(topLeft: Radius.circular(radius), topRight: Radius.circular(radius)) : null,
+            borderRadius: BorderRadius.only(topLeft: Radius.circular(radius), topRight: Radius.circular(radius)),
             color: fill,
           ),
       child: this.child ?? child,

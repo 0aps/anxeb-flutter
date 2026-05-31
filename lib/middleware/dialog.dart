@@ -36,7 +36,7 @@ class ScopeDialog<V> {
   @protected
   bool dismissible = false;
 
-  ScopeDialog(this.scope) : assert(scope != null);
+  ScopeDialog(this.scope);
 
   @protected
   Widget build(BuildContext context) {
@@ -129,7 +129,7 @@ class ScopeDialogs {
   }
 
   MessageDialog information(String title, {String? message, List<DialogButton>? buttons, IconData? icon, Widget Function(BuildContext context)? body}) {
-    _scope!.application?.onEvent?.call(ApplicationEventType.information, reference: title, description: message);
+    _scope!.application?.onEvent.call(ApplicationEventType.information, reference: title, description: message);
 
     return MessageDialog(
       _scope!,
@@ -180,7 +180,7 @@ class ScopeDialogs {
   }
 
   MessageDialog success(String title, {String? message, List<DialogButton>? buttons, IconData? icon, double? width, Widget Function(BuildContext context)? body}) {
-    _scope!.application?.onEvent?.call(ApplicationEventType.success, reference: title, description: message);
+    _scope!.application?.onEvent.call(ApplicationEventType.success, reference: title, description: message);
     return MessageDialog(
       _scope!,
       title: title,
@@ -196,7 +196,7 @@ class ScopeDialogs {
   }
 
   MessageDialog exception(String title, {String? message, List<DialogButton>? buttons, IconData? icon, bool? dismissible, double? width}) {
-    _scope!.application?.onEvent?.call(ApplicationEventType.exception, reference: title, description: message);
+    _scope!.application?.onEvent.call(ApplicationEventType.exception, reference: title, description: message);
     return MessageDialog(
       _scope!,
       title: title,
@@ -213,7 +213,7 @@ class ScopeDialogs {
 
   MessageDialog error(err, {List<DialogButton>? buttons, IconData? icon, double? width}) {
     final $title = err is FormatException ? err.message : err.toString();
-    _scope!.application?.onEvent?.call(ApplicationEventType.error, reference: $title, data: err);
+    _scope!.application?.onEvent.call(ApplicationEventType.error, reference: $title, data: err);
 
     return MessageDialog(
       _scope!,
@@ -228,7 +228,7 @@ class ScopeDialogs {
   }
 
   MessageDialog confirm(String message, {String? title, String? yesLabel, String? noLabel, Widget Function(BuildContext context)? body, bool? swap}) {
-    _scope!.application?.onEvent?.call(ApplicationEventType.prompt, reference: title ?? message, description: title == null ? null : message);
+    _scope!.application?.onEvent.call(ApplicationEventType.prompt, reference: title ?? message, description: title == null ? null : message);
     return MessageDialog(
       _scope!,
       title: title ?? translate('anxeb.middleware.dialog.confirm.title'),

@@ -6,7 +6,7 @@ class Validators {
     var validCharacters = RegExp(r'^[^0-9_!¡?÷?¿/\\+=@#$%ˆ&*(){}|~<>;:[\]]{2,}$');
     var spaces = RegExp(r'\s\s');
 
-    if (value != null && value.contains(validCharacters) && !value.contains(spaces)) {
+    if (value.contains(validCharacters) && !value.contains(spaces)) {
       var parts = value.split(' ');
       if (parts.length > 7) {
         return err;
@@ -37,14 +37,14 @@ class Validators {
     final validator = CreditCardValidator();
     final validationResult = validator.validateCCNum(value);
 
-    if (value != null && validationResult.isValid == true) {
+    if (validationResult.isValid == true) {
       return null;
     }
     return translate('anxeb.utils.validators.credit_card.default_error'); // TR 'Ingrese un número de tarjeta válido';
   }
 
   String? creditCardCCV(String value) {
-    if (value != null && value.length > 1 && value.length <= 4) {
+    if (value.length > 1 && value.length <= 4) {
       var ccv = int.tryParse(value);
 
       if (ccv != null && ccv >= 1 && ccv <= 9999) {
@@ -55,14 +55,14 @@ class Validators {
   }
 
   String? fourDigitsPin(String value) {
-    if (value != null && value.length == 4) {
+    if (value.length == 4) {
       return null;
     }
     return translate('anxeb.utils.validators.pin.default_error'); // TR 'Debe ingresar 4 dígitos';
   }
 
   String? creditCardCCV3Fix(String value) {
-    if (value != null && value.length == 3) {
+    if (value.length == 3) {
       var ccv = int.tryParse(value);
       if (ccv != null && ccv >= 0 && ccv <= 999) {
         return null;
@@ -72,7 +72,7 @@ class Validators {
   }
 
   String? creditCardDateMMSYYYY(String value) {
-    if (value != null && value.length == 7 && value.contains('/')) {
+    if (value.length == 7 && value.contains('/')) {
       var mm = value.substring(0, 2);
       var yyyy = value.substring(3, 7);
 
@@ -96,7 +96,7 @@ class Validators {
   }
 
   String? creditCardDateMMSYY(String value) {
-    if (value != null && value.length == 5 && value.contains('/')) {
+    if (value.length == 5 && value.contains('/')) {
       var mm = value.substring(0, 2);
       var yy = value.substring(3, 5);
 
@@ -120,7 +120,7 @@ class Validators {
   }
 
   String? creditCardDateMMYY(String value) {
-    if (value != null && value.length == 4) {
+    if (value.length == 4) {
       var mm = value.substring(0, 2);
       var yy = value.substring(2, 4);
 
@@ -172,7 +172,7 @@ class Validators {
   }
 
   String? greaterZeroOrNothing(String value) {
-    if (value == null || value.isEmpty) {
+    if (value.isEmpty) {
       return null;
     }
     var numb = Utils.convert.fromStringToDouble(value);
@@ -184,7 +184,7 @@ class Validators {
   }
 
   String? barcode(String value) {
-    if (value != null && value.isNotEmpty) {
+    if (value.isNotEmpty) {
       if (value.length > 1) {
         try {
           var mult = 3;
@@ -212,7 +212,7 @@ class Validators {
   String? phone(String value) {
     Pattern pattern = r'^[0-9]*$';
     RegExp regex = new RegExp(pattern as String);
-    if (value != null && regex.hasMatch(value)) {
+    if (regex.hasMatch(value)) {
       var phone = value.replaceAll('-', '');
       var number = 0;
       try {
@@ -227,7 +227,7 @@ class Validators {
   }
 
   String? email(String value) {
-    if (value == null || value.isEmpty) {
+    if (value.isEmpty) {
       return translate('anxeb.utils.validators.email.default_error'); // TR 'Correo requerido';
     } else {
       Pattern pattern = r'^(([^<>()[\]\\.,;:\s@\"]+(\.[^<>()[\]\\.,;:\s@\"]+)*)|(\".+\"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$';
@@ -241,7 +241,7 @@ class Validators {
   }
 
   String? emailOrEmpty(String value) {
-    if (value == null || value.isEmpty) {
+    if (value.isEmpty) {
       return null;
     } else {
       return email(value);
@@ -249,7 +249,7 @@ class Validators {
   }
 
   String? password(String value) {
-    if (value == null || value.isEmpty) {
+    if (value.isEmpty) {
       return translate('anxeb.utils.validators.password.default_error'); // TR 'Contraseña requerida';
     } else {
       if (value.contains(' ')) {
@@ -264,20 +264,18 @@ class Validators {
 
   String? foreign(String value) {
     var msg = translate('anxeb.utils.validators.foreign.default_error'); // TR 'Ingrese una cédula extranjera (solo números)';
-    if (value != null) {
-      var ced = value.replaceAll(r'-', '').replaceAll(r' ', '').replaceAll(r'.', '').replaceAll(r'/', '');
-      if (ced.length == 11 && cedula(ced) != null) {
-        return null;
-      }
+    var ced = value.replaceAll(r'-', '').replaceAll(r' ', '').replaceAll(r'.', '').replaceAll(r'/', '');
+    if (ced.length == 11 && cedula(ced) != null) {
+      return null;
     }
-    return msg;
+      return msg;
   }
 
   String? cedula(String value) {
     var msg = translate('anxeb.utils.validators.cedula.default_error'); // TR 'Ingrese una cédula válida (solo números)';
     Pattern pattern = r'^[0-9]*$';
     RegExp regex = new RegExp(pattern as String);
-    if (value != null && regex.hasMatch(value)) {
+    if (regex.hasMatch(value)) {
       if (value.length < 11) {
         return msg;
       }
@@ -314,7 +312,7 @@ class Validators {
 
   String? passport(String value) {
     var regex = new RegExp(r'^(?!^0+$)[a-zA-Z0-9]{6,9}$');
-    if (value == null || !regex.hasMatch(value.trim())) {
+    if (!regex.hasMatch(value.trim())) {
       return translate('anxeb.utils.validators.passport.default_error'); // TR 'Ingrese un pasaporte válido';
     } else {
       return null;
@@ -324,7 +322,7 @@ class Validators {
   String? posCode(String value) {
     var initial = ['A', 'B', 'C', 'D'];
 
-    if (value == null || value.length < 2) {
+    if (value.length < 2) {
       return translate('anxeb.utils.validators.pos_code.length_error'); // TR 'Ingrese un código mayor de 2 dígitos';
     } else if (!initial.contains(value[0].toUpperCase()) || int.tryParse(value.substring(1).replaceAll(' ', 'X').replaceAll('.', 'X').replaceAll('-', 'X')) == null) {
       return translate('anxeb.utils.validators.pos_code.starting_error'); // TR 'Ingrese un código inciado en A,B,C o D: ej.: C004';

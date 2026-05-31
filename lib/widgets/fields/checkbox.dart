@@ -25,8 +25,7 @@ class CheckBoxField extends FieldWidget<bool?> {
     FieldWidgetTheme? theme,
     this.body,
     this.controlAffinity,
-  })  : assert(name != null),
-        super(
+  })  : super(
           scope: scope,
           key: key,
           name: name,

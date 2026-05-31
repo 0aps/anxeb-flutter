@@ -345,7 +345,7 @@ class _CameraHelperState extends ScreenView<CameraHelper, Application> {
     );
   }
 
-  bool get _noCamera => _camera == null || _camera!.value == null || _camera!.value.isInitialized != true;
+  bool get _noCamera => _camera == null || _camera!.value.isInitialized != true;
 
   bool get _mainCameraAvailable => _mainCamera != null && widget.allowMainCamera == true;
 

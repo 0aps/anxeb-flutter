@@ -32,8 +32,7 @@ class ReferencerDialog<V> extends ScopeDialog<List<V>> {
     this.buttonsWidth,
     this.width,
     this.height,
-  })  : assert(title != null),
-        super(scope) {
+  })  : super(scope) {
     super.dismissible = true;
   }
 
@@ -53,7 +52,7 @@ class ReferencerDialog<V> extends ScopeDialog<List<V>> {
     return AlertDialog(
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(scope.application!.settings!.dialogs!.dialogRadius ?? 20.0))),
       contentPadding: EdgeInsets.only(bottom: 20, left: 20, right: 20, top: 5),
-      contentTextStyle: TextStyle(fontSize: title != null ? 16.4 : 20, color: scope.application!.settings!.colors!.text, fontWeight: FontWeight.w400),
+      contentTextStyle: TextStyle(fontSize: 16.4, color: scope.application!.settings!.colors!.text, fontWeight: FontWeight.w400),
       title: icon != null
           ? Padding(
               padding: const EdgeInsets.only(bottom: 10),

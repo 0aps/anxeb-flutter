@@ -210,7 +210,7 @@ class Field<V, F extends FieldWidget<V?>> extends FieldState<V, F> with AfterIni
       padding: !hasValue ? EdgeInsets.only(top: 5) : EdgeInsets.zero,
       child: Text(
         text ?? value?.toString() ?? widget.label!,
-        style: widget?.theme?.displayStyle ??
+        style: widget.theme?.displayStyle ??
             TextStyle(
               fontSize: widget.theme?.fontSize != null ? (widget.theme!.fontSize! * 0.9) : 16,
               color: hasValue ? widget.scope!.application!.settings!.colors!.text : Color(0x88000000),
@@ -484,7 +484,7 @@ class Field<V, F extends FieldWidget<V?>> extends FieldState<V, F> with AfterIni
                             color: widget.theme?.prefixIconColor ?? widget.scope!.application!.settings!.colors!.primary,
                           )
                         : null),
-                labelText: label?.call() ?? (hasValue ? (widget.theme?.fixedLabel == true ? widget.label!.toUpperCase() : widget.label) : null),
+                labelText: label.call() ?? (hasValue ? (widget.theme?.fixedLabel == true ? widget.label!.toUpperCase() : widget.label) : null),
                 labelStyle: widget.theme?.labelSize != null
                     ? TextStyle(
                         fontWeight: widget.theme?.labelFontWeight,
@@ -541,7 +541,7 @@ class Field<V, F extends FieldWidget<V?>> extends FieldState<V, F> with AfterIni
   }
 
   void _beginLookup() async {
-    final V value$ = (await lookup?.call())!;
+    final V value$ = (await lookup.call())!;
     if (value$ != null) {
       submit(value$);
     }

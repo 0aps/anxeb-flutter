@@ -33,8 +33,7 @@ class DocumentView extends ScreenWidget {
     this.updated,
     this.tag,
     this.initialScale,
-  })  : assert(file != null),
-        super('anxeb_document_helper', title: file?.title ?? translate('anxeb.helpers.document.title')); //TR Vista Archivo
+  })  : super('anxeb_document_helper', title: file.title ?? translate('anxeb.helpers.document.title')); //TR Vista Archivo
 
   @override
   _DocumentState createState() => new _DocumentState();
@@ -73,7 +72,7 @@ class _DocumentState extends ScreenView<DocumentView, Application> {
     return ActionsHeader(
       scope: scope,
       title: () {
-        return Text(widget.file?.title ?? translate('anxeb.helpers.document.title')); //TR Vista Archivo
+        return Text(widget.file.title ?? translate('anxeb.helpers.document.title')); //TR Vista Archivo
       },
       actions: <ActionMenu>[
         ActionMenu(
@@ -87,24 +86,24 @@ class _DocumentState extends ScreenView<DocumentView, Application> {
               caption: () => translate('anxeb.helpers.document.menu.change_title'), //TR 'Cambiar Título',
               icon: () => Icons.text_fields,
               onPressed: () => _changeTitle(),
-              isVisible: () => widget.readonly != true && widget.file?.id != null,
+              isVisible: () => widget.readonly != true && widget.file.id != null,
             ),
             ActionMenuItem(
               caption: () => translate('anxeb.helpers.document.menu.open_browser'), //TR 'Abrir en Navegador',
               icon: () => Icons.launch,
-              isVisible: () => widget.launchUrl != null && widget.file?.url != null,
+              isVisible: () => widget.launchUrl != null && widget.file.url != null,
               onPressed: () => _launch(),
             ),
             ActionMenuItem(
               caption: () => translate('anxeb.helpers.document.menu.share'), //TR 'Compartir o Enviar',
               icon: () => Icons.share,
-              isVisible: () => widget.file?.url != null,
+              isVisible: () => widget.file.url != null,
               onPressed: () => _share(),
             ),
             ActionMenuItem(
               caption: () => translate('anxeb.helpers.document.menu.download_browser'), //TR 'Descargar en Navegador',
               icon: () => Icons.file_download,
-              isVisible: () => widget.launchUrl != null && widget.file?.url != null,
+              isVisible: () => widget.launchUrl != null && widget.file.url != null,
               onPressed: () => _download(),
             ),
             ActionMenuItem(
@@ -114,7 +113,7 @@ class _DocumentState extends ScreenView<DocumentView, Application> {
               divided: () => true,
               color: () => scope!.application!.settings!.colors!.danger,
               onPressed: () => _removeFile(),
-              isVisible: () => widget.readonly != true && widget.file?.url != null,
+              isVisible: () => widget.readonly != true && widget.file.url != null,
             ),
           ],
         ),

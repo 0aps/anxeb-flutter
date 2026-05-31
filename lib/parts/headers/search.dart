@@ -67,7 +67,7 @@ class SearchHeader extends ActionsHeader {
     });
 
     _inputController!.addListener(() {
-      if (submitDelay != null && submitDelay!() != null && submitDelay!() > 0) {
+      if (submitDelay != null && submitDelay!() > 0) {
         searchTick = DateTime.now().toUtc().millisecondsSinceEpoch;
 
         if (writeTimer == null || writeTimer!.isActive == false) {
@@ -199,7 +199,7 @@ class SearchHeader extends ActionsHeader {
         },
       ),
       actions: $actions,
-      bottom: scope?.view?.parts?.tabs?.header?.call(bottomBody: bottom?.call(), height: height) ?? bottom?.call() as PreferredSizeWidget?,
+      bottom: scope?.view.parts?.tabs?.header.call(bottomBody: bottom?.call(), height: height) ?? bottom?.call() as PreferredSizeWidget?,
       automaticallyImplyLeading: false,
       leading: BackButton(
         onPressed: () {

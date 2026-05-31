@@ -81,7 +81,7 @@ class FieldsForm {
     for (var i = 0; i <= fields.length; i++) {
       for (var field in fields.values) {
         if (field.index == i) {
-          if (!field.valid() && field.context != null) {
+          if (!field.valid()) {
             field.focus();
             return;
           }
@@ -159,7 +159,7 @@ class FieldsForm {
   bool validate({bool? showMessage, bool? autoFocus}) {
     var result = true;
     for (var field in fields.values) {
-      if (field.mounted && field.context != null) {
+      if (field.mounted) {
         if (field.validate(showMessage: showMessage) != null) {
           if (autoFocus != false) {
             field.focus();

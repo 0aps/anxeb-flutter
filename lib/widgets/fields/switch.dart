@@ -26,8 +26,7 @@ class SwitchField extends FieldWidget<bool> {
     Function(bool value)? applier,
     FieldWidgetTheme? theme,
     this.controlAffinity,
-  })  : assert(name != null),
-        super(
+  })  : super(
           scope: scope,
           key: key,
           name: name,

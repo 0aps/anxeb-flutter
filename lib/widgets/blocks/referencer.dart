@@ -19,7 +19,7 @@ class ReferencerBlock<V> extends StatefulWidget {
     this.emptyWidget,
     this.footerWidget,
     this.padding,
-  }) : assert(referencer != null);
+  });
 
   @override
   _ReferencerBlockState createState() => _ReferencerBlockState<V>();
@@ -73,7 +73,7 @@ class _ReferencerBlockState<V> extends State<ReferencerBlock<V?>> {
               padding: widget.padding,
               child: Column(
                 children: <Widget>[
-                  widget?.headerWidget?.call($page) ?? Container(),
+                  widget.headerWidget?.call($page) ?? Container(),
                   Expanded(
                     child: ($page.items.isEmpty == true
                         ? widget.emptyWidget?.call($page)

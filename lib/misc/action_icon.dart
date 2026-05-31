@@ -49,8 +49,8 @@ class ActionIcon with ActionItem {
             child: button,
           ),
           Positioned(
-            right: notificationOffset?.call()?.dx ?? 8,
-            top: notificationOffset?.call()?.dy ?? 3,
+            right: notificationOffset?.call().dx ?? 8,
+            top: notificationOffset?.call().dy ?? 3,
             child: Container(
               padding: notificationPadding?.call() ?? EdgeInsets.all(4),
               decoration: notificationDecoration ??

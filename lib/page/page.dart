@@ -27,8 +27,7 @@ class PageWidget<A extends Application, M extends PageInfo?> extends StatefulWid
     this.name, {
     required this.path,
     this.key,
-  })  : assert(path != null),
-        super(key: key);
+  })  : super(key: key);
 
   @override
   PageView createState() => PageView();
@@ -46,7 +45,7 @@ class PageWidget<A extends Application, M extends PageInfo?> extends StatefulWid
   }
 
   void prepare(BuildContext context, GoRouterState state, {PageContainer<A, M>? container, M? parent}) {
-    _inmeta.info = _inmeta.info ?? this.setup?.call(state) ?? PageInfo();
+    _inmeta.info = _inmeta.info ?? this.setup.call(state) ?? PageInfo();
 
     _inmeta.info!._name = state.name;
     _inmeta.info!._context = context;
@@ -357,7 +356,7 @@ class PageView<T extends PageWidget, A extends Application, M extends PageInfo?>
 
   A get application => widget.middleware!.application as A;
 
-  Settings? get settings => application?.settings;
+  Settings? get settings => application.settings;
 
   M? get info => widget.info as M?;
 

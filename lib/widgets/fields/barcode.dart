@@ -52,8 +52,7 @@ class BarcodeInputField extends FieldWidget<String?> {
     this.suffix,
     this.autoflash,
     this.onScan,
-  })  : assert(name != null),
-        super(
+  })  : super(
           scope: scope,
           key: key,
           name: name,
@@ -165,8 +164,8 @@ class _BarcodeInputFieldState extends Field<String, BarcodeInputField> {
       super.value = $value;
       _controller!.selection = TextSelection(baseOffset: _controller!.text.length, extentOffset: _controller!.text.length);
       validate();
-      widget?.onScan?.call(value);
-      widget?.onSubmitted?.call(value);
+      widget.onScan?.call(value);
+      widget.onSubmitted?.call(value);
     }
   }
 

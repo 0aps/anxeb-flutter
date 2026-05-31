@@ -49,7 +49,7 @@ class ContextMenuBlock extends StatelessWidget {
       tooltip: '',
       shape: shape ?? RoundedRectangleBorder(borderRadius: new BorderRadius.circular(10.0)),
       onSelected: (func) {
-        func?.call();
+        func.call();
       },
       padding: EdgeInsets.all(0),
       itemBuilder: (BuildContext context) {

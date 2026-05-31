@@ -32,7 +32,7 @@ class Application {
 
   void setBadge(int value) {
     if (_badgesSupport == true) {
-      if (value != null && value > 0) {
+      if (value > 0) {
         FlutterAppBadger.updateBadgeCount(value);
       } else {
         FlutterAppBadger.removeBadge();

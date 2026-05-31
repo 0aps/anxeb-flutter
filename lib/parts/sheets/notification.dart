@@ -18,8 +18,7 @@ class NotificationSheet extends ScopeSheet {
   final List<NotificationSheetAction>? actions;
 
   NotificationSheet(Scope? scope, {required this.title, this.message, this.imageUrl, this.icon, this.body, this.actions, this.onDelete, this.date})
-      : assert(title != null),
-        super(scope);
+      : super(scope);
 
   @override
   Widget build(BuildContext context) {

@@ -46,8 +46,7 @@ class FilesInputField extends FieldWidget<List<FileInputValue>> {
     this.allowedExtensions,
     this.launchUrlPrefix,
     this.onPreview,
-  })  : assert(name != null),
-        super(
+  })  : super(
           scope: scope,
           key: key,
           name: name,
@@ -196,28 +195,26 @@ class _FilesInputFieldState extends Field<List<FileInputValue>?, FilesInputField
   }
 
   Future _preview(FileInputValue value) async {
-    if (value != null) {
-      var result;
-      if (widget.onPreview != null) {
-        result = await widget.onPreview!.call(
-          launchUrl: widget.launchUrlPrefix,
-          file: value,
-          readonly: widget.readonly,
-        );
-      } else if (widget.scope is ScreenScope) {
-        result = await (widget.scope as ScreenScope).push(DocumentView(
-          launchUrl: widget.launchUrlPrefix,
-          file: value,
-          initialScale: PhotoViewComputedScale.contained,
-          readonly: widget.readonly,
-        ));
-      }
-      present();
-      if (result == false) {
-        clear();
-      }
+    var result;
+    if (widget.onPreview != null) {
+      result = await widget.onPreview!.call(
+        launchUrl: widget.launchUrlPrefix,
+        file: value,
+        readonly: widget.readonly,
+      );
+    } else if (widget.scope is ScreenScope) {
+      result = await (widget.scope as ScreenScope).push(DocumentView(
+        launchUrl: widget.launchUrlPrefix,
+        file: value,
+        initialScale: PhotoViewComputedScale.contained,
+        readonly: widget.readonly,
+      ));
     }
-  }
+    present();
+    if (result == false) {
+      clear();
+    }
+    }
 
   @override
   void clear() {
@@ -226,7 +223,7 @@ class _FilesInputFieldState extends Field<List<FileInputValue>?, FilesInputField
   }
 
   Icon _getMimeIcon(FileInputValue value) {
-    var ext = value?.extension ?? (value?.path != null ? extension(value.path!).replaceFirst('.', '') : null) ?? 'txt';
+    var ext = value.extension ?? (value.path != null ? extension(value.path!).replaceFirst('.', '') : null) ?? 'txt';
     var meta = icons.getFileMeta(ext);
 
     return Icon(

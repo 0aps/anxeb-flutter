@@ -76,8 +76,7 @@ class TextInputField<V> extends FieldWidget<V> {
     this.selectOnFocus,
     this.formatter,
     this.disableCounter,
-  })  : assert(name != null),
-        super(
+  })  : super(
           scope: scope,
           key: key,
           name: name,
@@ -402,7 +401,7 @@ class _TextInputFieldState<V> extends Field<V?, TextInputField<V?>> {
       return widget.converter!(text);
     } else {
       dynamic result;
-      if (text?.isNotEmpty == true) {
+      if (text.isNotEmpty == true) {
         if (widget.type == TextInputFieldType.maskedDigits || widget.type == TextInputFieldType.text || widget.type == TextInputFieldType.email || widget.type == TextInputFieldType.url || widget.type == TextInputFieldType.password) {
           result = Utils.convert.fromStringToTrimedString(text);
         } else if (widget.type == TextInputFieldType.digits || widget.type == TextInputFieldType.pin) {

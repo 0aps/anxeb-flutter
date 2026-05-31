@@ -55,8 +55,7 @@ class ImageInputField extends FieldWidget<String> {
     this.url,
     this.onPreview,
     this.fit,
-  })  : assert(name != null),
-        super(
+  })  : super(
           scope: scope,
           key: key,
           name: name,

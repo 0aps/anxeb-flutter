@@ -39,8 +39,7 @@ class DateInputField extends FieldWidget<DateTime> {
     this.dataValue,
     this.locale,
     this.pickTime,
-  })  : assert(name != null),
-        super(
+  })  : super(
           scope: scope,
           key: key,
           name: name,
@@ -79,7 +78,7 @@ class _DateInputFieldState extends Field<DateTime, DateInputField> {
   }
 
   @override
-  Widget display([String? text]) => super.display(value != null && _dateFormat != null ? _dateFormat!.format(value!) : (widget?.displayText?.call(value) ?? value?.toString()));
+  Widget display([String? text]) => super.display(value != null && _dateFormat != null ? _dateFormat!.format(value!) : (widget.displayText?.call(value) ?? value?.toString()));
 
   @override
   dynamic data() => widget.dataValue?.call(value) ?? value;

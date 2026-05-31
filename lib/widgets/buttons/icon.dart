@@ -113,7 +113,7 @@ class _IconButtonState extends State<IconButton> {
         tooltip: '',
         shape: RoundedRectangleBorder(borderRadius: new BorderRadius.circular(10.0)),
         onSelected: (func) {
-          func?.call();
+          func.call();
         },
         padding: EdgeInsets.all(0),
         itemBuilder: (BuildContext context) {

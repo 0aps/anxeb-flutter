@@ -14,8 +14,7 @@ class TipSheet extends ScopeSheet {
   final bool? flat;
 
   TipSheet(Scope? scope, {required this.title, this.message, this.fill, this.foreground, this.icon, this.body, this.flat})
-      : assert(title != null),
-        super(scope);
+      : super(scope);
 
   @override
   Widget build(BuildContext context) {

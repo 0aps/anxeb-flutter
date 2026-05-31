@@ -32,7 +32,7 @@ class Referencer<V> {
     ReferencerPage<V?>? $next = _root;
     while ($next != null) {
       result.add($next);
-      $next = $next?.next;
+      $next = $next.next;
     }
     return result;
   }

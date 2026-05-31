@@ -280,7 +280,7 @@ class _PageNavigatorState extends State<PageNavigator> {
 
   bool? _isItemActive(Anxeb.MenuItem item) {
     var result = item.active != null ? item.active : (item.isActive != null ? item.isActive!() : null);
-    if (result == null && widget.isActive != null) {
+    if (result == null) {
       return widget.isActive(item);
     }
     return result;

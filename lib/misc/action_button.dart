@@ -52,7 +52,7 @@ class ActionButton with ActionItem {
             )
                 : Container(),
             Text(
-              caption?.call()?.toUpperCase() ?? '',
+              caption?.call().toUpperCase() ?? '',
               style: TextStyle(
                 color: $color,
                 letterSpacing: -0.2,

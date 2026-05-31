@@ -177,7 +177,7 @@ class _PhotoBlockState extends State<PhotoBlock> {
     _setLoadedState(null);
 
     String $url;
-    if (widget.url != null && widget.url.startsWith('http')) {
+    if (widget.url.startsWith('http')) {
       $url = widget.url;
     } else {
       $url = $api.getUri(widget.url);

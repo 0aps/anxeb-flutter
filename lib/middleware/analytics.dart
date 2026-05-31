@@ -94,7 +94,7 @@ class Analytics {
   }
 
   void _handleMessage(RemoteMessage message, MessageEventType event) {
-    RemoteNotification? notification = message?.notification;
+    RemoteNotification? notification = message.notification;
 
     var $title;
     var $body;

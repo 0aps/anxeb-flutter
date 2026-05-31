@@ -64,7 +64,7 @@ class EmptyBlock extends StatelessWidget {
       );
     }
 
-    if (message?.isNotEmpty == true) {
+    if (message.isNotEmpty == true) {
       $message = Container(
         margin: EdgeInsets.only(top: 5),
         child: ParagraphBlock(
@@ -121,7 +121,7 @@ class EmptyBlock extends StatelessWidget {
     return Center(
       child: Container(
         width: size.width * 0.66,
-        margin: margin ?? EdgeInsets.only(bottom: size.height * (0.07 + ((scope is ScreenScope && (scope as ScreenScope?)?.view?.isFooter == false) ? 0.03 : 0))),
+        margin: margin ?? EdgeInsets.only(bottom: size.height * (0.07 + ((scope is ScreenScope && (scope as ScreenScope?)?.view.isFooter == false) ? 0.03 : 0))),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [$icon, $message, $action],

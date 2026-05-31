@@ -1,6 +1,6 @@
 import 'dart:async';
 import 'package:http/http.dart';
-import 'dart:ui' as ui show instantiateImageCodec, Codec;
+import 'dart:ui' as ui show Codec, ImmutableBuffer;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/painting.dart';
 
@@ -22,7 +22,7 @@ class SecuredImage extends ImageProvider<SecuredImage> {
   }
 
   @override
-  ImageStreamCompleter load(SecuredImage key, decode) {
+  ImageStreamCompleter loadImage(SecuredImage key, ImageDecoderCallback decode) {
     return new MultiFrameImageStreamCompleter(
         codec: _loadAsync(key, decode),
         scale: key.scale,
@@ -32,21 +32,22 @@ class SecuredImage extends ImageProvider<SecuredImage> {
         });
   }
 
-  Future<ui.Codec> _loadAsync(SecuredImage key, decode) async {
+  Future<ui.Codec> _loadAsync(SecuredImage key, ImageDecoderCallback decode) async {
     assert(key == this);
     final Uri resolved = Uri.base.resolve(key.url!);
     final Response response = await _client.get(resolved, headers: headers);
 
-    if (response.statusCode != 200) throw Exception('HTTP request failed, statusCode: ${response?.statusCode}, $resolved');
+    if (response.statusCode != 200) throw Exception('HTTP request failed, statusCode: ${response.statusCode}, $resolved');
     if (response.bodyBytes.lengthInBytes == 0) throw new Exception('Content is empty: $resolved');
 
-    return await ui.instantiateImageCodec(response.bodyBytes);
+    final buffer = await ui.ImmutableBuffer.fromUint8List(response.bodyBytes);
+    return await decode(buffer);
   }
 
   @override
-  bool operator ==(dynamic other) {
+  bool operator ==(Object other) {
     if (other.runtimeType != runtimeType) return false;
-    final SecuredImage typedOther = other;
+    final SecuredImage typedOther = other as SecuredImage;
     return url == typedOther.url && scale == typedOther.scale;
   }
 

@@ -13,13 +13,12 @@ class PeriodDialog extends ScopeDialog {
   final bool? allowAllMonths;
 
   PeriodDialog(Scope scope, {required this.title, this.icon, this.selectedValue, this.allowAllMonths})
-      : assert(title != null),
-        super(scope) {
+      : super(scope) {
     super.dismissible = true;
   }
 
   bool notEqual(PeriodValue value) {
-    return value == null || selectedValue == null || value.year != selectedValue!.year || value.month != selectedValue!.month;
+    return selectedValue == null || value.year != selectedValue!.year || value.month != selectedValue!.month;
   }
 
   @override
@@ -27,7 +26,7 @@ class PeriodDialog extends ScopeDialog {
     return AlertDialog(
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(scope.application!.settings!.dialogs!.dialogRadius ?? 20.0))),
       contentPadding: EdgeInsets.only(bottom: 20, left: 24, right: 24, top: 5),
-      contentTextStyle: TextStyle(fontSize: title != null ? 16.4 : 20, color: scope.application!.settings!.colors!.text, fontWeight: FontWeight.w400),
+      contentTextStyle: TextStyle(fontSize: 16.4, color: scope.application!.settings!.colors!.text, fontWeight: FontWeight.w400),
       title: icon != null
           ? Padding(
               padding: const EdgeInsets.only(bottom: 10),
@@ -95,7 +94,7 @@ class _PeriodSelectorState extends State<PeriodSelector> {
       _years.add(i);
     }
     if (_selectedMonth == null) {
-      _selectedMonth = widget?.selected?.month ?? currentMonth;
+      _selectedMonth = widget.selected?.month ?? currentMonth;
     }
 
     if (_selectedYear == null) {
@@ -106,9 +105,9 @@ class _PeriodSelectorState extends State<PeriodSelector> {
 
   @override
   Widget build(BuildContext context) {
-    _selectedYear = _selectedYear ?? widget?.selected?.year ?? currentYear;
-    _selectedMonth = _selectedMonth ?? widget?.selected?.month;
-    var activeMonth = (widget?.selected?.year ?? currentYear) == _selectedYear;
+    _selectedYear = _selectedYear ?? widget.selected?.year ?? currentYear;
+    _selectedMonth = _selectedMonth ?? widget.selected?.month;
+    var activeMonth = (widget.selected?.year ?? currentYear) == _selectedYear;
 
     return Column(
       mainAxisSize: MainAxisSize.min,
@@ -162,7 +161,7 @@ class _PeriodSelectorState extends State<PeriodSelector> {
                           setState(() {
                             _selectedMonth = null;
                           });
-                          widget?.onTap?.call(PeriodValue(
+                          widget.onTap?.call(PeriodValue(
                             year: _selectedYear,
                             month: _selectedMonth,
                           ));
@@ -192,7 +191,7 @@ class _PeriodSelectorState extends State<PeriodSelector> {
                           setState(() {
                             _selectedMonth = $month;
                           });
-                          widget?.onTap?.call(PeriodValue(
+                          widget.onTap?.call(PeriodValue(
                             year: _selectedYear,
                             month: _selectedMonth,
                           ));

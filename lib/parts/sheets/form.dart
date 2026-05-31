@@ -20,8 +20,7 @@ class FormSheet extends ScopeSheet {
     this.boxDecoration,
     this.titlePadding,
     this.titleStyle,
-  })  : assert(title != null),
-        super(scope);
+  })  : super(scope);
 
   @protected
   Widget content(BuildContext context, Scope? scope) {

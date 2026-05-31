@@ -25,32 +25,30 @@ class AppleAuth extends AuthProvider {
         ],
       );
 
-      if (session != null) {
-        var res = await _api!.post(_fetchCallbackRoute, {
-          'identifier': session.userIdentifier,
-          'first_name': session.givenName,
-          'last_name': session.familyName,
-          'email': session.email,
-          'token': session.identityToken,
-          'code': session.authorizationCode,
-        });
-        var info = res['info'] ?? {};
+      var res = await _api!.post(_fetchCallbackRoute, {
+        'identifier': session.userIdentifier,
+        'first_name': session.givenName,
+        'last_name': session.familyName,
+        'email': session.email,
+        'token': session.identityToken,
+        'code': session.authorizationCode,
+      });
+      var info = res['info'] ?? {};
 
-        AuthResultModel result = AuthResultModel();
-        result.id = session.userIdentifier;
-        result.firstNames = session.givenName ?? info['first_name'];
-        result.lastNames = session.familyName ?? info['last_name'];
-        result.email = session.email ?? info['email'];
-        result.photo = null;
-        result.token = session.identityToken;
-        result.provider = 'apple';
-        result.meta = {
-          'state': session.state,
-          'authorizationCode': session.authorizationCode,
-        };
-        return result;
-      }
-    } on SignInWithAppleAuthorizationException catch (err) {
+      AuthResultModel result = AuthResultModel();
+      result.id = session.userIdentifier;
+      result.firstNames = session.givenName ?? info['first_name'];
+      result.lastNames = session.familyName ?? info['last_name'];
+      result.email = session.email ?? info['email'];
+      result.photo = null;
+      result.token = session.identityToken;
+      result.provider = 'apple';
+      result.meta = {
+        'state': session.state,
+        'authorizationCode': session.authorizationCode,
+      };
+      return result;
+        } on SignInWithAppleAuthorizationException catch (err) {
       if (err.code == AuthorizationErrorCode.canceled || err.code == AuthorizationErrorCode.unknown) {
         return null;
       }

@@ -204,7 +204,7 @@ class _ScreenNavigatorState extends State<ScreenNavigator> {
     );
 
     var $group = $item is MenuGroup ? $item : null;
-    var $anyChildActive = $group != null && $group.items != null && $group.items.length > 0 && $group.items.any(($item) => _isItemActive($item) == true);
+    var $anyChildActive = $group != null && $group.items.length > 0 && $group.items.any(($item) => _isItemActive($item) == true);
 
     return Column(
       children: <Widget>[
@@ -339,7 +339,7 @@ class _ScreenNavigatorState extends State<ScreenNavigator> {
 
   void lobby() => Navigator.of(context).popUntil((route) => route.isFirst);
 
-  Future<bool> exit([result]) async => _parentScreen != null ? await _parentScreen.pop(result: result) : false;
+  Future<bool> exit([result]) async => await _parentScreen.pop(result: result);
 
   ScreenState? get _currentScreen => _currentScreenKey?.currentState?.mounted == true ? _currentScreenKey!.currentState : null;
 

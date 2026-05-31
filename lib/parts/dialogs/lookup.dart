@@ -29,8 +29,7 @@ class LookupDialog<V> extends ScopeDialog {
     this.theme,
     this.initialLookup,
     this.subtitleText,
-  })  : assert(title != null),
-        super(scope) {
+  })  : super(scope) {
     super.dismissible = true;
   }
 
@@ -51,7 +50,7 @@ class LookupDialog<V> extends ScopeDialog {
     return AlertDialog(
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(scope.application!.settings!.dialogs!.dialogRadius ?? 20.0))),
       contentPadding: EdgeInsets.only(bottom: 20, left: 24, right: 24, top: 5),
-      contentTextStyle: TextStyle(fontSize: title != null ? 16.4 : 20, color: scope.application!.settings!.colors!.text, fontWeight: FontWeight.w400),
+      contentTextStyle: TextStyle(fontSize: 16.4, color: scope.application!.settings!.colors!.text, fontWeight: FontWeight.w400),
       title: icon != null
           ? Padding(
               padding: const EdgeInsets.only(bottom: 10),
@@ -98,15 +97,13 @@ class LookupDialog<V> extends ScopeDialog {
               Navigator.of(context).pop(item);
             },
           ),
-          buttons != null
-              ? Container(
+          Container(
                   padding: EdgeInsets.only(top: 10),
                   child: Row(
                     mainAxisSize: MainAxisSize.max,
                     children: TextButton.createList(context, buttons, settings: scope.application!.settings),
                   ),
                 )
-              : Container()
         ],
       ),
     );
@@ -206,7 +203,7 @@ class _LookupListBlockState<V> extends State<LookupListBlock<V>> {
                               title: widget.displayText!(e),
                               subtitle: widget.subtitleText?.call(e),
                               onTap: () async {
-                                widget.onSelect?.call(e);
+                                widget.onSelect.call(e);
                               },
                               padding: EdgeInsets.only(left: 12, top: 5, bottom: widget.subtitleText != null ? 6 : 5, right: 5),
                               borderRadius: BorderRadius.all(Radius.circular(widget.scope.application!.settings!.dialogs!.buttonRadius!)),

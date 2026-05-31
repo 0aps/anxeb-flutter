@@ -34,8 +34,7 @@ class MultiInputField<V> extends FieldWidget<List<V>> {
     required this.options,
     this.comparer,
     this.displayText,
-  })  : assert(name != null),
-        super(
+  })  : super(
         scope: scope,
         key: key,
         name: name,
@@ -149,7 +148,7 @@ class _MultiInputFieldState<V> extends Field<List<V>?, MultiInputField<V>> {
       rasterize(() async {
         busy = true;
       });
-      _options = await widget.options?.call();
+      _options = await widget.options.call();
       final selected = _options!
           .where((item) => (widget.comparer != null ? widget.comparer!(item, value) : value != null ? value!.contains(item) : false))
           .toList();

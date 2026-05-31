@@ -72,7 +72,7 @@ class _FloatActionState extends State<FloatAction> {
     }
 
     double $padding = widget.alternates != null ? (widget.alternates!.length * $separation) + ($offset - 5) : 0.0;
-    widget.scope?.view?.locator?.setAltOffset($padding);
+    widget.scope?.view.locator?.setAltOffset($padding);
 
     $actions.insert(
       0,

@@ -32,8 +32,7 @@ class ColorInputField extends FieldWidget<Color> {
     FieldWidgetTheme? theme,
     this.displayWidget,
     this.dataValue,
-  })  : assert(name != null),
-        super(
+  })  : super(
           scope: scope,
           key: key,
           name: name,

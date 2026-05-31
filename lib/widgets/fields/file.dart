@@ -64,8 +64,7 @@ class FileInputField extends FieldWidget<FileInputValue> {
     this.allowedExtensions,
     this.launchUrlPrefix,
     this.onPreview,
-  })  : assert(name != null),
-        super(
+  })  : super(
           scope: scope,
           key: key,
           name: name,

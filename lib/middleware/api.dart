@@ -134,11 +134,9 @@ class Api {
         var file = element.value;
         var $key = element.key ?? 'file';
 
-        if (file != null) {
-          var contentType = lookupMimeType(file.name)!;
-          form[$key] = MultipartFile.fromBytes(file.bytes!, filename: file.name, contentType: MediaType.parse(contentType));
-        }
-      }
+        var contentType = lookupMimeType(file.name)!;
+        form[$key] = MultipartFile.fromBytes(file.bytes!, filename: file.name, contentType: MediaType.parse(contentType));
+            }
 
       var res = await _dio.put(
         route,
@@ -147,7 +145,7 @@ class Api {
         cancelToken: cancelToken,
         queryParameters: query,
       );
-      if (res != null && res.data != null) {
+      if (res.data != null) {
         return Data(res.data);
       }
     } catch (err) {
@@ -190,10 +188,10 @@ class ApiException implements Exception {
         return ApiException(translate('anxeb.middleware.api.exception.socket_exception'), 0, err); //TR Error de comunicación, favor revisar su conexión al Internet
       } else {
         try {
-          if (err != null && err.response != null && err.response!.data != null && err.response!.data['data'] != null && err.response!.data['data']['status'] != null) {
+          if (err.response != null && err.response!.data != null && err.response!.data['data'] != null && err.response!.data['data']['status'] != null) {
             var status = err.response!.data['data']['status'];
             return ApiException._getStatusException(err, status: status) ?? ApiException(err.response!.data['message'] ?? translate('anxeb.middleware.api.exception.internal_error'), status, err); //TR Error interno
-          } else if (err != null && err.response != null && err.response!.data != null && err.response!.data['message'] != null && err.response!.data['code'] != null) {
+          } else if (err.response != null && err.response!.data != null && err.response!.data['message'] != null && err.response!.data['code'] != null) {
             var code = err.response!.data['code'];
             final inner = err.response!.data['inner'] != null ? ApiException.fromData(err.response!.data['inner']) : null;
             return ApiException._getStatusException(err, status: code, inner: inner) ?? ApiException(err.response!.data['message'] ?? translate('anxeb.middleware.api.exception.internal_error'), code, err, inner); //TR Error interno

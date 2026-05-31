@@ -18,8 +18,7 @@ class GradientContainer extends StatelessWidget {
     this.padding,
     this.gradient,
     this.image,
-  })  : assert(child != null),
-        super(key: key);
+  })  : super(key: key);
 
   @override
   Widget build(BuildContext context) {

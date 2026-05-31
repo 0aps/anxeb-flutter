@@ -41,8 +41,7 @@ class ScreenWidget<A extends Application> extends StatefulWidget implements IVie
     this.application,
     this.root,
     this.key,
-  })  : assert(name != null),
-        super(key: key);
+  })  : super(key: key);
 
   @override
   ScreenView createState() => ScreenView();
@@ -434,7 +433,7 @@ class ScreenView<T extends ScreenWidget, A extends Application?> extends ScreenS
 
   GlobalKey<ScaffoldState>? get scaffold => _scaffold;
 
-  String? get title => widget?.title;
+  String? get title => widget.title;
 
   bool get isFooter => _footer != null;
 

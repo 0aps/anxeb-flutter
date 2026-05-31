@@ -24,15 +24,13 @@ class FacebookAuth extends AuthProvider {
         var auth = await _facebook.login(permissions: [
           'email'
         ]);
-        if (auth != null) {
-          if (auth.status == FB.LoginStatus.failed) {
-            throw Exception(auth.message);
-          }
-          if (auth.status == FB.LoginStatus.success) {
-            session = auth.accessToken;
-          }
+        if (auth.status == FB.LoginStatus.failed) {
+          throw Exception(auth.message);
         }
-      }
+        if (auth.status == FB.LoginStatus.success) {
+          session = auth.accessToken;
+        }
+            }
 
       if (session != null) {
         var api = Api('https://graph.facebook.com/v12.0/');

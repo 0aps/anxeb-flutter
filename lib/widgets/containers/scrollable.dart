@@ -22,8 +22,7 @@ class ScrollableContainer extends StatelessWidget {
     this.controller,
     this.fixedHeight,
     this.disablePhysics,
-  })  : assert(child != null),
-        super(key: key);
+  })  : super(key: key);
 
   @override
   Widget build(BuildContext context) {

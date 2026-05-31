@@ -17,8 +17,7 @@ class MultiOptionsDialog<V> extends ScopeDialog {
         this.options,
         this.selectedValues,
         this.buttons,
-      })  : assert(title != null),
-        super(scope) {
+      })  : super(scope) {
     super.dismissible = true;
   }
 
@@ -30,7 +29,7 @@ class MultiOptionsDialog<V> extends ScopeDialog {
           borderRadius: BorderRadius.all(Radius.circular(scope.application!.settings!.dialogs!.dialogRadius ?? 20.0))),
       contentPadding: EdgeInsets.only(bottom: 20, left: 24, right: 24, top: 5),
       contentTextStyle: TextStyle(
-          fontSize: title != null ? 16.4 : 20,
+          fontSize: 16.4,
           color: scope.application!.settings!.colors!.text,
           fontWeight: FontWeight.w400),
       title: icon != null

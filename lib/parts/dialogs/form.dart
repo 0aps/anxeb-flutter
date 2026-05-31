@@ -84,7 +84,7 @@ class FormDialog<V, A extends Application> extends ScopeDialog<V> {
           actionsPadding: EdgeInsets.zero,
           titlePadding: EdgeInsets.zero,
           insetPadding: insetPadding ?? EdgeInsets.symmetric(horizontal: 40.0, vertical: 24.0),
-          contentTextStyle: TextStyle(fontSize: title != null ? 16.4 : 20, color: scope.application!.settings!.colors!.text, fontWeight: FontWeight.w400),
+          contentTextStyle: TextStyle(fontSize: 16.4, color: scope.application!.settings!.colors!.text, fontWeight: FontWeight.w400),
           title: $header,
           content: $content,
         );
@@ -112,8 +112,8 @@ class FormDialog<V, A extends Application> extends ScopeDialog<V> {
   }
 
   Widget? _getTabsWidget() {
-    final $tabs = tabs?.call(_scope);
-    if ($tabs == null || $tabs.isEmpty == true) {
+    final $tabs = tabs.call(_scope);
+    if ($tabs.isEmpty == true) {
       return null;
     }
 
@@ -188,7 +188,7 @@ class FormDialog<V, A extends Application> extends ScopeDialog<V> {
   }
 
   Widget? _getBodyWidget() {
-    final $body = body?.call(_scope);
+    final $body = body.call(_scope);
     if ($body == null) {
       return null;
     }
@@ -288,7 +288,7 @@ class FormDialog<V, A extends Application> extends ScopeDialog<V> {
                     if (_context == null) {
                       return null;
                     }
-                    final result = await $button?.onTap?.call(_scope);
+                    final result = await $button.onTap?.call(_scope);
                     if (result == false) {
                       Navigator.of(_context!).pop(null);
                     } else if (result == null) {

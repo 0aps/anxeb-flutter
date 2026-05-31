@@ -33,8 +33,7 @@ class LookupInputField<V> extends FieldWidget<V> {
     this.onLookup,
     this.displayText,
     this.dataValue,
-  })  : assert(name != null),
-        super(
+  })  : super(
           scope: scope,
           key: key,
           name: name,
@@ -72,5 +71,5 @@ class _LookupInputFieldState<V> extends Field<V?, LookupInputField<V?>> {
 
   @override
   Widget display([String? text]) =>
-      super.display(widget?.displayText?.call(value));
+      super.display(widget.displayText?.call(value));
 }

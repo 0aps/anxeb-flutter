@@ -12,7 +12,6 @@ double _rightOffset(ScaffoldPrelayoutGeometry scaffoldGeometry, {double offset =
 }
 
 double? _endOffset(ScaffoldPrelayoutGeometry scaffoldGeometry, {Alignment? alignment, double offset = 0.0}) {
-  assert(scaffoldGeometry.textDirection != null);
   if (alignment != null && alignment == Alignment.bottomLeft || scaffoldGeometry.textDirection == TextDirection.rtl) {
     return _leftOffset(scaffoldGeometry, offset: offset);
   } else if (alignment != null && alignment == Alignment.bottomRight || scaffoldGeometry.textDirection == TextDirection.ltr) {

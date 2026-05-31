@@ -104,7 +104,7 @@ class SelectorBlock extends StatelessWidget {
         width: width ?? (height == null ? 80 : null),
         loadingColor: scope!.application!.settings!.colors!.primary.withOpacity(0.5),
         loadingPadding: const EdgeInsets.all(15),
-        imageUrl: logoUrl != null ? (logoUrl!.contains('http') ? logoUrl : scope!.application!.api!.getUri('$logoUrl?webp=80&t=${scope!.tick?.toString()}')) : null,
+        imageUrl: logoUrl != null ? (logoUrl!.contains('http') ? logoUrl : scope!.application!.api!.getUri('$logoUrl?webp=80&t=${scope!.tick.toString()}')) : null,
         failedIconColor: scope!.application!.settings!.colors!.primary.withOpacity(0.2),
         headers: {'Authorization': 'Bearer ${scope!.application!.api!.token}'},
         outerRadius: 10,

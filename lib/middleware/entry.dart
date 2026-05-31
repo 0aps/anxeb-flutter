@@ -8,7 +8,7 @@ class EntryScreen extends StatelessWidget {
   final ScreenWidget home;
   final ThemeData? theme;
 
-  EntryScreen({required this.home, this.theme}) : assert(home != null);
+  EntryScreen({required this.home, this.theme});
 
   @override
   Widget build(BuildContext context) {
@@ -74,7 +74,7 @@ class EntryPage<A extends Application, M extends PageInfo?> extends StatefulWidg
     this.theme,
     this.title,
     this.errorPage,
-  }) : assert(middleware != null);
+  });
 
   @override
   State<EntryPage> createState() => _EntryPageState();
@@ -138,7 +138,7 @@ class _EntryPageState extends State<EntryPage> {
           return PageWidget.transitionBuilder(context: context, state: state, child: page);
         },
         redirect: (context, GoRouterState state) async {
-          return await widget.middleware?.redirect?.call(context, state, widget.middleware.scope);
+          return await widget.middleware.redirect?.call(context, state, widget.middleware.scope);
         },
       );
     }

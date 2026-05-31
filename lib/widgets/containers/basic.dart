@@ -18,8 +18,7 @@ class BasicContainer extends StatelessWidget {
     this.padding,
     this.margin,
     this.fixedHeight,
-  })  : assert(child != null),
-        super(key: key);
+  })  : super(key: key);
 
   @override
   Widget build(BuildContext context) {

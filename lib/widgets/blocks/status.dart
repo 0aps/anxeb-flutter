@@ -236,7 +236,7 @@ class _StatusCaptionState extends State<_StatusCaption> {
       crossAxisAlignment: CrossAxisAlignment.end,
       children: <Widget>[
         Text(
-          widget?.controller?.caption ?? widget.caption!,
+          widget.controller?.caption ?? widget.caption!,
           style: TextStyle(
             fontSize: widget.captionSize ?? 18,
             fontWeight: FontWeight.w400,
@@ -244,9 +244,9 @@ class _StatusCaptionState extends State<_StatusCaption> {
             color: widget.captionColor ?? Colors.green,
           ),
         ),
-        (widget?.controller?.subcaption ?? widget.subcaption) != null
+        (widget.controller?.subcaption ?? widget.subcaption) != null
             ? Text(
-                widget?.controller?.subcaption ?? widget.subcaption!,
+                widget.controller?.subcaption ?? widget.subcaption!,
                 style: TextStyle(
                   fontSize: widget.subcaptionSize ?? 13,
                   fontWeight: FontWeight.w400,

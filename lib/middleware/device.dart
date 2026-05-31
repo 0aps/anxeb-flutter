@@ -169,7 +169,7 @@ class Device {
         dialogTitle: dialogTitle,
         onFileLoading: (state) async {
           if (showBusyOnPicking != false && state == FilePickerStatus.picking) {
-            await scope?.busy?.call(
+            await scope?.busy.call(
               timeout: 0,
               text: translate('anxeb.device.browse.loading_busy_label'), //Cargando Archivo
             );
@@ -184,7 +184,7 @@ class Device {
       await Future.delayed(Duration(milliseconds: 500));
 
       if (_isBusy) {
-        await scope?.idle?.call();
+        await scope?.idle.call();
         _isBusy = false;
       }
       if (err.code == 'read_external_storage_denied') {
@@ -206,27 +206,27 @@ class Device {
       } else if (err.code == 'already_active') {
         //THIS IS A LIBRARY ISSUE
         await scope?.alerts?.error
-            ?.call(err)
-            ?.show
-            ?.call();
+            .call(err)
+            .show
+            .call();
       } else {
         print('Not registered file browser code: ${err.code}');
         await scope?.alerts?.error
-            ?.call(err)
-            ?.show
-            ?.call();
+            .call(err)
+            .show
+            .call();
       }
     } catch (err) {
       await Future.delayed(Duration(milliseconds: 500));
 
       if (_isBusy) {
-        await scope?.idle?.call();
+        await scope?.idle.call();
         _isBusy = false;
       }
       await scope?.alerts?.error
-          ?.call(err)
-          ?.show
-          ?.call();
+          .call(err)
+          .show
+          .call();
     }
 
     if (picker?.files.isNotEmpty == true) {
@@ -234,7 +234,7 @@ class Device {
     }
 
     if (_isBusy) {
-      await scope?.idle?.call();
+      await scope?.idle.call();
     }
     return result;
   }

@@ -42,8 +42,7 @@ class OptionsInputField<V> extends FieldWidget<V> {
     this.displayIcon,
     this.dataValue,
     this.comparer,
-  })  : assert(name != null),
-        super(
+  })  : super(
           scope: scope,
           key: key,
           name: name,
@@ -174,14 +173,14 @@ class _OptionsInputFieldState<V> extends Field<V?, OptionsInputField<V?>> {
       );
     }
 
-    return super.display(widget?.displayText?.call(value));
+    return super.display(widget.displayText?.call(value));
   }
 
   void _openDropdown() {
     GestureDetector? detector;
     void searchForGestureDetector(BuildContext element) {
       element.visitChildElements((element) {
-        if (element.widget != null && element.widget is GestureDetector) {
+        if (element.widget is GestureDetector) {
           detector = element.widget as GestureDetector?;
           return;
         } else {
@@ -215,7 +214,7 @@ class _OptionsInputFieldState<V> extends Field<V?, OptionsInputField<V?>> {
       rasterize(() async {
         busy = true;
       });
-      _options = await widget.options?.call();
+      _options = await widget.options.call();
       value = _options!.firstWhere(
           (item) => (widget.comparer != null
               ? widget.comparer!(item, value)

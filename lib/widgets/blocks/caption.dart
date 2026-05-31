@@ -19,7 +19,7 @@ class CaptionBlock extends StatelessWidget {
     this.icon,
     this.iconSize,
     this.visible,
-  }) : assert(title != null);
+  });
 
   @override
   Widget build(BuildContext context) {

@@ -56,7 +56,7 @@ class ScopeAlerts {
   }
 
   SnackAlert notification(String title, {String? message, int? delay, Color? color}) {
-    _scope!.application?.onEvent?.call(ApplicationEventType.notification, reference: title, description: message);
+    _scope!.application?.onEvent.call(ApplicationEventType.notification, reference: title, description: message);
     return _initialize(SnackAlert(
       _scope,
       title: title,
@@ -68,7 +68,7 @@ class ScopeAlerts {
   }
 
   SnackAlert information(String title, {String? message, int? delay}) {
-    _scope!.application?.onEvent?.call(ApplicationEventType.information, reference: title, description: message);
+    _scope!.application?.onEvent.call(ApplicationEventType.information, reference: title, description: message);
     return _initialize(SnackAlert(
       _scope,
       title: title,
@@ -80,7 +80,7 @@ class ScopeAlerts {
   }
 
   SnackAlert success(String title, {String? message, int? delay}) {
-    _scope!.application?.onEvent?.call(ApplicationEventType.success, reference: title, description: message);
+    _scope!.application?.onEvent.call(ApplicationEventType.success, reference: title, description: message);
     return _initialize(SnackAlert(
       _scope,
       title: title,
@@ -92,7 +92,7 @@ class ScopeAlerts {
   }
 
   SnackAlert event(String title, {String? message, int? delay}) {
-    _scope!.application?.onEvent?.call(ApplicationEventType.action, reference: title, description: message);
+    _scope!.application?.onEvent.call(ApplicationEventType.action, reference: title, description: message);
     return _initialize(SnackAlert(
       _scope,
       title: title,
@@ -104,7 +104,7 @@ class ScopeAlerts {
   }
 
   SnackAlert asterisk(String title, {String? message, int? delay}) {
-    _scope!.application?.onEvent?.call(ApplicationEventType.asterisk, reference: title, description: message);
+    _scope!.application?.onEvent.call(ApplicationEventType.asterisk, reference: title, description: message);
     return _initialize(SnackAlert(
       _scope,
       title: title,
@@ -116,7 +116,7 @@ class ScopeAlerts {
   }
 
   SnackAlert exception(String message, {String? title, int? delay}) {
-    _scope!.application?.onEvent?.call(ApplicationEventType.exception, reference: title ?? message, description: title == null ? null : message);
+    _scope!.application?.onEvent.call(ApplicationEventType.exception, reference: title ?? message, description: title == null ? null : message);
     return _initialize(SnackAlert(
       _scope,
       title: title ?? translate('anxeb.common.error'),
@@ -175,7 +175,7 @@ class ScopeAlerts {
       }
     }
 
-    _scope!.application?.onEvent?.call(ApplicationEventType.error, reference: title, description: message, data: err);
+    _scope!.application?.onEvent.call(ApplicationEventType.error, reference: title, description: message, data: err);
 
     return _initialize(SnackAlert(
       _scope,

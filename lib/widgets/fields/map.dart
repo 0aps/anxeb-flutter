@@ -95,8 +95,7 @@ class MapField extends FieldWidget<MapFieldValue> {
     this.controller,
     Function(MapFieldValue value)? applier,
     FieldWidgetTheme? theme,
-  })  : assert(name != null),
-        super(
+  })  : super(
           scope: scope,
           key: key,
           name: name,
@@ -148,7 +147,7 @@ class _MapFieldState extends Field<MapFieldValue?, MapField> {
 
     if (widget.controller?._initialized != true) {
       widget.controller!._init(query: (lookup) {
-        if (lookup?.isNotEmpty == true) {
+        if (lookup.isNotEmpty == true) {
           setState(() {
             _api.search(lookup, language: 'es').then((searchResults) {
               if (searchResults.results.isNotEmpty) {
@@ -285,18 +284,14 @@ class _MapFieldState extends Field<MapFieldValue?, MapField> {
   }
 
   void _updateLocation(LatLng location) {
-    if (location == null) {
-      clear();
-    } else {
-      submit(MapFieldValue(
-        latitude: location.latitude,
-        longitude: location.longitude,
-        zoom: value?.zoom,
-        radius: value?.radius,
-        color: value?.color,
-      ));
+    submit(MapFieldValue(
+      latitude: location.latitude,
+      longitude: location.longitude,
+      zoom: value?.zoom,
+      radius: value?.radius,
+      color: value?.color,
+    ));
     }
-  }
 
   Future _renderMarker() async {
     LatLng? location = value?.location ?? _default?.location;

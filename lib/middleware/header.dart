@@ -36,12 +36,12 @@ class ScreenHeader {
 
   PreferredSizeWidget build() {
     return AppBar(
-      title: body?.call() ?? this.title?.call() ?? (scope!.view.title != null ? Text(scope!.view.title!) : null),
+      title: body.call() ?? this.title?.call() ?? (scope!.view.title != null ? Text(scope!.view.title!) : null),
       elevation: elevation?.call(),
       automaticallyImplyLeading: (back == null && dismiss == null && leading == null) ? true : false,
       leading: leading ?? (back != null ? BackButton(onPressed: back) : (dismiss != null ? CloseButton(onPressed: dismiss) : null)),
       backgroundColor: scope!.window?.overlay?.background ?? fill?.call() ?? scope!.application!.settings!.colors!.primary,
-      bottom: scope?.view?.parts?.tabs?.header?.call(bottomBody: bottom?.call(), height: height) ?? bottom?.call() as PreferredSizeWidget?,
+      bottom: scope?.view.parts?.tabs?.header.call(bottomBody: bottom?.call(), height: height) ?? bottom?.call() as PreferredSizeWidget?,
       actions: isVisible?.call() != false ? content() : [],
     );
   }
