@@ -210,7 +210,7 @@ class Scope {
         });
 
         if (timeout == null || timeout > 0) {
-          _busyCountDown = timeout ?? 30;
+          _busyCountDown = timeout ?? 60;
           _checkBusyCountDown();
         }
       }

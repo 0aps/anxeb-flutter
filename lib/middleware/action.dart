@@ -15,6 +15,7 @@ class ScreenAction {
   final List<AltAction> alternates;
   final double separation;
   final double offset;
+  final double bottomOffset;
   final bool mini;
   bool _hidden;
 
@@ -29,6 +30,7 @@ class ScreenAction {
     this.alternates,
     this.separation,
     this.offset,
+    this.bottomOffset,
     this.mini,
   });
 
@@ -37,7 +39,9 @@ class ScreenAction {
     this.isDisabled,
     this.isVisible,
     this.offset,
-  })  : mini = true,
+    this.bottomOffset,
+  })
+      : mini = true,
         color = (() => scope.application.settings.colors.primary),
         onPressed = (() => scope.view.dismiss()),
         alternates = null,
@@ -69,7 +73,8 @@ class ScreenAction {
       separation: separation,
       topOffset: offset,
       mini: mini,
-      bottomOffset: Device.isAndroid && scope.window.overlay.extendBodyFullScreen == true ? 60.0 : 0.0,
+      bottomOffset: bottomOffset ??
+          (Device.isAndroid && scope.window.overlay.extendBodyFullScreen == true ? 60.0 : 0.0),
     );
   }
 

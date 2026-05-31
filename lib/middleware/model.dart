@@ -106,7 +106,8 @@ class Model<T> {
     return promise.future;
   }
 
-  void field(dynamic Function() getValue, Function(dynamic value) setValue, String fieldName, {bool primary, dynamic Function() defect, dynamic Function(dynamic raw) instance, List<dynamic> enumValues}) {
+  void field(dynamic Function() getValue, Function(dynamic value) setValue, String fieldName,
+      {bool primary, dynamic Function() defect, dynamic Function(dynamic raw) instance, List<dynamic> enumValues}) {
     if (primary == true) {
       _primaryField = fieldName;
     }
@@ -128,6 +129,17 @@ class Model<T> {
       _pushFieldsToData();
       await _checkShared();
       await _shared?.setString(diskKey ?? _diskKey, _data.toJson());
+      $updated = true;
+    } else {
+      throw Exception('Persistance can be done only to disk instances');
+    }
+  }
+
+  Future delete([String diskKey]) async {
+    if (_diskKey != null || diskKey != null) {
+      _pushFieldsToData();
+      await _checkShared();
+      await _shared?.remove(diskKey ?? _diskKey);
       $updated = true;
     } else {
       throw Exception('Persistance can be done only to disk instances');
@@ -201,7 +213,8 @@ class ModelHelper<T> {
   String _api;
 
   Future<T> delete() async {
-    var result = await _scope.dialogs.confirm(translate('anxeb.middleware.helper.delete_confirm')).show(); //TR ¿Estás seguro que quieres eliminar este registro?
+    var result = await _scope.dialogs.confirm(translate('anxeb.middleware.helper.delete_confirm'))
+        .show(); //TR ¿Estás seguro que quieres eliminar este registro?
     if (result) {
       try {
         await _scope.busy();
@@ -306,7 +319,8 @@ class _ModelField {
           }
           setValue($defValue);
         } else {
-          setValue(enumValues.firstWhere(($enum) => $enum.toString().endsWith('.${$rawValue}'), orElse: () => null) ?? $defValue);
+          setValue(enumValues.firstWhere(($enum) => $enum.toString().endsWith('.${$rawValue}'), orElse: () => null) ??
+              $defValue);
         }
       } else {
         setValue($rawValue ?? $defValue);
