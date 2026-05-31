@@ -15,7 +15,7 @@ import 'package:flutter_translate/flutter_translate.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:path/path.dart' as Path;
 import 'package:photo_view/photo_view.dart';
-import 'package:share/share.dart';
+import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart' as Launcher;
 
 class DocumentView extends ScreenWidget {
@@ -256,10 +256,24 @@ class _DocumentState extends ScreenView<DocumentView, Application> {
 
     final RenderBox? box = scope!.context!.findRenderObject() as RenderBox?;
     if (_data != null) {
-      Share.shareFiles([newFileName], mimeTypes: [$mime], text: $msg, subject: $title, sharePositionOrigin: box!.localToGlobal(Offset.zero) & box.size);
+      SharePlus.instance.share(
+        ShareParams(
+          files: [XFile(newFileName, mimeType: $mime)],
+          text: $msg,
+          subject: $title,
+          sharePositionOrigin: box!.localToGlobal(Offset.zero) & box.size,
+        ),
+      );
     } else {
       _fetchFileData((data) {
-        Share.shareFiles([newFileName], mimeTypes: [$mime], text: $msg, subject: $title, sharePositionOrigin: box!.localToGlobal(Offset.zero) & box.size);
+        SharePlus.instance.share(
+          ShareParams(
+            files: [XFile(newFileName, mimeType: $mime)],
+            text: $msg,
+            subject: $title,
+            sharePositionOrigin: box!.localToGlobal(Offset.zero) & box.size,
+          ),
+        );
       });
     }
   }

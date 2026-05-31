@@ -19,9 +19,17 @@ class ScopeAlert {
 
   Future show() async {
     if (_disposed == false) {
+      if (scope?.mounted == false || scope?.context == null) {
+        _disposed = true;
+        return null;
+      }
       scope!.unfocus();
       scope!.rasterize();
       await scope!.idle();
+      if (scope?.mounted == false || scope?.context == null) {
+        _disposed = true;
+        return null;
+      }
       var result = await build();
       _disposed = true;
       return result;

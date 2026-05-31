@@ -1,4 +1,3 @@
-import 'dart:async';
 import 'package:anxeb_flutter/middleware/field.dart';
 import 'package:anxeb_flutter/middleware/scope.dart';
 import 'package:flutter/material.dart';
@@ -84,5 +83,14 @@ class _DateInputFieldState extends Field<DateTime, DateInputField> {
   dynamic data() => widget.dataValue?.call(value) ?? value;
 
   @override
-  Future<DateTime> lookup() async => await (widget.scope!.dialogs!.dateTime(value: value, pickTime: widget.pickTime).show() as FutureOr<DateTime>);
+  Future<DateTime?> lookup() async {
+    final result = await widget.scope!.dialogs!.dateTime(value: value, pickTime: widget.pickTime).show();
+    return result is DateTime ? result : null;
+  }
+
+  @override
+  void submit(DateTime value) {
+    super.submit(value);
+    rasterize();
+  }
 }

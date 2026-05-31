@@ -5,7 +5,7 @@ import 'package:flutter/material.dart';
 
 enum OptionsInputFieldType { dropdown, dialog }
 
-class OptionsInputField<V> extends FieldWidget<V> {
+class OptionsInputField<V> extends FieldWidget<V?> {
   final Future<List<V>> Function() options;
   final OptionsInputFieldType? type;
   final String Function(V value)? displayText;
@@ -24,17 +24,17 @@ class OptionsInputField<V> extends FieldWidget<V> {
     EdgeInsets? padding,
     bool? readonly,
     bool? visible,
-    ValueChanged<V>? onSubmitted,
-    ValueChanged<V>? onApplied,
-    ValueChanged<V>? onChanged,
+    ValueChanged<V?>? onSubmitted,
+    ValueChanged<V?>? onApplied,
+    ValueChanged<V?>? onChanged,
     GestureTapCallback? onTab,
     GestureTapCallback? onBlur,
     GestureTapCallback? onFocus,
-    FormFieldValidator<V>? validator,
+    FormFieldValidator<V?>? validator,
     V Function(dynamic value)? parser,
     FieldFocusType? focusType,
-    Future<V> Function()? fetcher,
-    Function(V value)? applier,
+    Future<V?> Function()? fetcher,
+    Function(V? value)? applier,
     required this.options,
     FieldWidgetTheme? theme,
     this.type,
@@ -72,7 +72,7 @@ class OptionsInputField<V> extends FieldWidget<V> {
   _OptionsInputFieldState createState() => _OptionsInputFieldState<V>();
 }
 
-class _OptionsInputFieldState<V> extends Field<V?, OptionsInputField<V?>> {
+class _OptionsInputFieldState<V> extends Field<V, OptionsInputField<V>> {
   GlobalKey<FormState>? _fieldKey;
   List<V?>? _options;
 
@@ -87,7 +87,8 @@ class _OptionsInputFieldState<V> extends Field<V?, OptionsInputField<V?>> {
 
   @override
   dynamic data() {
-    return widget.dataValue != null ? widget.dataValue!(value) : value;
+    final currentValue = value;
+    return widget.dataValue != null && currentValue != null ? widget.dataValue!(currentValue) : currentValue;
   }
 
   @override
@@ -101,7 +102,7 @@ class _OptionsInputFieldState<V> extends Field<V?, OptionsInputField<V?>> {
             widget.label!,
             options: options
                 .map(($option) => DialogButton<V?>(
-                    widget.displayText != null
+                    widget.displayText != null && $option != null
                         ? widget.displayText!($option)
                         : $option?.toString(),
                     $option))
@@ -153,7 +154,9 @@ class _OptionsInputFieldState<V> extends Field<V?, OptionsInputField<V?>> {
                           : null)),
               isDense: true,
               onChanged: widget.readonly == true ? null : (selectedValue) {
-                super.submit(selectedValue);
+                if (selectedValue != null) {
+                  super.submit(selectedValue);
+                }
               },
               hint: Container(
                 padding: EdgeInsets.only(top: 1),
@@ -162,7 +165,7 @@ class _OptionsInputFieldState<V> extends Field<V?, OptionsInputField<V?>> {
               items: options.map((item) {
                 return DropdownMenuItem<V>(
                   value: item,
-                  child: Text((widget.displayText != null
+                  child: Text((widget.displayText != null && item != null
                       ? widget.displayText!(item)
                       : item?.toString())!),
                 );
@@ -173,7 +176,8 @@ class _OptionsInputFieldState<V> extends Field<V?, OptionsInputField<V?>> {
       );
     }
 
-    return super.display(widget.displayText?.call(value));
+    final currentValue = value;
+    return super.display(currentValue != null ? widget.displayText?.call(currentValue) : null);
   }
 
   void _openDropdown() {
@@ -214,12 +218,8 @@ class _OptionsInputFieldState<V> extends Field<V?, OptionsInputField<V?>> {
       rasterize(() async {
         busy = true;
       });
-      _options = await widget.options.call();
-      value = _options!.firstWhere(
-          (item) => (widget.comparer != null
-              ? widget.comparer!(item, value)
-              : item == value),
-          orElse: () => null);
+      _options = List<V?>.from(await widget.options.call());
+      value = _findSelectedOption();
     } catch (err) {
       _options = null;
       warning = err.toString();
@@ -231,4 +231,17 @@ class _OptionsInputFieldState<V> extends Field<V?, OptionsInputField<V?>> {
   }
 
   List<V?> get options => _options ?? [];
+
+  V? _findSelectedOption() {
+    for (final item in options) {
+      final matches = item != null && value != null
+          ? (widget.comparer != null ? widget.comparer!(item, value as V) : item == value)
+          : item == value;
+      if (matches) {
+        return item;
+      }
+    }
+
+    return null;
+  }
 }

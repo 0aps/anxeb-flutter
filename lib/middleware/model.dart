@@ -311,7 +311,7 @@ class _ModelField {
         if ($rawValue is Iterable) {
           if ($defValue is List) {
             for (var item in $rawValue) {
-              var eItem = enumValues!.firstWhere(($enum) => $enum.toString().endsWith('.$item'), orElse: () => null);
+              var eItem = _findEnumValue(item);
               if (eItem != null) {
                 $defValue.add(eItem);
               }
@@ -319,13 +319,22 @@ class _ModelField {
           }
           setValue!($defValue);
         } else {
-          setValue!(enumValues!.firstWhere(($enum) => $enum.toString().endsWith('.${$rawValue}'), orElse: () => null) ??
-              $defValue);
+          setValue!(_findEnumValue($rawValue) ?? $defValue);
         }
       } else {
         setValue!($rawValue ?? $defValue);
       }
     }
+  }
+
+  dynamic _findEnumValue(dynamic rawValue) {
+    for (var enumValue in enumValues!) {
+      if (enumValue.toString().endsWith('.$rawValue')) {
+        return enumValue;
+      }
+    }
+
+    return null;
   }
 
   void pushToData({bool? usePrimaryKeys}) {

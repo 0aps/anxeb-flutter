@@ -3,7 +3,7 @@ import 'package:anxeb_flutter/middleware/scope.dart';
 import 'package:barcode_scan2/barcode_scan2.dart';
 import 'package:camera/camera.dart';
 import 'package:permission_handler/permission_handler.dart';
-import 'package:device_info/device_info.dart';
+import 'package:device_info_plus/device_info_plus.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -376,7 +376,7 @@ class DeviceInfo {
 
   PackageInfo? get package => _package;
 
-  String get id => (_ios!.identifierForVendor ?? _android?.androidId)!;
+  String get id => (_ios!.identifierForVendor ?? _android?.id)!;
 
   String? get model => _ios?.utsname.machine ?? _android?.model;
 

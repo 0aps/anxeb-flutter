@@ -11,7 +11,6 @@ import io.flutter.plugin.common.MethodCall;
 import io.flutter.plugin.common.MethodChannel;
 import io.flutter.plugin.common.MethodChannel.MethodCallHandler;
 import io.flutter.plugin.common.MethodChannel.Result;
-import io.flutter.plugin.common.PluginRegistry.Registrar;
 import com.nodrix.anxeb.android_middleware.middleware.AndroidWindowManager;
 
 @SuppressWarnings("deprecation")
@@ -45,11 +44,6 @@ public class AndroidMiddlewarePlugin implements FlutterPlugin, MethodCallHandler
     public void onDetachedFromActivity() {
         windowManager = null;
         channel.setMethodCallHandler(null);
-    }
-
-    public static void registerWith(Registrar registrar) {
-        final MethodChannel channel = new MethodChannel(registrar.messenger(), "android_middleware");
-        channel.setMethodCallHandler(new AndroidMiddlewarePlugin());
     }
 
     @Override

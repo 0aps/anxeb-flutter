@@ -269,7 +269,7 @@ class ScreenView<T extends ScreenWidget, A extends Application?> extends ScreenS
 
     var settings = RouteSettings(
       name: screen.name,
-      arguments: _PushedScreenArguments<A?>(
+      arguments: _PushedScreenArguments(
         application: application,
         scope: _scope,
       ),
@@ -441,7 +441,7 @@ class ScreenView<T extends ScreenWidget, A extends Application?> extends ScreenS
 
   ScreenActionLocator? get locator => _locator;
 
-  _PushedScreenArguments? get arguments => ModalRoute.of(context)!.settings.arguments as _PushedScreenArguments<Application>?;
+  _PushedScreenArguments? get arguments => ModalRoute.of(context)!.settings.arguments as _PushedScreenArguments?;
 
   _ScreenParts? get parts => _parts;
 }
@@ -464,8 +464,8 @@ class _ScreenParts {
   });
 }
 
-class _PushedScreenArguments<A extends Application?> {
-  final A application;
+class _PushedScreenArguments {
+  final Application? application;
   final Scope? scope;
 
   _PushedScreenArguments({

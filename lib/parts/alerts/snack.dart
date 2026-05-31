@@ -51,6 +51,9 @@ class SnackAlert extends ScopeAlert {
 
   @override
   Future build() async {
+    if (scope?.mounted == false || scope?.context == null) {
+      return;
+    }
     var $message = message != null ? Text(message!, style: messageStyle ?? TextStyle(fontSize: 17, fontWeight: FontWeight.w300, color: textColor ?? Colors.white)) : null;
     var $title = title != null ? Text(title!, style: titleStyle ?? TextStyle(fontSize: $message == null ? 17 : 19, fontWeight: FontWeight.w400, color: textColor ?? Colors.white)) : null;
     var $fill = fillColor ?? scope!.application!.settings!.colors!.navigation;
@@ -95,7 +98,11 @@ class SnackAlert extends ScopeAlert {
       duration: Duration(milliseconds: delay ?? 3000),
     );
 
-    await _bar!.show(scope!.context!);
+    try {
+      await _bar!.show(scope!.context!);
+    } catch (_) {
+      // The owning route may have been disposed while the alert was waiting.
+    }
     _bar = null;
     await Future.delayed(Duration(milliseconds: 500));
   }

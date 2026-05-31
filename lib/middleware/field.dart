@@ -193,7 +193,7 @@ class Field<V, F extends FieldWidget<V?>> extends FieldState<V, F> with AfterIni
   void present() {}
 
   @protected
-  Future<V>? lookup() => null;
+  Future<V?>? lookup() => null;
 
   @protected
   String? label() => null;
@@ -541,7 +541,7 @@ class Field<V, F extends FieldWidget<V?>> extends FieldState<V, F> with AfterIni
   }
 
   void _beginLookup() async {
-    final V value$ = (await lookup.call())!;
+    final value$ = await lookup.call();
     if (value$ != null) {
       submit(value$);
     }

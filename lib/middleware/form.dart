@@ -191,6 +191,10 @@ class FieldsForm {
         var isFile = field.widget is FileInputField || field.widget is FilesInputField;
 
         if (field.widget.visible != false) {
+          if (!field.mounted && field.value == null) {
+            continue;
+          }
+
           if (((images == null) || (images == true && isImage) || (images == false && !isImage)) && ((files == null) || (files == true && isFile) || (files == false && !isFile))) {
             if (isFile == true || isImage == true) {
               if (field.data() == '') {
